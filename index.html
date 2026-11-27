@@ -189,11 +189,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px;border-t
 <script>
 /* =====================================================================
    EDIT YOUR DATA HERE  —  everything on the site is built from this.
-   All names/teams/numbers below are PLACEHOLDERS. Replace them.
    ===================================================================== */
-const blankLeaders = () => Object.fromEntries(["points","rebounds","assists","steals","blocks","threes"].map(k =>
-  [k, Array.from({length:5}, () => ({ name: "Player Name", team: "Team", value: 0 }))]));
-
 const LEAGUE = {
   name: "NWIIC Basketball League",
   founded: 2022,
@@ -327,7 +323,7 @@ const LEAGUE = {
           { name: "Yasser Kudaimi", team: "Hawks", value: 7 }
         ]
       },
-      games: [ 
+      games: [
         { date: "Jul 6",  round: "Week 1", home: "Team Alpha",   homeScore: 62, away: "Team Bravo", awayScore: 58 },
         { date: "Jul 6",  round: "Week 1", home: "Team Charlie", homeScore: 45, away: "Team Delta", awayScore: 51 },
         { date: "Aug 10 - Finals", round: "Finals", home: "Spurs",   homeScore: 61, away: "Mavericks", awayScore: 44 }] },
@@ -347,22 +343,21 @@ const LEAGUE = {
           { name: "Yusif Odeh", team: "Cavaliers", value: 47 },
           { name: "Yusif Odeh", team: "Cavaliers", value: 43 },
           { name: "Yusif Odeh", team: "Cavaliers", value: 42 },
-          { name: "Yusif Odeh", team: "Cavaliers", value: 40 },
+          { name: "Yusif Odeh", team: "Cavaliers", value: 40 }
         ],
         rebounds: [
           { name: "Yusif Odeh", team: "Cavaliers", value: 28 },
           { name: "Yusif Odeh", team: "Cavaliers", value: 28 },
           { name: "Yusif Odeh", team: "Cavaliers", value: 28 },
           { name: "Yusif Odeh", team: "Cavaliers", value: 27 },
-          { name: "Yusif Odeh", team: "Cavaliers", value: 27 },
+          { name: "Yusif Odeh", team: "Cavaliers", value: 27 }
         ],
         assists: [
           { name: "Tahseen Syed", team: "Jazz", value: 8 },
           { name: "Yasser Kudaimi", team: "Timberwolves", value: 8 },
           { name: "Laith Issa", team: "Hornets", value: 7 },
           { name: "Laith Issa", team: "Hornets", value: 7 },
-          { name: "Yasser Kudaimi", team: "Timberwolves", value: 6 },
-        
+          { name: "Yasser Kudaimi", team: "Timberwolves", value: 6 }
         ],
         steals: [
           { name: "Yasser Kudaimi", team: "Timberwolves", value: 6 },
@@ -376,17 +371,17 @@ const LEAGUE = {
           { name: "Kinan Kudaimi", team: "Hornets", value: 4 },
           { name: "Yusif Odeh", team: "Cavaliers", value: 3 },
           { name: "Yusif Odeh", team: "Cavaliers", value: 3 },
-          { name: "Laith Issa", team: "Hornets", value: 3 },
+          { name: "Laith Issa", team: "Hornets", value: 3 }
         ],
         threes: [
           { name: "Yusif Odeh", team: "Cavaliers", value: 10 },
           { name: "Yusif Odeh", team: "Cavaliers", value: 8 },
           { name: "Laith Issa", team: "Hornets", value: 7 },
           { name: "Tahseen Syed", team: "Jazz", value: 7 },
-          { name: "Ayman Tebry", team: "Pistons", value: 6 },
+          { name: "Ayman Tebry", team: "Pistons", value: 6 }
         ]
       },
-      games: [ 
+      games: [
         { date: "Jul 6",  round: "Week 1", home: "Team Alpha",   homeScore: 62, away: "Team Bravo", awayScore: 58 },
         { date: "Jul 6",  round: "Week 1", home: "Team Charlie", homeScore: 45, away: "Team Delta", awayScore: 51 },
         { date: "Aug 10 - Finals", round: "Finals", home: "Spurs",   homeScore: 61, away: "Mavericks", awayScore: 44 }] },
@@ -444,7 +439,7 @@ const LEAGUE = {
           { name: "Laith Issa", team: "Suns", value: 6 }
         ]
       },
-      games: [ 
+      games: [
         { date: "Jul 6",  round: "Week 1", home: "Team Alpha",   homeScore: 62, away: "Team Bravo", awayScore: 58 },
         { date: "Jul 6",  round: "Week 1", home: "Team Charlie", homeScore: 45, away: "Team Delta", awayScore: 51 },
         { date: "Aug 10 - Finals", round: "Finals", home: "Spurs",   homeScore: 61, away: "Mavericks", awayScore: 44 }] },
@@ -500,7 +495,7 @@ const LEAGUE = {
           { name: "Ali Shahzad", team: "Nets", value: 5 }
         ]
       },
-      games: [ 
+      games: [
         { date: "Jul 6",  round: "Week 1", home: "Team Alpha",   homeScore: 62, away: "Team Bravo", awayScore: 58 },
         { date: "Jul 6",  round: "Week 1", home: "Team Charlie", homeScore: 45, away: "Team Delta", awayScore: 51 },
         { date: "Aug 10 - Finals", round: "Finals", home: "Spurs",   homeScore: 61, away: "Mavericks", awayScore: 44 }] },
@@ -556,7 +551,7 @@ function gameCard(g,i){
 }
 function leaderCard(key,label,icon,d){
   return `<div class="card leader"><div class="ic">${icon}</div>
-    <div><div class="lb">Most ${label.toLowerCase()} in a game</div><div class="nm">${d.name}</div><div class="tmn">${d.team||""}</div></div>
+    <div><div class="lb">${label.toLowerCase()} </div><div class="nm">${d.name}</div><div class="tmn">${d.team||""}</div></div>
     <div class="val" data-count="${d.value}">0</div></div>`;
 }
 function rankList(list){
@@ -628,7 +623,7 @@ const views = {
         <div class="card honor"><span class="lb">3-Point Contest Winner</span><span class="nm">${s.threePointWinner}</span></div>
       </div>
       <h2 class="sec">League leaders</h2>
-      <div class="grid">${CATS.map(([k,l,i])=>`<div class="card"><h3>${i} Most ${l.toLowerCase()} in a game</h3>${rankList(s.leaders[k])}</div>`).join("")}</div>`;
+      <div class="grid">${CATS.map(([k,l,i])=>`<div class="card"><h3>${i} ${l}</h3>${rankList(s.leaders[k])}</div>`).join("")}</div>`;
   },
   champs(){
     return `<div class="toolbar"><h1>Champions</h1></div>
@@ -639,9 +634,9 @@ const views = {
   alltime(){
     return `<div class="toolbar"><h1>All-Time Records</h1></div>
       <h2 class="sec">Single game</h2>
-      <div class="grid">${CATS.map(([k,l,i])=>`<div class="card"><h3>${i} Most ${l.toLowerCase()} in a game</h3>${rankList(LEAGUE.allTime[k]||[])}</div>`).join("")}</div>
+      <div class="grid">${CATS.map(([k,l,i])=>`<div class="card"><h3>${i} ${l}</h3>${rankList(LEAGUE.allTime[k]||[])}</div>`).join("")}</div>
       <h2 class="sec">Single season</h2>
-      <div class="grid"><div class="card"><h3>🔥 Most 3-pointers made in a season</h3>${rankList(LEAGUE.allTime.threesSeason||[])}</div></div>`;
+      <div class="grid"><div class="card"><h3>🔥  3-pointers made in a season</h3>${rankList(LEAGUE.allTime.threesSeason||[])}</div></div>`;
   },
   sponsors(){
     const S = LEAGUE.sponsors, ini = n => n.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
