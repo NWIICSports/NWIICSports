@@ -256,23 +256,23 @@ const LEAGUE = {
       games: [
         { date: "Jul 6",  round: "Week 1", home: "Team Alpha",   homeScore: 62, away: "Team Bravo", awayScore: 58 },
         { date: "Jul 6",  round: "Week 1", home: "Team Charlie", homeScore: 45, away: "Team Delta", awayScore: 51 },
-        { date: "Aug 10", round: "Finals", home: "Team Alpha",   homeScore: 70, away: "Team Bravo", awayScore: 66 }
+        { date: "Aug 10 - Finals", round: "Finals", home: "Spurs",   homeScore: 61, away: "Mavericks", awayScore: 44 }
       ]
     },
-    { year: 2025, champion: "Team Bravo", runnerUp: "Team Alpha", finalsMVP: "Player Name", threePointWinner: "Player Name",
-      finalScore: [0, 0],
+    { year: 2025, champion: "Hawks", runnerUp: "Celtics", finalsMVP: "Yasser Kudaimi", threePointWinner: "Yasser Kudaimi",
+      finalScore: [70, 60],
       leaders: blankLeaders(), /* replace blankLeaders() with a top-5 list like 2026 above */
       games: [] },
-    { year: 2024, champion: "Team Charlie", runnerUp: "Team Delta", finalsMVP: "Player Name", threePointWinner: "Player Name",
-      finalScore: [0, 0],
+    { year: 2024, champion: "Hornets", runnerUp: "Cavaliers", finalsMVP: "Laith Issa", threePointWinner: "Yasser Kudaimi",
+      finalScore: [64, 58],
       leaders: blankLeaders(), /* replace blankLeaders() with a top-5 list like 2026 above */
       games: [] },
-    { year: 2023, champion: "Team Alpha", runnerUp: "Team Charlie", finalsMVP: "Player Name", threePointWinner: "Player Name",
-      finalScore: [0, 0],
+    { year: 2023, champion: "Nuggets", runnerUp: "Suns", finalsMVP: "Saad Mohammed", threePointWinner: "Zaid Safadi",
+      finalScore: [64, 61],
       leaders: blankLeaders(), /* replace blankLeaders() with a top-5 list like 2026 above */
       games: [] },
-    { year: 2022, champion: "Team Delta", runnerUp: "Team Bravo", finalsMVP: "Player Name", threePointWinner: "Player Name",
-      finalScore: [0, 0],
+    { year: 2022, champion: "Bulls", runnerUp: "Magics", finalsMVP: "Sami Ulayyet", threePointWinner: "Anas Belqas",
+      finalScore: [86, 71],
       leaders: blankLeaders(), /* replace blankLeaders() with a top-5 list like 2026 above */
       games: [] }
   ],
@@ -280,20 +280,20 @@ const LEAGUE = {
   /* ---- ALL-TIME SINGLE-GAME RECORDS: TOP 5 for each stat, best first ---- */
   allTime: {
     points: [ {name:"Mohammad Issa", value:57, year:2025}, {name:"Tahseen Syed", value:57, year:2025}, {name:"Laith Issa", value:55, year:2023}, {name:"Mahmood Alkhalidi", value:50, year:2025}, {name:"Mohammed Issa", value:49, year:2026} ],
-    rebounds: [ {name:"Player Name", value:0, year:2026}, {name:"Player Name", value:0, year:2025}, {name:"Player Name", value:0, year:2024}, {name:"Player Name", value:0, year:2023}, {name:"Player Name", value:0, year:2022} ],
-    assists: [ {name:"Player Name", value:0, year:2026}, {name:"Player Name", value:0, year:2025}, {name:"Player Name", value:0, year:2024}, {name:"Player Name", value:0, year:2023}, {name:"Player Name", value:0, year:2022} ],
-    steals: [ {name:"Player Name", value:0, year:2026}, {name:"Player Name", value:0, year:2025}, {name:"Player Name", value:0, year:2024}, {name:"Player Name", value:0, year:2023}, {name:"Player Name", value:0, year:2022} ],
-    blocks: [ {name:"Player Name", value:0, year:2026}, {name:"Player Name", value:0, year:2025}, {name:"Player Name", value:0, year:2024}, {name:"Player Name", value:0, year:2023}, {name:"Player Name", value:0, year:2022} ],
-    threes: [ {name:"Player Name", value:0, year:2026}, {name:"Player Name", value:0, year:2025}, {name:"Player Name", value:0, year:2024}, {name:"Player Name", value:0, year:2023}, {name:"Player Name", value:0, year:2022} ],
+    rebounds: [ {name:"Yusif Odeh", value:28, year:2024}, {name:"Yusif Odeh", value:28, year:2024}, {name:"Yusif Odeh", value:28, year:2024}, {name:"Yusif Odeh", value:27, year:2024}, {name:"Yusuf Ahmed", value:27, year:2023} ],
+    assists: [ {name:"Laith Issa", value:11, year:2025}, {name:"Saad Mohammed", value:11, year:2026}, {name:"Ali Shahzad", value:10, year:2025}, {name:"Laith Issa", value:10, year:2026}, {name:"Ameen Abdulla", value:10, year:2022} ],
+    steals: [ {name:"Daoud Issa", value:9, year:2025}, {name:"Daoud Issa", value:7, year:2026}, {name:"Sanad Ayyad", value:7, year:2023}, {name:"Daoud Issa", value:7, year:2026}, {name:"Ameen Abdulla", value:7, year:2023} ],
+    blocks: [ {name:"Yusuf Ahmed", value:4, year:2023}, {name:"Yusif Odeh", value:4, year:2024}, {name:"Nabil Abdulla", value:4, year:2022}, {name:"Saad Mohammed", value:4, year:2026}, {name:"Nabil Abdulla", value:4, year:2022} ],
+    threes: [ {name:"Yusuf Odeh", value:10, year:2024}, {name:"Saad Mohammed", value:9, year:2025}, {name:"Tahseen Syed", value:8, year:2025}, {name:"Yasser Kudaimi", value:8, year:2025}, {name:"Yusudf Odeh", value:8, year:2024} ],
     /* Most 3-pointers made in a SEASON (season total) */
-    threesSeason: [ {name:"Player Name", value:0, year:2026}, {name:"Player Name", value:0, year:2025}, {name:"Player Name", value:0, year:2024}, {name:"Player Name", value:0, year:2023}, {name:"Player Name", value:0, year:2022} ]
+    threesSeason: [ {name:"Tahseen Syed", value:39, year:2024}, {name:"Laith Issa", value:36, year:2024}, {name:"Laith Issa", value:34, year:2023}, {name:"Yasser Kudaimi", value:34, year:2025}, {name:"Tahseen Syed", value:34, year:2025} ]
   },
 
   /* ---- SPONSORS (2): logo = image file/URL (optional), url = website (optional) ---- */
   sponsors: {
     items: [
-      { name: "Sponsor One", logo: "WatchingTheGame.jpg", url: "", blurb: "A short thank-you or description." },
-      { name: "Sponsor Two", logo: "", url: "", blurb: "A short thank-you or description." }
+      { name: "Watching The Game", logo: "WatchingTheGame.jpg", url: "", blurb: "" },
+      { name: "Ikhlas Insurance", logo: "Ikhlas.png", url: "", blurb: "" }
     ],
     contactText: "Want your business on our page? Get in touch about sponsoring next season.",
     contactEmail: "sponsors@example.com"
@@ -406,7 +406,7 @@ const views = {
   sponsors(){
     const S = LEAGUE.sponsors, ini = n => n.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
     return `<div class="toolbar"><h1>Sponsors</h1></div>
-      <p style="color:var(--muted);max-width:560px">Thank you to the businesses who make the league possible.</p>
+      <p style="color:var(--muted);max-width:560px">Thank you to the sponsors who help the league.</p>
       <div class="grid two" style="margin-top:22px">${S.items.map((sp,i)=>`
         <${sp.url?`a href="${sp.url}" target="_blank" rel="noopener"`:"div"} class="card sponsor" style="animation:enter .5s ${i*.12}s both">
           <div class="slogo">${sp.logo?`<img src="${sp.logo}" alt="${sp.name} logo">`:`<span>${ini(sp.name)}</span>`}</div>
