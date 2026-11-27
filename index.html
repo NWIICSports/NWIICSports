@@ -1,1 +1,456 @@
-<p>Test</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1d13">
+<title>NWIIC Basketball League</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e1d13; --panel:#16291b; --panel2:#1d3524; --line:#2b4a33;
+  --green:#14793e; --orange:#f07a1a; --orange2:#ff9a3d; --text:#f3f6f1; --muted:#9bb3a2;
+  --display:'Barlow Condensed','Arial Narrow',sans-serif; --body:'Barlow',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);min-height:100vh;
+  background-image:radial-gradient(900px 500px at 85% -10%,rgba(240,122,26,.12),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(20,121,62,.25),transparent 60%)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+
+/* Ticker */
+.ticker{background:#08130c;border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;height:38px;display:flex;align-items:center}
+.ticker-track{display:inline-flex;gap:36px;padding-left:36px;animation:scroll 40s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.tk{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.3px;color:var(--muted)}
+.tk b{color:var(--text)} .tk i{color:var(--orange);font-style:normal;margin-right:6px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(14,29,19,.88);backdrop-filter:blur(12px);border-bottom:3px solid var(--orange)}
+.bar{max-width:1200px;margin:auto;display:flex;align-items:center;gap:24px;padding:10px 20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;cursor:pointer}
+.brand img{width:48px;height:48px;border-radius:50%;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.brand:hover img{transform:rotate(360deg) scale(1.1)}
+.brand span{font-family:var(--display);font-weight:800;font-size:24px;line-height:1;font-style:italic}
+.brand small{display:block;font-family:var(--body);font-style:normal;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.5px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{background:none;border:0;color:var(--muted);font-family:var(--display);font-weight:700;font-size:18px;padding:10px 16px;cursor:pointer;position:relative;white-space:nowrap;transition:color .2s}
+nav button::after{content:"";position:absolute;left:16px;right:16px;bottom:2px;height:3px;background:var(--orange);transform:scaleX(0);transition:transform .25s}
+nav button:hover{color:var(--text)}
+nav button.on{color:var(--text)} nav button.on::after{transform:scaleX(1)}
+
+main{max-width:1200px;margin:auto;padding:28px max(20px,env(safe-area-inset-left)) 60px max(20px,env(safe-area-inset-right))}
+nav{scroll-snap-type:x proximity}nav button{scroll-snap-align:center;min-height:44px}
+.tablewrap{-webkit-overflow-scrolling:touch}
+body{-webkit-text-size-adjust:100%;overflow-x:hidden}
+.view{animation:enter .45s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(120deg,#14793e 0%,#0f4a2a 55%,#0b2a18 100%);padding:44px 40px;display:flex;align-items:center;gap:40px;border:1px solid var(--line)}
+.hero::before{content:"";position:absolute;right:-120px;top:-120px;width:460px;height:460px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,var(--orange2),var(--orange) 55%,#b94f08);opacity:.95;animation:float 5s ease-in-out infinite}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:460px;height:460px;border-radius:50%;
+  background:linear-gradient(90deg,transparent 49.4%,rgba(0,0,0,.55) 49.4% 50.6%,transparent 50.6%),linear-gradient(0deg,transparent 49.4%,rgba(0,0,0,.55) 49.4% 50.6%,transparent 50.6%);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(16px) rotate(8deg)}}
+.hero>*{position:relative;z-index:2}
+.hero img{width:150px;height:150px;border-radius:50%;box-shadow:0 12px 40px rgba(0,0,0,.45);animation:pop .9s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes pop{from{transform:scale(.3) rotate(-120deg);opacity:0}}
+.hero h1{font-family:var(--display);font-weight:800;font-style:italic;font-size:clamp(40px,7vw,78px);line-height:.95;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+.hero p{margin-top:10px;font-size:18px;max-width:440px;color:#d9eadf}
+.stats-row{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+.pill{background:rgba(8,19,12,.6);backdrop-filter:blur(6px);padding:10px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.12)}
+.pill b{display:block;font-family:var(--display);font-size:34px;line-height:1;color:var(--orange2)}
+.pill span{font-size:12px;color:var(--muted)}
+
+/* Layout bits */
+h2.sec{font-family:var(--display);font-size:30px;font-weight:800;margin:34px 0 14px;display:flex;align-items:center;gap:12px}
+h2.sec::before{content:"";width:6px;height:28px;background:var(--orange);border-radius:3px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;transition:transform .25s,border-color .25s,box-shadow .25s}
+@media(hover:hover){.card:hover{transform:translateY(-4px);border-color:var(--orange);box-shadow:0 12px 30px rgba(0,0,0,.35)}}
+.card:active{border-color:var(--orange)}
+.toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.toolbar h1{font-family:var(--display);font-size:44px;font-weight:800;font-style:italic}
+.select-wrap{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:600}
+select{appearance:none;background:var(--panel2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23f07a1a' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;
+  color:var(--text);border:2px solid var(--line);border-radius:10px;padding:10px 40px 10px 16px;font:700 20px var(--display);cursor:pointer;transition:border-color .2s}
+select:hover,select:focus{border-color:var(--orange)}
+.empty{color:var(--muted);padding:30px;text-align:center;border:2px dashed var(--line);border-radius:14px}
+
+/* Game cards */
+.round{font-family:var(--display);font-weight:700;font-size:15px;color:var(--orange);margin:22px 0 10px;letter-spacing:.5px}
+.game{display:flex;flex-direction:column;gap:2px}
+.game .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}
+.game .meta b{color:var(--orange)}
+.tm{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;font-family:var(--display);font-size:22px;font-weight:700;color:var(--muted);border-left:4px solid transparent}
+.tm.w{color:var(--text);background:var(--panel2);border-left-color:var(--orange)}
+.tm em{font-style:normal;font-size:26px}
+
+/* Leaders */
+.leader{display:flex;gap:14px;align-items:center}
+.leader .ic{width:52px;height:52px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-size:24px;flex:none;transition:transform .4s}
+@media(hover:hover){.card:hover .ic{transform:rotate(180deg)}}
+.leader .lb{font-size:12px;color:var(--muted);font-weight:600}
+.leader .nm{font-family:var(--display);font-size:24px;font-weight:700;line-height:1.1}
+.leader .tmn{font-size:13px;color:var(--muted)}
+.leader .val{margin-left:auto;font-family:var(--display);font-size:42px;font-weight:800;color:var(--orange2)}
+
+/* Honors */
+.honor{display:flex;flex-direction:column;gap:4px}
+.honor .lb{font-size:12px;color:var(--muted);font-weight:600}
+.honor .nm{font-family:var(--display);font-size:30px;font-weight:800}
+.champ{background:linear-gradient(135deg,#14793e,#0f4a2a);border-color:var(--green)}
+
+/* Tables / bars */
+table{width:100%;min-width:640px;border-collapse:collapse}
+th{text-align:left;font-size:12px;color:var(--muted);padding:10px 14px;border-bottom:2px solid var(--line)}
+td{padding:12px 14px;border-bottom:1px solid var(--line);font-size:16px}
+td.n{font-family:var(--display);font-size:24px;font-weight:700}
+tbody tr{transition:background .2s} tbody tr:hover{background:var(--panel2)}
+.tablewrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+.rank{display:grid;grid-template-columns:30px 1fr auto;gap:4px 12px;align-items:center;padding:7px 0}
+.rank .pos{font-family:var(--display);font-weight:800;color:var(--muted);font-size:20px}
+.rank .pn{font-weight:600}
+.rank .pv{font-family:var(--display);font-weight:800;font-size:22px;color:var(--orange2)}
+.rank .bar-bg{grid-column:2/4;height:6px;background:var(--panel2);border-radius:4px;overflow:hidden}
+.rank .bar-fg{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--orange));border-radius:4px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.rank:first-of-type .pos{color:var(--orange)}
+.card h3{font-family:var(--display);font-size:24px;font-weight:800;margin-bottom:8px}
+
+.sponsor{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;text-decoration:none}
+.grid.two{grid-template-columns:repeat(2,1fr);max-width:860px}
+@media(max-width:600px){.grid.two{grid-template-columns:1fr}}
+.slogo{width:100%;height:150px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;overflow:hidden}
+.slogo img{max-width:80%;max-height:80%;object-fit:contain}
+.slogo span{font-family:var(--display);font-weight:800;font-style:italic;font-size:46px;color:var(--orange)}
+.sname{font-family:var(--display);font-weight:800;font-size:24px}
+.sblurb{font-size:14px;color:var(--muted)}
+.cta{margin-top:34px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(120deg,#14793e,#0f4a2a)}
+.cta p{color:#d9eadf;max-width:520px}.cta h3{margin-bottom:4px}
+.btn{background:var(--orange);color:#1a0d02;font-family:var(--display);font-weight:800;font-size:20px;padding:12px 26px;border-radius:10px;text-decoration:none;transition:transform .2s,background .2s;min-height:44px;display:inline-flex;align-items:center}
+.btn:hover{background:var(--orange2);transform:scale(1.05)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px;border-top:1px solid var(--line)}
+
+@media(max-width:900px){
+  .hero{padding:34px 28px;gap:28px}.hero img{width:120px;height:120px}
+  .hero::before,.hero::after{width:360px;height:360px;right:-140px;top:-140px}
+}
+@media(max-width:720px){
+  .ticker{height:34px}.tk{font-size:14px}
+  .bar{flex-wrap:wrap;gap:0;padding:8px 14px 0}
+  .brand img{width:40px;height:40px}.brand span{font-size:21px}
+  nav{margin-left:0;width:calc(100% + 28px);margin-right:-14px;padding:0 6px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent)}
+  nav button{font-size:17px;padding:10px 13px}nav button::after{left:13px;right:13px}
+  main{padding-top:20px}
+  .hero{padding:26px 20px;flex-direction:column;align-items:flex-start;gap:16px;border-radius:16px}
+  .hero img{width:84px;height:84px}.hero p{font-size:16px}
+  .hero::before,.hero::after{width:260px;height:260px;right:-110px;top:-90px;opacity:.55}
+  .stats-row{gap:10px;width:100%}.pill{flex:1 1 0;padding:9px 12px}.pill b{font-size:28px}
+  h2.sec{font-size:25px;margin:26px 0 12px}
+  .toolbar{flex-direction:column;align-items:stretch;gap:10px}
+  .toolbar h1{font-size:34px}
+  .select-wrap{margin-left:0;justify-content:space-between;width:100%}
+  select{flex:1;max-width:60%;font-size:22px;padding:12px 40px 12px 16px;min-height:48px}
+  .tm{font-size:20px}.tm em{font-size:24px}
+  .leader .val{font-size:36px}.leader .nm{font-size:22px}
+  .honor .nm{font-size:26px}
+  td,th{padding:10px}td.n{font-size:21px}
+  footer{padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+  .brand span{font-size:19px}.hero h1{font-size:36px}
+  .leader{gap:10px}.leader .ic{width:42px;height:42px;font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="ticker"><div class="ticker-track" id="ticker"></div></div>
+
+<header>
+  <div class="bar">
+    <a class="brand" data-tab="home"><img src="logo.png" alt="NWIIC logo"><span>NWIIC<small id="leagueName"></small></span></a>
+    <nav id="nav"></nav>
+  </div>
+</header>
+
+<main id="app"></main>
+<footer>&copy; <span id="yr"></span> NWIIC Basketball League &middot; Northwest Indiana Islamic Center</footer>
+
+<script>
+/* =====================================================================
+   EDIT YOUR DATA HERE  —  everything on the site is built from this.
+   All names/teams/numbers below are PLACEHOLDERS. Replace them.
+   ===================================================================== */
+const blankLeaders = () => Object.fromEntries(["points","rebounds","assists","steals","blocks","threes"].map(k =>
+  [k, Array.from({length:5}, () => ({ name: "Player Name", team: "Team", value: 0 }))]));
+
+const LEAGUE = {
+  name: "NWIIC Basketball League",
+  founded: 2022,
+  tagline: "Official website for NWIIC Sports",
+
+  /* ---- ONE ENTRY PER SEASON. Copy a block to add a new year. ---- */
+  seasons: [
+    {
+      year: 2026,
+      champion: "Spurs",
+      runnerUp: "Mavericks",
+      finalsMVP: "Saad Mohammed",
+      threePointWinner: "Sanad Ayyad",
+      /* Finals score is pulled automatically from the game with round: "Finals" below. For years with no games entered, use finalScore: [champion score, runner-up score] */
+      /* TOP 5 single-game highs for this season, best first. Each row: name, team, value */
+      leaders: {
+        points: [
+          { name: "Mohammad Issa", team: "Wizards", value: 49 },
+          { name: "Mohammad Issa", team: "Wizards", value: 42 },
+          { name: "Monsoor Adisa", team: "76ers", value: 41 },
+          { name: "Monsoor Adisa", team: "76ers", value: 40 },
+          { name: "Sayeed Mohammed", team: "Pacers", value: 40 }
+        ],
+        rebounds: [
+          { name: "Adam Hamed", team: "Wizards", value: 25 },
+          { name: "Tehamie Ahmad", team: "Hawks", value: 19 },
+          { name: "Adam Hamed", team: "Wizards", value: 19 },
+          { name: "Anwar Issa", team: "Kings", value: 18 },
+          { name: "Ameen Abdulla", team: "Mavericks", value: 18 }
+        ],
+        assists: [
+          { name: "Saad Mohammed", team: "Spurs", value: 11 },
+          { name: "Laith Issa", team: "Mavericks", value: 10 },
+          { name: "Laith Issa", team: "Mavericks", value: 9 },
+          { name: "Mohammed Issa", team: "Wizards", value: 9 },
+          { name: "Kinan Kudaimi", team: "76ers", value: 9 }
+        ],
+        steals: [
+          { name: "Daoud Issa", team: "Kings", value: 7 },
+          { name: "Daoud Issa", team: "Kings", value: 7 },
+          { name: "Tyler Becich", team: "Hawks", value: 6 },
+          { name: "Monsoor Adisa", team: "76ers", value: 6 },
+          { name: "Monsoor Adisa", team: "76ers", value: 5 }
+        ],
+        blocks: [
+          { name: "Saad Mohammed", team: "Spurs", value: 4 },
+          { name: "Adam Hamed", team: "Adam Hamed", value: 3 },
+          { name: "Daoud Issa", team: "Daoud Issa", value: 3 },
+          { name: "Tahseen Syed", team: "76ers", value: 3 },
+          { name: "Tahseen Syed", team: "76ers", value: 3 }
+        ],
+        threes: [
+          { name: "Omar Estwani", team: "Thunders", value: 7 },
+          { name: "Yusuf Kudaimi", team: "Spurs", value: 6 },
+          { name: "Nabil Abdulla", team: "Spurs", value: 6 },
+          { name: "Sanad Ayyad", team: "Thunders", value: 6 },
+          { name: "Yusuf Kudaimi", team: "Spurs", value: 6 }
+        ]
+      },
+      /* Games: add as many as you want. "round" groups them (Week 1, Semifinals, Finals...) */
+      games: [
+        { date: "Jul 6",  round: "Week 1", home: "Team Alpha",   homeScore: 62, away: "Team Bravo", awayScore: 58 },
+        { date: "Jul 6",  round: "Week 1", home: "Team Charlie", homeScore: 45, away: "Team Delta", awayScore: 51 },
+        { date: "Aug 10", round: "Finals", home: "Team Alpha",   homeScore: 70, away: "Team Bravo", awayScore: 66 }
+      ]
+    },
+    { year: 2025, champion: "Team Bravo", runnerUp: "Team Alpha", finalsMVP: "Player Name", threePointWinner: "Player Name",
+      finalScore: [0, 0],
+      leaders: blankLeaders(), /* replace blankLeaders() with a top-5 list like 2026 above */
+      games: [] },
+    { year: 2024, champion: "Team Charlie", runnerUp: "Team Delta", finalsMVP: "Player Name", threePointWinner: "Player Name",
+      finalScore: [0, 0],
+      leaders: blankLeaders(), /* replace blankLeaders() with a top-5 list like 2026 above */
+      games: [] },
+    { year: 2023, champion: "Team Alpha", runnerUp: "Team Charlie", finalsMVP: "Player Name", threePointWinner: "Player Name",
+      finalScore: [0, 0],
+      leaders: blankLeaders(), /* replace blankLeaders() with a top-5 list like 2026 above */
+      games: [] },
+    { year: 2022, champion: "Team Delta", runnerUp: "Team Bravo", finalsMVP: "Player Name", threePointWinner: "Player Name",
+      finalScore: [0, 0],
+      leaders: blankLeaders(), /* replace blankLeaders() with a top-5 list like 2026 above */
+      games: [] }
+  ],
+
+  /* ---- ALL-TIME SINGLE-GAME RECORDS: TOP 5 for each stat, best first ---- */
+  allTime: {
+    points: [ {name:"Mohammad Issa", value:57, year:2025}, {name:"Tahseen Syed", value:57, year:2025}, {name:"Laith Issa", value:55, year:2023}, {name:"Mahmood Alkhalidi", value:50, year:2025}, {name:"Mohammed Issa", value:49, year:2026} ],
+    rebounds: [ {name:"Player Name", value:0, year:2026}, {name:"Player Name", value:0, year:2025}, {name:"Player Name", value:0, year:2024}, {name:"Player Name", value:0, year:2023}, {name:"Player Name", value:0, year:2022} ],
+    assists: [ {name:"Player Name", value:0, year:2026}, {name:"Player Name", value:0, year:2025}, {name:"Player Name", value:0, year:2024}, {name:"Player Name", value:0, year:2023}, {name:"Player Name", value:0, year:2022} ],
+    steals: [ {name:"Player Name", value:0, year:2026}, {name:"Player Name", value:0, year:2025}, {name:"Player Name", value:0, year:2024}, {name:"Player Name", value:0, year:2023}, {name:"Player Name", value:0, year:2022} ],
+    blocks: [ {name:"Player Name", value:0, year:2026}, {name:"Player Name", value:0, year:2025}, {name:"Player Name", value:0, year:2024}, {name:"Player Name", value:0, year:2023}, {name:"Player Name", value:0, year:2022} ],
+    threes: [ {name:"Player Name", value:0, year:2026}, {name:"Player Name", value:0, year:2025}, {name:"Player Name", value:0, year:2024}, {name:"Player Name", value:0, year:2023}, {name:"Player Name", value:0, year:2022} ],
+    /* Most 3-pointers made in a SEASON (season total) */
+    threesSeason: [ {name:"Player Name", value:0, year:2026}, {name:"Player Name", value:0, year:2025}, {name:"Player Name", value:0, year:2024}, {name:"Player Name", value:0, year:2023}, {name:"Player Name", value:0, year:2022} ]
+  },
+
+  /* ---- SPONSORS (2): logo = image file/URL (optional), url = website (optional) ---- */
+  sponsors: {
+    items: [
+      { name: "Sponsor One", logo: "WatchingTheGame.jpg", url: "", blurb: "A short thank-you or description." },
+      { name: "Sponsor Two", logo: "", url: "", blurb: "A short thank-you or description." }
+    ],
+    contactText: "Want your business on our page? Get in touch about sponsoring next season.",
+    contactEmail: "sponsors@example.com"
+  }
+};
+/* ===================== END OF DATA ===================== */
+
+const CATS = [
+  ["points","Points","🏀"],["rebounds","Rebounds","💪"],["assists","Assists","🎯"],
+  ["steals","Steals","⚡"],["blocks","Blocks","🛡️"],["threes","3-Pointers Made","🔥"]
+];
+const TABS = [["home","Home"],["scores","Scores"],["season","Season Leaders"],["champs","Champions"],["alltime","All-Time"],["sponsors","Sponsors"]];
+const seasons = [...LEAGUE.seasons].sort((a,b)=>b.year-a.year);
+const state = { tab: "home", year: seasons[0].year };
+const $ = s => document.querySelector(s);
+const cur = () => seasons.find(s => s.year == state.year);
+
+/* ---------- shared pieces ---------- */
+function yearSelect(title){
+  return `<div class="toolbar"><h1>${title}</h1>
+    <label class="select-wrap">Season
+      <select id="yearSel" aria-label="Select season">${seasons.map(s=>`<option value="${s.year}" ${s.year==state.year?"selected":""}>${s.year}</option>`).join("")}</select>
+    </label></div>`;
+}
+function gameCard(g,i){
+  const hw = g.homeScore > g.awayScore;
+  return `<div class="card game" style="animation:enter .4s ${i*.05}s both">
+    <div class="meta"><span>${g.date||""}</span><b>FINAL</b></div>
+    <div class="tm ${!hw?"w":""}"><span>${g.away}</span><em data-count="${g.awayScore}">0</em></div>
+    <div class="tm ${hw?"w":""}"><span>${g.home}</span><em data-count="${g.homeScore}">0</em></div></div>`;
+}
+function leaderCard(key,label,icon,d){
+  return `<div class="card leader"><div class="ic">${icon}</div>
+    <div><div class="lb">Most ${label.toLowerCase()} in a game</div><div class="nm">${d.name}</div><div class="tmn">${d.team||""}</div></div>
+    <div class="val" data-count="${d.value}">0</div></div>`;
+}
+function rankList(list){
+  const max = Math.max(...list.map(p=>p.value),1);
+  return list.map((p,i)=>`<div class="rank"><span class="pos">${i+1}</span><span class="pn">${p.name}${[p.team,p.year].filter(Boolean).length?` <small style="color:var(--muted);font-weight:500">${[p.team,p.year].filter(Boolean).join(" · ")}</small>`:""}</span>
+    <span class="pv" data-count="${p.value}">0</span><div class="bar-bg"><div class="bar-fg" data-w="${p.value/max*100}"></div></div></div>`).join("");
+}
+
+/* Finals score as [winner, loser]: uses finalScore if set, else the game with round "Finals" */
+function finalsScore(s){
+  if(s.finalScore) return s.finalScore;
+  const g = s.games.find(g => (g.round||"").trim().toLowerCase() === "finals");
+  if(!g) return null;
+  return g.homeScore > g.awayScore ? [g.homeScore, g.awayScore] : [g.awayScore, g.homeScore];
+}
+
+/* ---------- views ---------- */
+const views = {
+  home(){
+    const s = seasons[0];
+    const games = seasons.reduce((n,x)=>n+x.games.length,0);
+    const recent = s.games.slice(-3).reverse();
+    return `<div class="hero">
+      <img src="logo.png" alt="">
+      <div><h1>${LEAGUE.name}</h1><p>${LEAGUE.tagline}</p>
+        <div class="stats-row">
+          <div class="pill"><b data-count="${seasons.length}">0</b><span>Seasons</span></div>
+          <div class="pill"><b data-count="${games}">0</b><span>Games logged</span></div>
+          <div class="pill"><b>${LEAGUE.founded}</b><span>Founded</span></div>
+        </div></div></div>
+      <h2 class="sec">Reigning champions</h2>
+      <div class="grid">
+        <div class="card champ honor"><span class="lb">${s.year} Champions</span><span class="nm">🏆 ${s.champion}</span></div>
+        <div class="card honor"><span class="lb">Finals MVP</span><span class="nm">${s.finalsMVP}</span></div>
+        <div class="card honor"><span class="lb">3-Point Contest Winner</span><span class="nm">${s.threePointWinner}</span></div>
+      </div>
+      <h2 class="sec">Latest scores</h2>
+      ${recent.length?`<div class="grid">${recent.map(gameCard).join("")}</div>`:`<div class="empty">No games entered for ${s.year} yet.</div>`}
+      <h2 class="sec">${s.year} single-game leaders</h2>
+      <div class="grid">${CATS.map(([k,l,i])=>leaderCard(k,l,i,s.leaders[k][0])).join("")}</div>`;
+  },
+  scores(){
+    const s = cur(), rounds = {};
+    s.games.forEach(g => (rounds[g.round||"Games"] ||= []).push(g));
+    const body = Object.keys(rounds).length
+      ? Object.entries(rounds).map(([r,gs])=>`<div class="round">${r}</div><div class="grid">${gs.map(gameCard).join("")}</div>`).join("")
+      : `<div class="empty">No games entered for ${s.year}. Add them to the <code>games</code> list in the data section.</div>`;
+    return yearSelect("Scores") + body;
+  },
+  season(){
+    const s = cur();
+    return yearSelect(s.year+" Season") + `
+      <h2 class="sec">Honors</h2>
+      <div class="grid">
+        <div class="card champ honor"><span class="lb">Champions</span><span class="nm">🏆 ${s.champion}</span></div>
+        <div class="card honor"><span class="lb">Runner-up</span><span class="nm">${s.runnerUp}</span><span class="lb">Finals: ${(f=>f?f[0]+" – "+f[1]:"—")(finalsScore(s))}</span></div>
+        <div class="card honor"><span class="lb">Finals MVP</span><span class="nm">${s.finalsMVP}</span></div>
+        <div class="card honor"><span class="lb">3-Point Contest Winner</span><span class="nm">${s.threePointWinner}</span></div>
+      </div>
+      <h2 class="sec">League leaders</h2>
+      <div class="grid">${CATS.map(([k,l,i])=>`<div class="card"><h3>${i} Most ${l.toLowerCase()} in a game</h3>${rankList(s.leaders[k])}</div>`).join("")}</div>`;
+  },
+  champs(){
+    return `<div class="toolbar"><h1>Champions</h1></div>
+      <div class="tablewrap"><table><thead><tr><th>Year</th><th>Champion</th><th>Finals Score</th><th>Runner-up</th><th>Finals MVP</th><th>3-Pt Winner</th></tr></thead><tbody>
+      ${seasons.map(s=>`<tr><td class="n">${s.year}</td><td><b>🏆 ${s.champion}</b></td><td class="n">${(f=>f?f[0]+" – "+f[1]:"—")(finalsScore(s))}</td><td>${s.runnerUp}</td><td>${s.finalsMVP}</td><td>${s.threePointWinner}</td></tr>`).join("")}
+      </tbody></table></div>`;
+  },
+  alltime(){
+    return `<div class="toolbar"><h1>All-Time Records</h1></div>
+      <h2 class="sec">Single game</h2>
+      <div class="grid">${CATS.map(([k,l,i])=>`<div class="card"><h3>${i} Most ${l.toLowerCase()} in a game</h3>${rankList(LEAGUE.allTime[k]||[])}</div>`).join("")}</div>
+      <h2 class="sec">Single season</h2>
+      <div class="grid"><div class="card"><h3>🔥 Most 3-pointers made in a season</h3>${rankList(LEAGUE.allTime.threesSeason||[])}</div></div>`;
+  },
+  sponsors(){
+    const S = LEAGUE.sponsors, ini = n => n.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+    return `<div class="toolbar"><h1>Sponsors</h1></div>
+      <p style="color:var(--muted);max-width:560px">Thank you to the businesses who make the league possible.</p>
+      <div class="grid two" style="margin-top:22px">${S.items.map((sp,i)=>`
+        <${sp.url?`a href="${sp.url}" target="_blank" rel="noopener"`:"div"} class="card sponsor" style="animation:enter .5s ${i*.12}s both">
+          <div class="slogo">${sp.logo?`<img src="${sp.logo}" alt="${sp.name} logo">`:`<span>${ini(sp.name)}</span>`}</div>
+          <div class="sname">${sp.name}</div>${sp.blurb?`<div class="sblurb">${sp.blurb}</div>`:""}
+        </${sp.url?"a":"div"}>`).join("")}</div>
+      <div class="card cta"><div><h3>Become a sponsor</h3><p>${S.contactText}</p></div>
+        <a class="btn" href="mailto:${S.contactEmail}">Contact us</a></div>`;
+  }
+};
+
+/* ---------- render + animations ---------- */
+function countUp(){
+  document.querySelectorAll("[data-count]").forEach(el=>{
+    const end = +el.dataset.count, t0 = performance.now(), dur = 900;
+    (function step(t){
+      const p = Math.min((t-t0)/dur,1), e = 1-Math.pow(1-p,3);
+      el.textContent = Math.round(end*e);
+      if(p<1) requestAnimationFrame(step);
+    })(t0);
+  });
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".bar-fg").forEach(b=>b.style.width=b.dataset.w+"%")));
+}
+function render(){
+  $("#app").innerHTML = `<div class="view">${views[state.tab]()}</div>`;
+  document.querySelectorAll("nav button").forEach(b=>{
+    const on = b.dataset.tab===state.tab; b.classList.toggle("on",on);
+    if(on){ const n=$("#nav"); n.scrollTo({left:b.offsetLeft-(n.clientWidth-b.offsetWidth)/2,behavior:"smooth"}); }
+  });
+  const sel = $("#yearSel");
+  if(sel) sel.onchange = e => { state.year = e.target.value; render(); };
+  countUp();
+}
+function go(tab){ state.tab = tab; location.hash = tab; window.scrollTo({top:0,behavior:"smooth"}); render(); }
+
+/* ---------- init ---------- */
+$("#leagueName").textContent = "BASKETBALL LEAGUE";
+$("#yr").textContent = new Date().getFullYear();
+$("#nav").innerHTML = TABS.map(([k,l])=>`<button data-tab="${k}">${l}</button>`).join("");
+document.addEventListener("click", e => { const t = e.target.closest("[data-tab]"); if(t) go(t.dataset.tab); });
+const tk = seasons[0].games.map(g=>`<span class="tk"><i>FINAL</i>${g.away} <b>${g.awayScore}</b> &nbsp;@&nbsp; ${g.home} <b>${g.homeScore}</b></span>`).join("")
+  || `<span class="tk"><i>NWIIC</i>Welcome to the ${LEAGUE.name}</span>`;
+$("#ticker").innerHTML = tk + tk + tk + tk;
+const h = location.hash.slice(1); if(views[h]) state.tab = h;
+render();
+</script>
+</body>
+</html>
