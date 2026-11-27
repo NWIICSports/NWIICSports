@@ -112,6 +112,7 @@ table{width:100%;min-width:640px;border-collapse:collapse}
 th{text-align:left;font-size:12px;color:var(--muted);padding:10px 14px;border-bottom:2px solid var(--line)}
 td{padding:12px 14px;border-bottom:1px solid var(--line);font-size:16px}
 td.n{font-family:var(--display);font-size:24px;font-weight:700}
+table.st{min-width:0}
 tbody tr{transition:background .2s} tbody tr:hover{background:var(--panel2)}
 .tablewrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow-x:auto}
 .rank{display:grid;grid-template-columns:30px 1fr auto;gap:4px 12px;align-items:center;padding:7px 0}
@@ -206,6 +207,17 @@ const LEAGUE = {
       runnerUp: "Mavericks",
       finalsMVP: "Saad Mohammed",
       threePointWinner: "Sanad Ayyad",
+      /* STANDINGS: one row per team. w = wins, l = losses. The table sorts itself by win percentage. */
+      standings: [
+        { team: "Spurs", w: 10, l: 0 },
+        { team: "Mavericks", w: 7, l: 3 },
+        { team: "Hawks", w: 6, l: 4 },
+        { team: "Kings", w: 5, l: 5 },
+        { team: "Wizards", w: 5, l: 5 },
+        { team: "76ers", w: 4, l: 6 },
+        { team: "Pacers", w: 3, l: 7 },
+        { team: "Thunder", w: 0, l: 10 }
+      ],
       /* Finals score is pulled automatically from the game with round: "Finals" below. For years with no games entered, use finalScore: [champion score, runner-up score] */
       /* TOP 5 single-game highs for this season, best first. Each row: name, team, value */
       leaders: {
@@ -261,18 +273,50 @@ const LEAGUE = {
     },
     { year: 2025, champion: "Hawks", runnerUp: "Celtics", finalsMVP: "Yasser Kudaimi", threePointWinner: "Yasser Kudaimi",
       finalScore: [70, 60],
+      standings: [
+        { team: "Grizzlies", w: 7, l: 3 },
+        { team: "Hawks", w: 6, l: 4 },
+        { team: "Hornets", w: 6, l: 4 },
+        { team: "Heat", w: 5, l: 5 },
+        { team: "Celtics", w: 5, l: 5 },
+        { team: "Trailblazers", w: 5, l: 5 },
+        { team: "Knicks", w: 4, l: 6 },
+        { team: "Warriors", w: 2, l: 8 }
+      ],
       leaders: blankLeaders(), /* replace blankLeaders() with a top-5 list like 2026 above */
       games: [] },
     { year: 2024, champion: "Hornets", runnerUp: "Cavaliers", finalsMVP: "Laith Issa", threePointWinner: "Yasser Kudaimi",
       finalScore: [64, 58],
+      standings: [
+        { team: "Hornets", w: 7, l: 3 },
+        { team: "Cavaliers", w: 7, l: 3 },
+        { team: "Timberwolves", w: 6, l: 4 },
+        { team: "Jazz", w: 5, l: 5 },
+        { team: "Nuggets", w: 4, l: 6 },
+        { team: "Pistons", w: 1, l: 9 }
+      ],
       leaders: blankLeaders(), /* replace blankLeaders() with a top-5 list like 2026 above */
       games: [] },
     { year: 2023, champion: "Nuggets", runnerUp: "Suns", finalsMVP: "Saad Mohammed", threePointWinner: "Zaid Safadi",
       finalScore: [64, 61],
+      standings: [
+        { team: "Pelicans", w: 7, l: 3 },
+        { team: "Suns", w: 6, l: 4 },
+        { team: "Lakers", w: 5, l: 5 },
+        { team: "Nuggets", w: 5, l: 5 },
+        { team: "Raptors", w: 4, l: 6 },
+        { team: "Bulls", w: 3, l: 7 }
+      ],
       leaders: blankLeaders(), /* replace blankLeaders() with a top-5 list like 2026 above */
       games: [] },
     { year: 2022, champion: "Bulls", runnerUp: "Magics", finalsMVP: "Sami Ulayyet", threePointWinner: "Anas Belqas",
       finalScore: [86, 71],
+      standings: [
+        { team: "Bulls", w: 6, l: 2 },
+        { team: "Rockets", w: 5, l: 3 },
+        { team: "Magic", w: 3, l: 5 },
+        { team: "Nets", w: 2, l: 6 }
+      ],
       leaders: blankLeaders(), /* replace blankLeaders() with a top-5 list like 2026 above */
       games: [] }
   ],
@@ -305,7 +349,7 @@ const CATS = [
   ["points","Points","🏀"],["rebounds","Rebounds","💪"],["assists","Assists","🎯"],
   ["steals","Steals","⚡"],["blocks","Blocks","🛡️"],["threes","3-Pointers Made","🔥"]
 ];
-const TABS = [["home","Home"],["scores","Scores"],["season","Season Leaders"],["champs","Champions"],["alltime","All-Time"],["sponsors","Sponsors"]];
+const TABS = [["home","Home"],["scores","Scores"],["standings","Standings"],["season","Season Leaders"],["champs","Champions"],["alltime","All-Time"]];
 const seasons = [...LEAGUE.seasons].sort((a,b)=>b.year-a.year);
 const state = { tab: "home", year: seasons[0].year };
 const $ = s => document.querySelector(s);
@@ -376,6 +420,17 @@ const views = {
       ? Object.entries(rounds).map(([r,gs])=>`<div class="round">${r}</div><div class="grid">${gs.map(gameCard).join("")}</div>`).join("")
       : `<div class="empty">No games entered for ${s.year}. Add them to the <code>games</code> list in the data section.</div>`;
     return yearSelect("Scores") + body;
+  },
+  standings(){
+    const s = cur();
+    const rows = (s.standings||[]).map(r=>({...r, pct:(r.w+r.l)?r.w/(r.w+r.l):0}))
+      .sort((a,b)=>b.pct-a.pct || b.w-a.w);
+    const fmt = p => p>=1?"1.000":p.toFixed(3).slice(1);
+    if(!rows.length) return yearSelect("Standings")+`<div class="empty">No standings entered for ${s.year}. Add them to the <code>standings</code> list in the data section.</div>`;
+    return yearSelect("Standings") + `<p style="color:var(--muted);margin:4px 0 16px">${s.year} season &middot; ${rows.length} teams</p>
+      <div class="tablewrap"><table class="st"><thead><tr><th>#</th><th>Team</th><th>W</th><th>L</th><th>PCT</th></tr></thead><tbody>
+      ${rows.map((r,i)=>`<tr style="animation:enter .4s ${i*.05}s both"><td class="n">${i+1}</td><td><b>${r.team}</b>${r.team===s.champion?" 🏆":""}</td><td class="n">${r.w}</td><td class="n">${r.l}</td><td class="n">${fmt(r.pct)}</td></tr>`).join("")}
+      </tbody></table></div>`;
   },
   season(){
     const s = cur();
