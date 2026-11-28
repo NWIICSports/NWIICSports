@@ -96,9 +96,9 @@ select:hover,select:focus{border-color:var(--orange)}
 .leader{display:flex;gap:14px;align-items:center}
 .leader .ic{width:52px;height:52px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-size:24px;flex:none;transition:transform .4s}
 @media(hover:hover){.card:hover .ic{transform:rotate(180deg)}}
-.leader .lb{font-size:12px;color:var(--muted);font-weight:600}
+.leader .lb{font-size:13px;color:var(--muted);font-weight:700}
 .leader .nm{font-family:var(--display);font-size:24px;font-weight:700;line-height:1.1}
-.leader .tmn{font-size:13px;color:var(--muted)}
+.leader .tmn{font-size:15px;color:var(--muted);font-weight:700}
 .leader .val{margin-left:auto;font-family:var(--display);font-size:42px;font-weight:800;color:var(--orange2)}
 
 /* Honors */
@@ -113,6 +113,8 @@ th{text-align:left;font-size:12px;color:var(--muted);padding:10px 14px;border-bo
 td{padding:12px 14px;border-bottom:1px solid var(--line);font-size:16px}
 td.n{font-family:var(--display);font-size:24px;font-weight:700}
 table.st{min-width:0}
+table.st th{font-weight:800;font-size:13px}
+table.st td{font-weight:800;font-size:18px}
 tbody tr{transition:background .2s} tbody tr:hover{background:var(--panel2)}
 .tablewrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow-x:auto}
 .rank{display:grid;grid-template-columns:30px 1fr auto;gap:4px 12px;align-items:center;padding:7px 0}
@@ -262,6 +264,50 @@ const LEAGUE = {
       },
       /* Games: add as many as you want. "round" groups them (Week 1, Semifinals, Finals...) */
       games: [
+        { date: "June 1", round: "Gameday 1", home: "Hawks", homeScore: 52, away: "Thunder", awayScore: 35 },
+        { date: "June 1", round: "Gameday 1", home: "Spurs", homeScore: 75, away: "Wizards", awayScore: 55 },
+        { date: "June 2", round: "Gameday 2", home: "Pacers", homeScore: 42, away: "Mavericks", awayScore: 52 },
+        { date: "June 2", round: "Gameday 2", home: "Kings", homeScore: 77, away: "76ers", awayScore: 65 },
+        { date: "June 6", round: "Gameday 3", home: "Hawks", homeScore: 71, away: "Wizards", awayScore: 81 },
+        { date: "June 6", round: "Gameday 3", home: "Mavericks", homeScore: 69, away: "Thunder", awayScore: 51 },
+        { date: "June 6", round: "Gameday 3", home: "Pacers", homeScore: 58, away: "Kings", awayScore: 55 },
+        { date: "June 6", round: "Gameday 3", home: "76ers", homeScore: 45, away: "Spurs", awayScore: 48 },
+        { date: "June 9", round: "Gameday 4", home: "Thunder", homeScore: 43, away: "Kings", awayScore: 49 },
+        { date: "June 9", round: "Gameday 4", home: "Mavericks", homeScore: 93, away: "Hawks", awayScore: 66 },
+        { date: "June 14", round: "Gameday 5", home: "Kings", homeScore: 49, away: "Mavericks", awayScore: 51 },
+        { date: "June 14", round: "Gameday 5", home: "Pacers", homeScore: 37, away: "Wizards", awayScore: 50 },
+        { date: "June 14", round: "Gameday 5", home: "Thunder", homeScore: 44, away: "Spurs", awayScore: 49 },
+        { date: "June 14", round: "Gameday 5", home: "Hawks", homeScore: 71, away: "76ers", awayScore: 65 },
+        { date: "June 17", round: "Gameday 6", home: "Spurs", homeScore: 61, away: "Pacers", awayScore: 31 },
+        { date: "June 17", round: "Gameday 6", home: "76ers", homeScore: 66, away: "Wizards", awayScore: 75 },
+        { date: "June 21", round: "Gameday 7", home: "Kings", homeScore: 77, away: "Hawks", awayScore: 81 },
+        { date: "June 21", round: "Gameday 7", home: "Spurs", homeScore: 58, away: "Mavericks", awayScore: 48 },
+        { date: "June 21", round: "Gameday 7", home: "Pacers", homeScore: 60, away: "76ers", awayScore: 41 },
+        { date: "June 21", round: "Gameday 7", home: "Wizards", homeScore: 86, away: "Thunder", awayScore: 63 },
+        { date: "June 23", round: "Gameday 8", home: "Hawks", homeScore: 67, away: "Pacers", awayScore: 61 },
+        { date: "June 23", round: "Gameday 8", home: "Spurs", homeScore: 57, away: "Kings", awayScore: 44 },
+        { date: "June 26", round: "Gameday 9", home: "76ers", homeScore: 67, away: "Thunder", awayScore: 45 },
+        { date: "June 26", round: "Gameday 9", home: "Mavericks", homeScore: 62, away: "Wizards", awayScore: 64 },
+        { date: "June 28", round: "Gameday 10", home: "Thunder", homeScore: 48, away: "Pacers", awayScore: 58 },
+        { date: "June 28", round: "Gameday 10", home: "76ers", homeScore: 40, away: "Mavericks", awayScore: 37 },
+        { date: "June 28", round: "Gameday 10", home: "Hawks", homeScore: 65, away: "Spurs", awayScore: 88 },
+        { date: "June 28", round: "Gameday 10", home: "Wizards", homeScore: 63, away: "Kings", awayScore: 69 },
+        { date: "June 30", round: "Gameday 11", home: "Thunder", homeScore: 46, away: "Hawks", awayScore: 54 },
+        { date: "June 30", round: "Gameday 11", home: "Wizards", homeScore: 51, away: "Spurs", awayScore: 64 },
+        { date: "July 1", round: "Gameday 12", home: "76ers", homeScore: 72, away: "Kings", awayScore: 67 },
+        { date: "July 1", round: "Gameday 12", home: "Mavericks", homeScore: 73, away: "Pacers", awayScore: 60 },
+        { date: "July 5", round: "Gameday 13", home: "Spurs", homeScore: 62, away: "76ers", awayScore: 54 },
+        { date: "July 5", round: "Gameday 13", home: "Kings", homeScore: 65, away: "Pacers", awayScore: 49 },
+        { date: "July 5", round: "Gameday 13", home: "Thunder", homeScore: 55, away: "Mavericks", awayScore: 70 },
+        { date: "July 5", round: "Gameday 13", home: "Wizards", homeScore: 68, away: "Hawks", awayScore: 67 },
+        { date: "July 7", round: "Gameday 14", home: "Mavericks", homeScore: 77, away: "Hawks", awayScore: 74 },
+        { date: "July 7", round: "Gameday 14", home: "Kings", homeScore: 71, away: "Thunder", awayScore: 52 },
+        { date: "July 8", round: "Gameday 15", home: "Pacers", homeScore: 50, away: "Spurs", awayScore: 60 },
+        { date: "July 8", round: "Gameday 15", home: "Wizards", homeScore: 65, away: "76ers", awayScore: 74 },
+        { date: "July 14", round: "Quarter-Finals", home: "Spurs", homeScore: 66, away: "Thunder", awayScore: 39 },
+        { date: "July 14", round: "Quarter-Finals", home: "Kings", homeScore: 66, away: "Wizards", awayScore: 59 },
+        { date: "July 15", round: "Quarter-Finals", home: "Mavericks", homeScore: 55, away: "Pacers", awayScore: 49 },
+        { date: "July 15", round: "Quarter-Finals", home: "Hawks", homeScore: 65, away: "76ers", awayScore: 67  },
         { date: "Jul 19",  round: "Semifinals", home: "Spurs",   homeScore: 72, away: "Kings", awayScore: 52 },
         { date: "Jul 19",  round: "Semifinals", home: "Mavericks", homeScore: 68, away: "76ers", awayScore: 49 },
         { date: "July 26", round: "Finals", home: "Spurs",   homeScore: 61, away: "Mavericks", awayScore: 44 }
@@ -324,9 +370,53 @@ const LEAGUE = {
         ]
       },
       games: [
-        { date: "Jul 6",  round: "Week 1", home: "Team Alpha",   homeScore: 62, away: "Team Bravo", awayScore: 58 },
-        { date: "Jul 6",  round: "Week 1", home: "Team Charlie", homeScore: 45, away: "Team Delta", awayScore: 51 },
-        { date: "Aug 10 - Finals", round: "Finals", home: "Spurs",   homeScore: 61, away: "Mavericks", awayScore: 44 }] },
+       { date: "June 3", round: "Gameday 1", home: "Grizzlies", homeScore: 62, away: "Hornets", awayScore: 54 },
+        { date: "June 3", round: "Gameday 1", home: "Heat", homeScore: 67, away: "Hawks", awayScore: 73 },
+        { date: "June 4", round: "Gameday 2", home: "Celtics", homeScore: 95, away: "Knicks", awayScore: 72 },
+        { date: "June 4", round: "Gameday 2", home: "Warriors", homeScore: 54, away: "Trailblazers", awayScore: 50 },
+        { date: "June 8", round: "Gameday 3", home: "Hornets", homeScore: 55, away: "Heat", awayScore: 50 },
+        { date: "June 8", round: "Gameday 3", home: "Trailblazers", homeScore: 71, away: "Knicks", awayScore: 85 },
+        { date: "June 8", round: "Gameday 3", home: "Celtics", homeScore: 58, away: "Hawks", awayScore: 67 },
+        { date: "June 8", round: "Gameday 3", home: "Grizzlies", homeScore: 67, away: "Warriors", awayScore: 56 },
+        { date: "June 10", round: "Gameday 4", home: "Hawks", homeScore: 61, away: "Trailblazers", awayScore: 66 },
+        { date: "June 10", round: "Gameday 4", home: "Knicks", homeScore: 70, away: "Grizzlies", awayScore: 79 },
+        { date: "June 12", round: "Gameday 5", home: "Celtics", homeScore: 67, away: "Heat", awayScore: 71 },
+        { date: "June 12", round: "Gameday 5", home: "Hornets", homeScore: 62, away: "Warriors", awayScore: 49 },
+        { date: "June 15", round: "Gameday 6", home: "Hornets", homeScore: 60, away: "Celtics", awayScore: 57 },
+        { date: "June 15", round: "Gameday 6", home: "Grizzlies", homeScore: 58, away: "Hawks", awayScore: 48 },
+        { date: "June 15", round: "Gameday 6", home: "Heat", homeScore: 58, away: "Trailblazers", awayScore: 54 },
+        { date: "June 15", round: "Gameday 6", home: "Warriors", homeScore: 56, away: "Knicks", awayScore: 68 },
+        { date: "June 17", round: "Gameday 7", home: "Hawks", homeScore: 72, away: "Warriors", awayScore: 43 },
+        { date: "June 17", round: "Gameday 7", home: "Knicks", homeScore: 59, away: "Hornets", awayScore: 85 },
+        { date: "June 18", round: "Gameday 8", home: "Celtics", homeScore: 60, away: "Trailblazers", awayScore: 71 },
+        { date: "June 18", round: "Gameday 8", home: "Grizzlies", homeScore: 67, away: "Heat", awayScore: 65 },
+        { date: "June 22", round: "Gameday 9", home: "Celtics", homeScore: 68, away: "Grizzlies", awayScore: 67 },
+        { date: "June 22", round: "Gameday 9", home: "Hawks", homeScore: 79, away: "Knicks", awayScore: 64 },
+        { date: "June 22", round: "Gameday 9", home: "Warriors", homeScore: 68, away: "Heat", awayScore: 75 },
+        { date: "June 22", round: "Gameday 9", home: "Trailblazers", homeScore: 69, away: "Hornets", awayScore: 62 },
+        { date: "June 24", round: "Gameday 10", home: "Grizzlies", homeScore: 58, away: "Trailblazers", awayScore: 51 },
+        { date: "June 24", round: "Gameday 10", home: "Hornets", homeScore: 52, away: "Hawks", awayScore: 61 },
+        { date: "June 26", round: "Gameday 11", home: "Heat", homeScore: 57, away: "Knicks", awayScore: 51 },
+        { date: "June 26", round: "Gameday 11", home: "Warriors", homeScore: 68, away: "Celtics", awayScore: 66 },
+        { date: "July 6", round: "Gameday 12", home: "Knicks", homeScore: 78, away: "Celtics", awayScore: 82 },
+        { date: "July 6", round: "Gameday 12", home: "Hornets", homeScore: 64, away: "Grizzlies", awayScore: 59 },
+        { date: "July 6", round: "Gameday 12", home: "Hawks", homeScore: 68, away: "Heat", awayScore: 72 },
+        { date: "July 6", round: "Gameday 12", home: "Trailblazers", homeScore: 78, away: "Warriors", awayScore: 72 },
+        { date: "July 8", round: "Gameday 13", home: "Heat", homeScore: 66, away: "Hornets", awayScore: 65 },
+        { date: "July 8", round: "Gameday 13", home: "Hawks", homeScore: 54, away: "Celtics", awayScore: 59 },
+        { date: "July 10", round: "Gameday 14", home: "Warriors", homeScore: 60, away: "Grizzlies", awayScore: 64 },
+        { date: "July 10", round: "Gameday 14", home: "Trailblazers", homeScore: 63, away: "Knicks", awayScore: 66 },
+        { date: "July 13", round: "Gameday 15", home: "Heat", homeScore: 56, away: "Celtics", awayScore: 60 },
+        { date: "July 13", round: "Gameday 15", home: "Grizzlies", homeScore: 91, away: "Knicks", awayScore: 92 },
+        { date: "July 13", round: "Gameday 15", home: "Warriors", homeScore: 54, away: "Hornets", awayScore: 64 },
+        { date: "July 13", round: "Gameday 15", home: "Trailblazers", homeScore: 57, away: "Hawks", awayScore: 76 },
+        { date: "July 20", round: "Quarter-Finals", home: "Hawks", homeScore: 83, away: "Knicks", awayScore: 65 },
+        { date: "July 20", round: "Quarter-Finals", home: "Heat", homeScore: 87, away: "Celtics", awayScore: 88 },
+        { date: "July 20", round: "Quarter-Finals", home: "Hornets", homeScore: 57, away: "Trailblazers", awayScore: 60 },
+        { date: "July 20", round: "Quarter-Finals", home: "Grizzlies", homeScore: 78, away: "Warriors", awayScore: 58 },
+        { date: "July 22", round: "Semi-Finals", home: "Hawks", homeScore: 71, away: "Trailblazers", awayScore: 56 },
+        { date: "July 22", round: "Semi-Finals", home: "Grizzlies", homeScore: 47, away: "Celtics", awayScore: 53 },
+        { date: "July 24", round: "Finals", home: "Hawks", homeScore: 70, away: "Celtics", awayScore: 60 }] },
     { year: 2024, champion: "Hornets", runnerUp: "Cavaliers", finalsMVP: "Laith Issa", threePointWinner: "Yasser Kudaimi",
       finalScore: [64, 58],
       standings: [
@@ -382,9 +472,41 @@ const LEAGUE = {
         ]
       },
       games: [
-        { date: "Jul 6",  round: "Week 1", home: "Team Alpha",   homeScore: 62, away: "Team Bravo", awayScore: 58 },
-        { date: "Jul 6",  round: "Week 1", home: "Team Charlie", homeScore: 45, away: "Team Delta", awayScore: 51 },
-        { date: "Aug 10 - Finals", round: "Finals", home: "Spurs",   homeScore: 61, away: "Mavericks", awayScore: 44 }] },
+        { date: "June 11", round: "Gameday 1", home: "Cavaliers", homeScore: 53, away: "Jazz", awayScore: 64 },
+        { date: "June 11", round: "Gameday 1", home: "Nuggets", homeScore: 43, away: "Wolves", awayScore: 51 },
+        { date: "June 11", round: "Gameday 1", home: "Hornets", homeScore: 53, away: "Pistons", awayScore: 45 },
+        { date: "June 18", round: "Gameday 2", home: "Pistons", homeScore: 53, away: "Jazz", awayScore: 76 },
+        { date: "June 18", round: "Gameday 2", home: "Nuggets", homeScore: 60, away: "Hornets", awayScore: 61 },
+        { date: "June 18", round: "Gameday 2", home: "Wolves", homeScore: 45, away: "Cavaliers", awayScore: 54 },
+        { date: "June 20", round: "Gameday 3", home: "Wolves", homeScore: 63, away: "Hornets", awayScore: 69 },
+        { date: "June 20", round: "Gameday 3", home: "Pistons", homeScore: 48, away: "Cavaliers", awayScore: 52 },
+        { date: "June 20", round: "Gameday 3", home: "Jazz", homeScore: 68, away: "Nuggets", awayScore: 70 },
+        { date: "June 25", round: "Gameday 4", home: "Pistons", homeScore: 72, away: "Nuggets", awayScore: 77 },
+        { date: "June 25", round: "Gameday 4", home: "Hornets", homeScore: 66, away: "Cavaliers", awayScore: 54 },
+        { date: "June 25", round: "Gameday 4", home: "Jazz", homeScore: 64, away: "Wolves", awayScore: 75 },
+        { date: "June 27", round: "Gameday 5", home: "Wolves", homeScore: 58, away: "Pistons", awayScore: 50 },
+        { date: "June 27", round: "Gameday 5", home: "Nuggets", homeScore: 61, away: "Cavaliers", awayScore: 47 },
+        { date: "June 27", round: "Gameday 5", home: "Jazz", homeScore: 72, away: "Hornets", awayScore: 69 },
+        { date: "July 2", round: "Gameday 6", home: "Jazz", homeScore: 54, away: "Cavaliers", awayScore: 71 },
+        { date: "July 2", round: "Gameday 6", home: "Wolves", homeScore: 60, away: "Nuggets", awayScore: 46 },
+        { date: "July 2", round: "Gameday 6", home: "Pistons", homeScore: 44, away: "Hornets", awayScore: 64 },
+        { date: "July 9", round: "Gameday 7", home: "Hornets", homeScore: 50, away: "Nuggets", awayScore: 48 },
+        { date: "July 9", round: "Gameday 7", home: "Jazz", homeScore: 76, away: "Pistons", awayScore: 64 },
+        { date: "July 9", round: "Gameday 7", home: "Cavaliers", homeScore: 62, away: "Wolves", awayScore: 53 },
+        { date: "July 11", round: "Gameday 8", home: "Nuggets", homeScore: 64, away: "Jazz", awayScore: 63 },
+        { date: "July 11", round: "Gameday 8", home: "Hornets", homeScore: 61, away: "Wolves", awayScore: 63 },
+        { date: "July 11", round: "Gameday 8", home: "Cavaliers", homeScore: 76, away: "Pistons", awayScore: 55 },
+        { date: "July 16", round: "Gameday 9", home: "Cavaliers", homeScore: 74, away: "Hornets", awayScore: 57 },
+        { date: "July 16", round: "Gameday 9", home: "Wolves", homeScore: 70, away: "Jazz", awayScore: 86 },
+        { date: "July 16", round: "Gameday 9", home: "Nuggets", homeScore: 50, away: "Pistons", awayScore: 64 },
+        { date: "July 18", round: "Gameday 10", home: "Cavaliers", homeScore: 62, away: "Nuggets", awayScore: 47 },
+        { date: "July 18", round: "Gameday 10", home: "Pistons", homeScore: 65, away: "Wolves", awayScore: 66 },
+        { date: "July 18", round: "Gameday 10", home: "Hornets", homeScore: 95, away: "Jazz", awayScore: 57 },
+        { date: "July 23", round: "First Round", home: "Wolves", homeScore: 62, away: "Pistons", awayScore: 67 },
+        { date: "July 23", round: "First Round", home: "Jazz", homeScore: 66, away: "Nuggets", awayScore: 58 },
+        { date: "July 25", round: "Semi-Finals", home: "Hornets", homeScore: 73, away: "Pistons", awayScore: 50 },
+        { date: "July 25", round: "Semi-Finals", home: "Cavaliers", homeScore: 74, away: "Jazz", awayScore: 63 },
+        { date: "July 28", round: "Finals", home: "Hornets", homeScore: 64, away: "Cavaliers", awayScore: 58 }] },
     { year: 2023, champion: "Nuggets", runnerUp: "Suns", finalsMVP: "Saad Mohammed", threePointWinner: "Zaid Safadi",
       finalScore: [64, 61],
       standings: [
@@ -440,9 +562,41 @@ const LEAGUE = {
         ]
       },
       games: [
-        { date: "Jul 6",  round: "Week 1", home: "Team Alpha",   homeScore: 62, away: "Team Bravo", awayScore: 58 },
-        { date: "Jul 6",  round: "Week 1", home: "Team Charlie", homeScore: 45, away: "Team Delta", awayScore: 51 },
-        { date: "Aug 10 - Finals", round: "Finals", home: "Spurs",   homeScore: 61, away: "Mavericks", awayScore: 44 }] },
+         { date: "June 6",  round: "Gameday 1", home: "Lakers",   homeScore: 72, away: "Suns", awayScore: 69 },
+        { date: "June 6",  round: "Gameday 1", home: "Nuggets", homeScore: 59, away: "Raptors", awayScore: 62 },
+        { date: "June 6",  round: "Gameday 1", home: "Bulls",   homeScore: 48, away: "Pelicans", awayScore: 51 },
+       { date: "June 8", round: "Gameday 2", home: "Lakers", homeScore: 74, away: "Raptors", awayScore: 61 },
+        { date: "June 8", round: "Gameday 2", home: "Nuggets", homeScore: 70, away: "Bulls", awayScore: 66 },
+        { date: "June 8", round: "Gameday 2", home: "Pelicans", homeScore: 40, away: "Suns", awayScore: 77 },
+        { date: "June 13", round: "Gameday 3", home: "Raptors", homeScore: 51, away: "Bulls", awayScore: 44 },
+        { date: "June 13", round: "Gameday 3", home: "Pelicans", homeScore: 72, away: "Lakers", awayScore: 62 },
+        { date: "June 13", round: "Gameday 3", home: "Suns", homeScore: 61, away: "Nuggets", awayScore: 63 },
+        { date: "June 15", round: "Gameday 4", home: "Pelicans", homeScore: 54, away: "Nuggets", awayScore: 51 },
+        { date: "June 15", round: "Gameday 4", home: "Suns", homeScore: 66, away: "Raptors", awayScore: 49 },
+        { date: "June 15", round: "Gameday 4", home: "Lakers", homeScore: 73, away: "Bulls", awayScore: 61 },
+        { date: "June 20", round: "Gameday 5", home: "Nuggets", homeScore: 63, away: "Lakers", awayScore: 56 },
+        { date: "June 20", round: "Gameday 5", home: "Bulls", homeScore: 57, away: "Suns", awayScore: 59 },
+        { date: "June 20", round: "Gameday 5", home: "Raptors", homeScore: 52, away: "Pelicans", awayScore: 73 },
+        { date: "June 22", round: "Gameday 6", home: "Suns", homeScore: 67, away: "Lakers", awayScore: 50 },
+        { date: "June 22", round: "Gameday 6", home: "Pelicans", homeScore: 82, away: "Bulls", awayScore: 41 },
+        { date: "June 22", round: "Gameday 6", home: "Raptors", homeScore: 61, away: "Nuggets", awayScore: 67 },
+        { date: "July 6", round: "Gameday 7", home: "Suns", homeScore: 84, away: "Pelicans", awayScore: 87 },
+        { date: "July 6", round: "Gameday 7", home: "Bulls", homeScore: 83, away: "Nuggets", awayScore: 82 },
+        { date: "July 6", round: "Gameday 7", home: "Raptors", homeScore: 84, away: "Lakers", awayScore: 80 },
+        { date: "July 9", round: "Gameday 8", home: "Bulls", homeScore: 59, away: "Raptors", awayScore: 58 },
+        { date: "July 9", round: "Gameday 8", home: "Lakers", homeScore: 69, away: "Pelicans", awayScore: 37 },
+        { date: "July 9", round: "Gameday 8", home: "Nuggets", homeScore: 76, away: "Suns", awayScore: 81 },
+        { date: "July 13", round: "Gameday 9", home: "Bulls", homeScore: 54, away: "Lakers", awayScore: 62 },
+        { date: "July 13", round: "Gameday 9", home: "Raptors", homeScore: 61, away: "Suns", awayScore: 79 },
+        { date: "July 13", round: "Gameday 9", home: "Nuggets", homeScore: 85, away: "Pelicans", awayScore: 89 },
+        { date: "July 16", round: "Gameday 10", home: "Pelicans", homeScore: 79, away: "Raptors", awayScore: 87 },
+        { date: "July 16", round: "Gameday 10", home: "Lakers", homeScore: 66, away: "Nuggets", awayScore: 71 },
+        { date: "July 16", round: "Gameday 10", home: "Suns", homeScore: 79, away: "Bulls", awayScore: 80 },
+        { date: "July 18", round: "First Round", home: "Lakers", homeScore: 70, away: "Bulls", awayScore: 58 },
+        { date: "July 18", round: "First Round", home: "Nuggets", homeScore: 65, away: "Raptors", awayScore: 63 },
+        { date: "July 20", round: "Semi-Finals", home: "Suns", homeScore: 75, away: "Lakers", awayScore: 67 },
+        { date: "July 20", round: "Semi-Finals", home: "Pelicans", homeScore: 66, away: "Nuggets", awayScore: 67 },
+        { date: "July 23", round: "Finals", home: "Suns",   homeScore: 61, away: "Nuggets", awayScore: 64 }] },
     { year: 2022, champion: "Bulls", runnerUp: "Magic", finalsMVP: "Sami Ulayyet", threePointWinner: "Anass Belqas",
       finalScore: [86, 71],
       standings: [
@@ -541,6 +695,57 @@ const LEAGUE = {
 };
 /* ===================== END OF DATA ===================== */
 
+/* =====================================================================
+   TEAM COLORS
+   - A plain color applies to every year:      "Magic": "#0077C0"
+   - Year-specific colors use an object:        "Bulls": { 2022: "#CE1141", 2023: "#000000" }
+   If a team has year-specific colors and the year isn't listed, the first color is used.
+   ===================================================================== */
+const TEAM_COLORS = {
+  "Magic":        "#0077C0",                                   /* blue (NBA Magic) */
+  "Bulls":        { 2022: "#E4202F", 2023: "#000000" },        /* red 2022, black 2023 */
+  "Nets":         "#A5ACAF",                                   /* grey */
+  "Rockets":      "#FFFFFF",                                   /* white */
+  "Lakers":       "#89CFF0",                                   /* baby blue */
+  "Suns":         "#F26B1D",                                   /* orange */
+  "Raptors":      "#E4202F",                                   /* red */
+  "Nuggets":      { 2023: "#0E2A5C", 2024: "#1E6FE0" },        /* navy 2023, blue 2024 */
+  "Pelicans":     "#FFFFFF",                                   /* white */
+  "Cavaliers":    "#000000",                                   /* black */
+  "Jazz":         "#FFFFFF",                                   /* white */
+  "Timberwolves": "#A5ACAF",                                   /* grey */
+  "Wolves":       "#A5ACAF",                                   /* grey (short name used in 2024 games) */
+  "Hornets":      { 2024: "#89CFF0", 2025: "#8A4FD0" },        /* baby blue 2024, purple 2025 */
+  "Pistons":      "#E4202F",                                   /* red */
+  "Celtics":      "#000000",                                   /* black */
+  "Grizzlies":    "#A5ACAF",                                   /* grey */
+  "Hawks":        { 2025: "#FFFFFF", 2026: "#89CFF0" },        /* white 2025, baby blue 2026 */
+  "Heat":         "#89CFF0",                                   /* baby blue */
+  "Trailblazers": "#E4202F",                                   /* red */
+  "Warriors":     "#F28C1A",                                   /* orange */
+  "Knicks":       "#1F6FD0",                                   /* blue */
+  "Kings":        "#8A4FD0",                                   /* purple */
+  "Mavericks":    "#39FF14",                                   /* neon green */
+  "Pacers":       "#FDBB30",                                   /* yellow */
+  "Wizards":      "#D2B48C",                                   /* tan */
+  "Thunder":      "#0E2A5C",                                   /* navy blue */
+  "Spurs":        "#A5ACAF",                                   /* grey */
+  "76ers":        "#FFFFFF"                                    /* white */
+};
+
+function teamColor(name, year){
+  const v = TEAM_COLORS[name];
+  if(!v) return null;
+  if(typeof v === "string") return v;
+  return v[year] || Object.values(v)[0];
+}
+/* Wraps a team name in its color. */
+function tc(name, year){
+  if(!name) return "";
+  const c = teamColor(name, year);
+  return c ? `<span style="color:${c}">${name}</span>` : name;
+}
+
 const CATS = [
   ["points","Points","🏀"],["rebounds","Rebounds","💪"],["assists","Assists","🎯"],
   ["steals","Steals","⚡"],["blocks","Blocks","🛡️"],["threes","3-Pointers Made","🔥"]
@@ -558,22 +763,25 @@ function yearSelect(title){
       <select id="yearSel" aria-label="Select season">${seasons.map(s=>`<option value="${s.year}" ${s.year==state.year?"selected":""}>${s.year}</option>`).join("")}</select>
     </label></div>`;
 }
-function gameCard(g,i){
+function gameCard(g,i,y){
   const hw = g.homeScore > g.awayScore;
   return `<div class="card game" style="animation:enter .4s ${i*.05}s both">
     <div class="meta"><span>${g.date||""}</span><b>FINAL</b></div>
-    <div class="tm ${!hw?"w":""}"><span>${g.away}</span><em data-count="${g.awayScore}">0</em></div>
-    <div class="tm ${hw?"w":""}"><span>${g.home}</span><em data-count="${g.homeScore}">0</em></div></div>`;
+    <div class="tm ${!hw?"w":""}"><span>${tc(g.away,y)}</span><em data-count="${g.awayScore}">0</em></div>
+    <div class="tm ${hw?"w":""}"><span>${tc(g.home,y)}</span><em data-count="${g.homeScore}">0</em></div></div>`;
 }
-function leaderCard(key,label,icon,d){
+function leaderCard(key,label,icon,d,y){
   return `<div class="card leader"><div class="ic">${icon}</div>
-    <div><div class="lb">${label.toLowerCase()} </div><div class="nm">${d.name}</div><div class="tmn">${d.team||""}</div></div>
+    <div><div class="lb">${label.toLowerCase()} </div><div class="nm">${d.name}</div><div class="tmn">${tc(d.team,y)}</div></div>
     <div class="val" data-count="${d.value}">0</div></div>`;
 }
-function rankList(list){
+function rankList(list,y){
   const max = Math.max(...list.map(p=>p.value),1);
-  return list.map((p,i)=>`<div class="rank"><span class="pos">${i+1}</span><span class="pn">${p.name}${[p.team,p.year].filter(Boolean).length?` <small style="color:var(--muted);font-weight:500">${[p.team,p.year].filter(Boolean).join(" · ")}</small>`:""}</span>
-    <span class="pv" data-count="${p.value}">0</span><div class="bar-bg"><div class="bar-fg" data-w="${p.value/max*100}"></div></div></div>`).join("");
+  return list.map((p,i)=>{
+    const sub = [p.team ? tc(p.team, p.year||y) : "", p.year].filter(Boolean).join(" · ");
+    return `<div class="rank"><span class="pos">${i+1}</span><span class="pn">${p.name}${sub?` <small style="color:var(--muted);font-weight:500">${sub}</small>`:""}</span>
+    <span class="pv" data-count="${p.value}">0</span><div class="bar-bg"><div class="bar-fg" data-w="${p.value/max*100}"></div></div></div>`;
+  }).join("");
 }
 
 /* Finals score as [winner, loser]: uses finalScore if set, else the game with round "Finals" */
@@ -600,20 +808,20 @@ const views = {
         </div></div></div>
       <h2 class="sec">Reigning champions</h2>
       <div class="grid">
-        <div class="card champ honor"><span class="lb">${s.year} Champions</span><span class="nm">🏆 ${s.champion}</span></div>
+        <div class="card champ honor"><span class="lb">${s.year} Champions</span><span class="nm">🏆 ${tc(s.champion,s.year)}</span></div>
         <div class="card honor"><span class="lb">Finals MVP</span><span class="nm">${s.finalsMVP}</span></div>
         <div class="card honor"><span class="lb">3-Point Contest Winner</span><span class="nm">${s.threePointWinner}</span></div>
       </div>
       <h2 class="sec">Latest scores</h2>
-      ${recent.length?`<div class="grid">${recent.map(gameCard).join("")}</div>`:`<div class="empty">No games entered for ${s.year} yet.</div>`}
+      ${recent.length?`<div class="grid">${recent.map((g,i)=>gameCard(g,i,s.year)).join("")}</div>`:`<div class="empty">No games entered for ${s.year} yet.</div>`}
       <h2 class="sec">${s.year} single-game leaders</h2>
-      <div class="grid">${CATS.map(([k,l,i])=>leaderCard(k,l,i,s.leaders[k][0])).join("")}</div>`;
+      <div class="grid">${CATS.map(([k,l,i])=>leaderCard(k,l,i,s.leaders[k][0],s.year)).join("")}</div>`;
   },
   scores(){
     const s = cur(), rounds = {};
     s.games.forEach(g => (rounds[g.round||"Games"] ||= []).push(g));
     const body = Object.keys(rounds).length
-      ? Object.entries(rounds).map(([r,gs])=>`<div class="round">${r}</div><div class="grid">${gs.map(gameCard).join("")}</div>`).join("")
+      ? Object.entries(rounds).map(([r,gs])=>`<div class="round">${r}</div><div class="grid">${gs.map((g,i)=>gameCard(g,i,s.year)).join("")}</div>`).join("")
       : `<div class="empty">No games entered for ${s.year}. Add them to the <code>games</code> list in the data section.</div>`;
     return yearSelect("Scores") + body;
   },
@@ -625,7 +833,7 @@ const views = {
     if(!rows.length) return yearSelect("Standings")+`<div class="empty">No standings entered for ${s.year}. Add them to the <code>standings</code> list in the data section.</div>`;
     return yearSelect("Standings") + `<p style="color:var(--muted);margin:4px 0 16px">${s.year} season &middot; ${rows.length} teams</p>
       <div class="tablewrap"><table class="st"><thead><tr><th>#</th><th>Team</th><th>W</th><th>L</th><th>PCT</th></tr></thead><tbody>
-      ${rows.map((r,i)=>`<tr style="animation:enter .4s ${i*.05}s both"><td class="n">${i+1}</td><td><b>${r.team}</b>${r.team===s.champion?" 🏆":""}</td><td class="n">${r.w}</td><td class="n">${r.l}</td><td class="n">${fmt(r.pct)}</td></tr>`).join("")}
+      ${rows.map((r,i)=>`<tr style="animation:enter .4s ${i*.05}s both"><td class="n">${i+1}</td><td><b>${tc(r.team,s.year)}</b>${r.team===s.champion?" 🏆":""}</td><td class="n">${r.w}</td><td class="n">${r.l}</td><td class="n">${fmt(r.pct)}</td></tr>`).join("")}
       </tbody></table></div>`;
   },
   season(){
@@ -633,18 +841,18 @@ const views = {
     return yearSelect(s.year+" Season") + `
       <h2 class="sec">Honors</h2>
       <div class="grid">
-        <div class="card champ honor"><span class="lb">Champions</span><span class="nm">🏆 ${s.champion}</span></div>
-        <div class="card honor"><span class="lb">Runner-up</span><span class="nm">${s.runnerUp}</span><span class="lb">Finals: ${(f=>f?f[0]+" – "+f[1]:"—")(finalsScore(s))}</span></div>
+        <div class="card champ honor"><span class="lb">Champions</span><span class="nm">🏆 ${tc(s.champion,s.year)}</span></div>
+        <div class="card honor"><span class="lb">Runner-up</span><span class="nm">${tc(s.runnerUp,s.year)}</span><span class="lb">Finals: ${(f=>f?f[0]+" – "+f[1]:"—")(finalsScore(s))}</span></div>
         <div class="card honor"><span class="lb">Finals MVP</span><span class="nm">${s.finalsMVP}</span></div>
         <div class="card honor"><span class="lb">3-Point Contest Winner</span><span class="nm">${s.threePointWinner}</span></div>
       </div>
       <h2 class="sec">League leaders</h2>
-      <div class="grid">${CATS.map(([k,l,i])=>`<div class="card"><h3>${i} ${l}</h3>${rankList(s.leaders[k])}</div>`).join("")}</div>`;
+      <div class="grid">${CATS.map(([k,l,i])=>`<div class="card"><h3>${i} ${l}</h3>${rankList(s.leaders[k],s.year)}</div>`).join("")}</div>`;
   },
   champs(){
     return `<div class="toolbar"><h1>Champions</h1></div>
       <div class="tablewrap"><table><thead><tr><th>Year</th><th>Champion</th><th>Finals Score</th><th>Runner-up</th><th>Finals MVP</th><th>3-Pt Winner</th></tr></thead><tbody>
-      ${seasons.map(s=>`<tr><td class="n">${s.year}</td><td><b>🏆 ${s.champion}</b></td><td class="n">${(f=>f?f[0]+" – "+f[1]:"—")(finalsScore(s))}</td><td>${s.runnerUp}</td><td>${s.finalsMVP}</td><td>${s.threePointWinner}</td></tr>`).join("")}
+      ${seasons.map(s=>`<tr><td class="n">${s.year}</td><td><b>🏆 ${tc(s.champion,s.year)}</b></td><td class="n">${(f=>f?f[0]+" – "+f[1]:"—")(finalsScore(s))}</td><td>${tc(s.runnerUp,s.year)}</td><td>${s.finalsMVP}</td><td>${s.threePointWinner}</td></tr>`).join("")}
       </tbody></table></div>`;
   },
   alltime(){
@@ -697,7 +905,7 @@ $("#leagueName").textContent = "BASKETBALL LEAGUE";
 $("#yr").textContent = new Date().getFullYear();
 $("#nav").innerHTML = TABS.map(([k,l])=>`<button data-tab="${k}">${l}</button>`).join("");
 document.addEventListener("click", e => { const t = e.target.closest("[data-tab]"); if(t) go(t.dataset.tab); });
-const tk = seasons[0].games.map(g=>`<span class="tk"><i>FINAL</i>${g.away} <b>${g.awayScore}</b> &nbsp;@&nbsp; ${g.home} <b>${g.homeScore}</b></span>`).join("")
+const tk = seasons[0].games.slice(-4).map(g=>`<span class="tk"><i>FINAL</i>${tc(g.away,seasons[0].year)} <b>${g.awayScore}</b> &nbsp;@&nbsp; ${tc(g.home,seasons[0].year)} <b>${g.homeScore}</b></span>`).join("")
   || `<span class="tk"><i>NWIIC</i>Welcome to the ${LEAGUE.name}</span>`;
 $("#ticker").innerHTML = tk + tk + tk + tk;
 const h = location.hash.slice(1); if(views[h]) state.tab = h;
