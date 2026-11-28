@@ -126,6 +126,23 @@ tbody tr{transition:background .2s} tbody tr:hover{background:var(--panel2)}
 .rank:first-of-type .pos{color:var(--orange)}
 .card h3{font-family:var(--display);font-size:24px;font-weight:800;margin-bottom:8px}
 
+
+/* Rosters */
+.rost h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rost h3 small{font-family:var(--body);font-size:12px;font-weight:700;color:var(--muted)}
+.rost ul{list-style:none}
+.rost li{display:flex;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:16px}
+.rost li:last-child{border-bottom:0}
+.rost li .jn{font-family:var(--display);font-weight:800;font-size:20px;color:var(--orange2);min-width:34px}
+.rost .none{color:var(--muted);font-size:14px;font-weight:600}
+
+/* All Stars */
+.star{display:flex;align-items:center;gap:14px}
+.star .sn{width:46px;height:46px;border-radius:50%;background:var(--orange);color:#1a0d02;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:24px;flex:none}
+.star .sp{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.1}
+.star .st2{font-size:15px;font-weight:700;color:var(--muted)}
+.star .ico{margin-left:auto;font-size:28px}
+
 .sponsor{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;text-decoration:none}
 .grid.two{grid-template-columns:repeat(2,1fr);max-width:860px}
 @media(max-width:600px){.grid.two{grid-template-columns:1fr}}
@@ -530,7 +547,7 @@ const LEAGUE = {
           { name: "Yusuf Ahmed", team: "Pelicans", value: 25 },
           { name: "Yusuf Ahmed", team: "Pelicans", value: 24 },
           { name: "Nabil Abdulla", team: "Raptors", value: 23 },
-          { name: "Abdullha Abdul", team: "Nuggets", value: 22 }
+          { name: "Abdulha Abdul", team: "Nuggets", value: 22 }
         ],
         assists: [
           { name: "Danyal Raees", team: "Pelicans", value: 10 },
@@ -550,7 +567,7 @@ const LEAGUE = {
           { name: "Yusuf Ahmed", team: "Pelicans", value: 4 },
           { name: "Danyal Raees", team: "Pelicans", value: 3 },
           { name: "Nabil Abdulla", team: "Raptors", value: 3 },
-          { name: "Abdullha Abdul", team: "Nuggets", value: 3 },
+          { name: "Abdulha Abdul", team: "Nuggets", value: 3 },
           { name: "Anass Belqas", team: "Pelicans", value: 3 }
         ],
         threes: [
@@ -614,7 +631,7 @@ const LEAGUE = {
           { name: "Monsoor Adisa", team: "Rockets", value: 38 }
         ],
         rebounds: [
-          { name: "Abdullha Abdul", team: "Nets", value: 20 },
+          { name: "Abdulha Abdul", team: "Nets", value: 20 },
           { name: "Anass Belqas", team: "Magic", value: 19 },
           { name: "Ameen Abdulla", team: "Bulls", value: 19 },
           { name: "Ameen Abdulla", team: "Bulls", value: 18 },
@@ -681,6 +698,116 @@ const LEAGUE = {
     threes: [ {name:"Yusuf Odeh", value:10, year:2024}, {name:"Saad Mohammed", value:9, year:2025}, {name:"Adam Musleh", value:8, year:2022}, {name:"Tahseen Syed", value:8, year:2025}, {name:"Yasser Kudaimi", value:8, year:2025} ],
     /* Most 3-pointers made in a SEASON (season total) */
     threesSeason: [ {name:"Tahseen Syed", value:39, year:2024}, {name:"Laith Issa", value:36, year:2024}, {name:"Laith Issa", value:34, year:2023}, {name:"Yasser Kudaimi", value:34, year:2025}, {name:"Tahseen Syed", value:34, year:2025} ]
+  },
+
+  /* ---- ROSTERS: type each player's name between the quotes. Add or delete slots freely; blank ones are hidden. ---- */
+  rosters: {
+    2026: {
+      "Spurs":         ["Nabil Abdulla", "Ridhwan Adisa", "Rakan Issa", "Idrees Kudaimi", "Yusuf Kudaimi", "Saad Mohammed", "Jad Yehyawi"],
+      "Mavericks":     ["Ameen Abdulla", "Oday Abdulla", "Ayoub Hamed", "Hamza Issa", "Laith Issa", "Omar Mahmoud", "Junaid Siddiqui"],
+      "Hawks":         ["Tehamie Ahmad", "Shaher Awadallah", "Tyler Becich", "Yasser Kudaimi", "Adam Nawab", "Ali Shahzad"],
+      "Kings":         ["Rami Alnahass", "Anass Belqas", "Anwar Issa", "Daoud Issa", "Yazan Kudaimi", "Abdul-Wahab Safadi", "Zaid Safadi"],
+      "Wizards":       ["Badea Ali", "Adnan Al-Kharrat", "Adam Hamed", "Mohammad Issa", "Yazen Issa", "Mohamad Odeh", "Hamza Sulieman"],
+      "76ers":         ["Monsoor Adisa", "Odeh Issa", "Khalid Kamalmaz", "Kinan Kudaimi", "Adam Musleh", "Tahseen Syed"],
+      "Pacers":        ["Abdulha Abdul", "Mahmood Alkhalidi", "Sami Alnahass", "Sayeed Mohammed", "Noah Musleh", "Alex Stiles", "Misbah Sayed"],
+      "Thunder":       ["Mazen Ali", "Maher Awadallah", "Sanad Ayyad", "Omar Estwani", "Sammy Issa", "Yusif Odeh", "Mohammed Ulayyet"]
+    },
+    2025: {
+      "Grizzlies":     ["Mahmood Alkhalidi", "Rami Alnahass", "Osama Estwani", "Yazan Kudaimi", "Junaid Siddiqui", "Sami Ulayyet", ""],
+      "Hawks":         ["Anass Belqas", "Daoud Issa", "Sammy Issa", "Yasser Kudaimi", "Alex Stiles", "Ayham Zahabi", ""],
+      "Hornets":       ["Adnan Al-Kharrat", "Shaher Awadallah", "Omar Estwani", "Laith Issa", "Yusuf Kudaimi", "Sayeed Mohammed", ""],
+      "Heat":          ["Monsoor Adisa", "Sanad Ayyad", "Yazen Issa", "Idrees Kudaimi", "Noah Musleh", "Zaid Safadi", ""],
+      "Celtics":       ["Mazen Ali", "Odeh Issa", "Saad Mohammed", "Ali Shahzad", "Hamza Sulieman", "Misbah Syed", ""],
+      "Trailblazers":  ["Abdulha Abdul", "Nabil Abdulla", "Tehamie Ahmad", "Hosam Estwani", "Adam Hamed", "Anwar Issa", ""],
+      "Knicks":        ["Ridhwan Adisa", "Abood Ali", "Badea Ali", "Mohammad Issa", "Adam Musleh", "Tahseen Syed", ""],
+      "Warriors":      ["Ameen Abdulla", "Hameed Abdulla", "Hamza Issa", "Kinan Kudaimi", "Yusif Odeh", "Jad Yehyawi", ""]
+    },
+    2024: {
+      "Hornets":       ["Nabil Abdulla", "Rami Alnahass", "Laith Issa", "Odeh Issa", "Kinan Kudaimi", "Adam Nawab", "Jad Yehyawi"],
+      "Cavaliers":     ["Ameen Abdulla", "Hameed Abdulla", "Omar Estwani", "Osama Estwani", "Idrees Kudaimi", "Sayeed Mohammed", "Yusif Odeh"],
+      "Timberwolves":  ["Yusuf Ahmed", "Badea Ali", "Mazen Ali", "Yasser Kudaimi", "Noah Musleh", "Malik Safadi", "Beelal Tebry"],
+      "Jazz":          ["Ridhwan Adisa", "Adnan Al-Kharrat", "Azzam Atif", "Hosam Estwani", "Umear Musleh", "Tahseen Syed", "Sami Ulayyet"],
+      "Nuggets":       ["Abdulha Abdul", "Shaher Awadallah", "Anass Belqas", "Saad Mohammed", "Danyal Raees", "Misbah Syed", "Mohammed Ulayyet"],
+      "Pistons":       ["Monsoor Adisa", "Adam Musleh", "Kareem Safadi", "Zaid Safadi", "Ali Shahzad", "Junaid Siddiqui", "Ayman Tebry"]
+    },
+    2023: {
+      "Pelicans":      ["Yusuf Ahmed", "Rami Alnahass", "Shaher Awadallah", "Anass Belqas", "Danyal Raees", "Ayman Tebry"],
+      "Suns":          ["Ameen Abdulla", "Kareem Alfrahan", "Laith Issa", "Odeh Issa", "Tahseen Syed", "Mohammed Ulayyet"],
+      "Lakers":        ["Sanad Ayyad", "Osama Estwani", "Idrees Kudaimi", "Zaid Safadi", "Ali Shahzad", "Junaid Siddiqui", "Alex Stiles"],
+      "Nuggets":       ["Abdulha Abdul", "George Hmad", "Yusuf Kudaimi", "Saad Mohammed", "Adam Musleh", "Noah Musleh", "Sami Ulayyet"],
+      "Raptors":       ["Nabil Abdulla", "Adnan Al-Kharrat", "Kinan Kudaimi", "Sayeed Mohammed", "Beelal Tebry", "Ayham Zahabi"],
+      "Bulls":         ["Monsoor Adisa", "Ridhwan Adisa", "Badea Ali", "Yasser Kudaimi", "Yazan Kudaimi", "Jibril Musleh", "Jad Yehyawi"]
+    },
+    2022: {
+      "Bulls":         ["Ameen Abdulla", "Osama Estwani", "Yusuf Kudaimi", "Adam Musleh", "Tahseen Syed", "Sami Ulayyet", ""],
+      "Rockets":       ["Monsoor Adisa", "Ridhwan Adisa", "Mazen Ali", "Idrees Kudaimi", "Danyal Raees", ""],
+      "Magic":         ["Nabil Abdulla", "Adnan Al-Kharrat", "Anass Belqas", "Yasser Kudaimi", "Jibril Musleh", "Zaid Safadi", ""],
+      "Nets":          ["Abdulha Abdul", "Shaher Awadallah", "Kinan Kudaimi", "Yazan Kudaimi", "Noah Musleh", "Ali Shahzad", ""]
+    }
+  },
+
+  /* ---- ALL STARS: up to 10 per year. Each row: name, team ---- */
+  allStars: {
+    2026: [
+      { name: "Nabil Abdulla", team: "Spurs" },
+      { name: "Sanad Ayyad", team: "Thunder" },
+      { name: "Anwar Issa", team: "Kings" },
+      { name: "Hamza Issa", team: "Mavericks" },
+      { name: "Laith Issa", team: "Mavericks" },
+      { name: "Mohammad Issa", team: "Wizards" },
+      { name: "Yasser Kudaimi", team: "Hawks" },
+      { name: "Saad Mohammed", team: "Spurs" },
+      { name: "Sayeed Mohammed", team: "Pacers" },
+      { name: "Tahseen Syed", team: "76ers" }
+    ],
+    2025: [
+      { name: "Nabil Abdulla", team: "Trail Blazers" },
+      { name: "Monsoor Adisa", team: "Heat" },
+      { name: "Mahmood Alkhalidi", team: "Grizzlies" },
+      { name: "Sanad Ayyad", team: "Heat" },
+      { name: "Anwar Issa", team: "Trailblazers" },
+      { name: "Laith Issa", team: "Hornets" },
+      { name: "Kinan Kudaimi", team: "Warriors" },
+      { name: "Yasser Kudaimi", team: "Hawks" },
+      { name: "Saad Mohammed", team: "Celtics" },
+      { name: "Tahseen Syed", team: "Knicks" }
+    ],
+    2024: [
+      { name: "Nabil Abdulla", team: "Hornets" },
+      { name: "Monsoor Adisa", team: "Pistons" },
+      { name: "Yusuf Ahmed", team: "Timberwolves" },
+      { name: "Anass Belqas", team: "Nuggets" },
+      { name: "Laith Issa", team: "Hornets" },
+      { name: "Yasser Kudaimi", team: "Timberwolves" },
+      { name: "Saad Mohammed", team: "Nuggets" },
+      { name: "Yusif Odeh", team: "Cavaliers" },
+      { name: "Sami Ulayett", team: "Jazz" },
+      { name: "Tahseen Syed", team: "Jazz" }
+    ],
+    2023: [
+      { name: "Nabil Abdulla", team: "Raptors" },
+      { name: "Monsoor Adisa", team: "Bulls" },
+      { name: "Yusuf Ahmed", team: "Pelicans" },
+      { name: "Badea Ali", team: "Bulls" },
+      { name: "Sanad Ayyad", team: "Lakers" },
+      { name: "Anass Belqas", team: "Pelicans" },
+      { name: "Laith Issa", team: "Suns" },
+      { name: "Saad Moammed", team: "Nuggets" },
+      { name: "Ali Shahzad", team: "Lakers" },
+      { name: "Sami Ulayyet", team: "Nuggets" }
+    ],
+    2022: [
+      { name: "Ameen Abdulla", team: "Bulls" },
+      { name: "Monsoor Adisa", team: "Rockets" },
+      { name: "Mazen Ali", team: "Rockets" },
+      { name: "Anass Belqas", team: "Magic" },
+      { name: "Idrees Kudaimi", team: "Rockets" },
+      { name: "Kinan Kudaimi", team: "Nets" },
+      { name: "Yasser Kudaimi", team: "Magic" },
+      { name: "Adam Musleh", team: "Bulls" },
+      { name: "Ali Shahzad", team: "Nets" },
+      { name: "Tahseen Syed", team: "Bulls" }
+    ]
   },
 
   /* ---- SPONSORS (2): logo = image file/URL (optional), url = website (optional) ---- */
@@ -750,7 +877,7 @@ const CATS = [
   ["points","Points","🏀"],["rebounds","Rebounds","💪"],["assists","Assists","🎯"],
   ["steals","Steals","⚡"],["blocks","Blocks","🛡️"],["threes","3-Pointers Made","🔥"]
 ];
-const TABS = [["home","Home"],["scores","Scores"],["standings","Standings"],["season","Season Leaders"],["champs","Champions"],["alltime","All-Time"]];
+const TABS = [["home","Home"],["scores","Scores"],["standings","Standings"],["rosters","Rosters"],["season","Season Leaders"],["allstars","All Stars"],["champs","Champions"],["alltime","All-Time"]];
 const seasons = [...LEAGUE.seasons].sort((a,b)=>b.year-a.year);
 const state = { tab: "home", year: seasons[0].year };
 const $ = s => document.querySelector(s);
@@ -797,6 +924,12 @@ const views = {
   home(){
     const s = seasons[0];
     const games = seasons.reduce((n,x)=>n+x.games.length,0);
+    const players = new Set(
+      Object.values(LEAGUE.rosters||{})
+        .flatMap(yr => Object.values(yr).flat())
+        .map(n => (typeof n==="string" ? n : (n&&n.name)||"").trim().toLowerCase())
+        .filter(Boolean)
+    ).size;
     const recent = s.games.slice(-3).reverse();
     return `<div class="hero">
       <img src="logo.png" alt="">
@@ -804,6 +937,7 @@ const views = {
         <div class="stats-row">
           <div class="pill"><b data-count="${seasons.length}">0</b><span>Seasons</span></div>
           <div class="pill"><b data-count="${games}">0</b><span>Games played</span></div>
+          <div class="pill"><b data-count="${players}">0</b><span>Total players</span></div>
           <div class="pill"><b>${LEAGUE.founded}</b><span>Founded</span></div>
         </div></div></div>
       <h2 class="sec">Reigning champions</h2>
@@ -854,6 +988,30 @@ const views = {
       <div class="tablewrap"><table><thead><tr><th>Year</th><th>Champion</th><th>Finals Score</th><th>Runner-up</th><th>Finals MVP</th><th>3-Pt Winner</th></tr></thead><tbody>
       ${seasons.map(s=>`<tr><td class="n">${s.year}</td><td><b>🏆 ${tc(s.champion,s.year)}</b></td><td class="n">${(f=>f?f[0]+" – "+f[1]:"—")(finalsScore(s))}</td><td>${tc(s.runnerUp,s.year)}</td><td>${s.finalsMVP}</td><td>${s.threePointWinner}</td></tr>`).join("")}
       </tbody></table></div>`;
+  },
+  rosters(){
+    const s = cur();
+    const R = (LEAGUE.rosters||{})[s.year]||{};
+    const teams = (s.standings||[]).map(r=>r.team);
+    Object.keys(R).forEach(t=>{ if(!teams.includes(t)) teams.push(t); });
+    const body = teams.length
+      ? `<div class="grid">${teams.map((t,i)=>{
+          const pl = (R[t]||[]).map(p=>typeof p==="string"?p:(p&&p.name)||"").map(p=>p.trim()).filter(Boolean);
+          return `<div class="card rost" style="animation:enter .4s ${i*.05}s both"><h3>${tc(t,s.year)}<small>${pl.length?pl.length+" players":""}</small></h3>
+            ${pl.length?`<ul>${pl.map(p=>`<li><span>${p}</span></li>`).join("")}</ul>`
+            :`<div class="none">Roster not entered yet.</div>`}</div>`; }).join("")}</div>`
+      : `<div class="empty">No teams entered for ${s.year}.</div>`;
+    return yearSelect("Rosters") + `<p style="color:var(--muted);margin:4px 0 16px">${s.year} season &middot; ${teams.length} teams</p>` + body;
+  },
+  allstars(){
+    const s = cur();
+    const list = ((LEAGUE.allStars||{})[s.year]||[]).slice(0,10);
+    const body = list.length
+      ? `<div class="grid">${list.map((p,i)=>`<div class="card star" style="animation:enter .4s ${i*.05}s both">
+          <div><div class="sp">${p.name}</div><div class="st2">${tc(p.team,s.year)}</div></div>
+          <div class="ico">⭐</div></div>`).join("")}</div>`
+      : `<div class="empty">No All-Stars entered for ${s.year} yet. Add them to the <code>allStars</code> list in the data section.</div>`;
+    return yearSelect("All Stars") + `<p style="color:var(--muted);margin:4px 0 16px">${s.year} All-Star team &middot; ${list.length} of 10 players</p>` + body;
   },
   alltime(){
     return `<div class="toolbar"><h1>All-Time Records</h1></div>
