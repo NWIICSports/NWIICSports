@@ -1,4 +1,4 @@
-## Hi there 👋
+Change scores and standings are at line 900
 
 <!--
 **NWIICSports/NWIICSports** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
