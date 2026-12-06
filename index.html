@@ -240,6 +240,10 @@ footer a{color:var(--orange2);text-decoration:none}footer a:hover{text-decoratio
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+/* Tiebreaker badges and notes */
+.tbadge{font-family:var(--display);font-size:13px;letter-spacing:.8px;background:var(--orange);color:#1a0d02;padding:3px 9px;border-radius:6px}
+.tbnote{color:var(--muted);font-size:14px;margin-top:14px}
+.tbnotes{color:var(--muted);font-size:14px;margin:8px 0 0 20px}
 
 /* Readability update: remove text glow and use bold typography throughout. */
 body, body *{font-weight:700 !important;text-shadow:none !important}
@@ -283,7 +287,9 @@ const LEAGUE = {
       runnerUp: "Mavericks",
       finalsMVP: "Saad Mohammed",
       threePointWinner: "Sanad Ayyad",
-      /* STANDINGS: one row per team. w = wins, l = losses. The table sorts itself by win percentage. */
+      /* STANDINGS: team list (and fallback W/L). When games are entered below, the table is
+         calculated automatically from the Gameday scores (W, L, PF, PA, point differential,
+         tiebreakers). Tiebreakers: 1) point differential, 2) head-to-head. */
       standings: [
         { team: "Spurs", w: 10, l: 0 },
         { team: "Mavericks", w: 7, l: 3 },
@@ -893,7 +899,7 @@ const JR_LEAGUE = {
     { year: 2026,   /* CURRENT SEASON */
       champion: "", runnerUp: "",
       scheduleNote: "No games Nov 28, Dec 26 or Jan 2. Schedule is subject to change.",
-      /* Standings: update w / l after each gameday */
+      /* Standings: calculated automatically from the finished games below (tiebreakers: point differential, then head-to-head) */
       standings: [ { team:"Red Raiders", w:3, l:1 }, { team:"Beavers", w:0, l:4 }, { team:"Cougars", w:1, l:3 }, { team:"Yellowjackets", w:4, l:0 } ],
       /* UPCOMING games - the next 2 show in the strip on the Home page; all show on the Schedule tab */
       schedule: [
@@ -1068,10 +1074,97 @@ const SITES = {
   main:{ logo:"NWIICmain.png", name:"NWIIC", sub:"SPORTS", menu:"NWIIC Main", menuSub:"All NWIIC sports", tabs:[], start:"home" },
   men:{ logo:"NWIICmen.png", name:"NWIIC", sub:"BASKETBALL LEAGUE", menu:"Men's League", menuSub:"Basketball", data:LEAGUE, tabs:TABS, start:"home" },
   jr:{ logo:"NWIICjr.png", name:"NWIIC JR", sub:"JUNIOR LEAGUE", menu:"Junior League", menuSub:"Junior basketball", data:JR_LEAGUE, start:"home",
-       tabs:[["home","Home"],["standings","Standings"],["schedule","Schedule"],["scores","Scores"],["champs","Champions"],["rosters","Rosters"]] }
+       tabs:[["home","Home"],["standings","Standings"],["schedule","Schedule"],["scores","Scores"],["season","Season Leaders"],["champs","Champions"],["alltime","All-Time"],["rosters","Rosters"]] }
 };
 const $ = s => document.querySelector(s);
 const cur = () => seasons.find(s => s.year == state.year);
+
+/* ---------- standings engine (auto-calculated from games) ---------- */
+/* Tiebreakers: 1) point differential, 2) head-to-head */
+const TEAM_ALIAS = { "Wolves":"Timberwolves" };
+const canon = n => TEAM_ALIAS[n] || n;
+const isReg = g => /^gameday/i.test((g.round||"").trim());
+const fmtPct = p => p>=1 ? "1.000" : p.toFixed(3).slice(1);
+const fmtD = d => d==null ? "–" : (d>0 ? "+"+d : ""+d);
+
+function buildStandings(s){
+  const reg = (s.games||[]).filter(g => isReg(g) && g.homeScore!=null && g.awayScore!=null);
+  if(!reg.length){
+    const rows = (s.standings||[]).map(r=>({team:r.team,w:r.w,l:r.l,pf:null,pa:null,diff:null,pct:(r.w+r.l)?r.w/(r.w+r.l):0}))
+      .sort((a,b)=>b.pct-a.pct||b.w-a.w);
+    return {rows, notes:[]};
+  }
+  const T = {};
+  const get = n => T[n] ||= {team:n,w:0,l:0,pf:0,pa:0,hw:{},gp:{}};
+  (s.standings||[]).forEach(r=>get(canon(r.team)));
+  reg.forEach(g=>{
+    const h = get(canon(g.home)), a = get(canon(g.away));
+    h.pf+=g.homeScore; h.pa+=g.awayScore; a.pf+=g.awayScore; a.pa+=g.homeScore;
+    h.gp[a.team]=(h.gp[a.team]||0)+1; a.gp[h.team]=(a.gp[h.team]||0)+1;
+    if(g.homeScore>g.awayScore){ h.w++; a.l++; h.hw[a.team]=(h.hw[a.team]||0)+1; }
+    else { a.w++; h.l++; a.hw[h.team]=(a.hw[h.team]||0)+1; }
+  });
+  const rows = Object.values(T);
+  rows.forEach(r=>{ r.pct=(r.w+r.l)?r.w/(r.w+r.l):0; r.diff=r.pf-r.pa; });
+  rows.sort((a,b)=>b.pct-a.pct||b.w-a.w);
+  const out=[], notes=[];
+  for(let i=0;i<rows.length;){
+    let j=i; while(j<rows.length && rows[j].w===rows[i].w && rows[j].l===rows[i].l) j++;
+    let grp = rows.slice(i,j);
+    if(grp.length>1){
+      grp.sort((a,b)=>b.diff-a.diff);
+      const fin=[];
+      for(let k=0;k<grp.length;){
+        let m=k; while(m<grp.length && grp[m].diff===grp[k].diff) m++;
+        const sub = grp.slice(k,m);
+        if(sub.length>1){
+          const names = sub.map(x=>x.team);
+          sub.forEach(x=>{ let w=0,gp=0; names.forEach(n=>{ if(n!==x.team){ w+=x.hw[n]||0; gp+=x.gp[n]||0; } });
+            x.h2h = gp ? w/gp : .5; x.h2hRec = w+"-"+(gp-w); });
+          sub.sort((a,b)=>b.h2h-a.h2h || b.pf-a.pf);
+          sub.forEach(x=>x.tb = sub.some(y=>y.h2h!==x.h2h) ? "H2H" : "PF");
+        } else sub[0].tb = "PD";
+        fin.push(...sub); k=m;
+      }
+      grp = fin;
+      for(let k=0;k<grp.length-1;k++){
+        const a=grp[k], b=grp[k+1];
+        const why = a.diff!==b.diff ? `point differential (${fmtD(a.diff)} vs ${fmtD(b.diff)})`
+                  : a.h2h!==b.h2h ? `head-to-head (${a.h2hRec} vs ${b.h2hRec})` : `points scored`;
+        notes.push(`${tc(a.team,s.year)} over ${tc(b.team,s.year)} (tied ${a.w}-${a.l}): ${why}`);
+      }
+    }
+    out.push(...grp); i=j;
+  }
+  return {rows:out, notes};
+}
+
+function standingsTable(s, rows){
+  return `<div class="tablewrap"><table class="st"><thead><tr><th>#</th><th>Team</th><th>W</th><th>L</th><th>PCT</th><th>PF</th><th>PA</th><th>DIFF</th><th>TB</th></tr></thead><tbody>
+  ${rows.map((r,i)=>`<tr style="animation:enter .4s ${i*.05}s both"><td class="n">${i+1}</td><td><b>${tc(r.team,s.year)}</b>${r.team===s.champion?" 🏆":""}</td><td class="n">${r.w}</td><td class="n">${r.l}</td><td class="n">${fmtPct(r.pct)}</td><td class="n">${r.pf==null?"–":r.pf}</td><td class="n">${r.pa==null?"–":r.pa}</td><td class="n">${fmtD(r.diff)}</td><td>${r.tb?`<span class="tbadge">${r.tb}</span>`:""}</td></tr>`).join("")}
+  </tbody></table></div>`;
+}
+
+/* Team season scoring averages for the All-Time tab (regular season) */
+function seasonAverages(data){
+  const rows=[];
+  (data||LEAGUE).seasons.forEach(s=>buildStandings(s).rows.forEach(r=>{
+    const gp=r.w+r.l; if(r.pf!=null && gp) rows.push({team:r.team,year:s.year,ppg:r.pf/gp,papg:r.pa/gp});
+  }));
+  const mk=(k,dir)=>[...rows].sort((a,b)=>dir*(a[k]-b[k])).slice(0,5).map(r=>({name:tc(r.team,r.year),year:r.year,value:+r[k].toFixed(1)}));
+  return {off:mk("ppg",-1), def:mk("papg",1)};
+}
+/* One season: every team ranked by points per game / points allowed per game */
+function teamScoring(s){
+  const rows=buildStandings(s).rows.filter(r=>r.pf!=null&&(r.w+r.l)).map(r=>({team:r.team,ppg:r.pf/(r.w+r.l),papg:r.pa/(r.w+r.l)}));
+  const mk=(k,d)=>rows.slice().sort((a,b)=>d*(a[k]-b[k])).map(r=>({name:tc(r.team,s.year),value:+r[k].toFixed(1)}));
+  return {off:mk("ppg",-1), def:mk("papg",1)};
+}
+function scoringCards(a,t1,t2){
+  if(!a.off.length) return `<div class="empty">No games entered yet.</div>`;
+  return `<div class="grid"><div class="card"><h3>${t1||"📈 Points per game"}</h3>${rankList(a.off,null,{dec:1})}</div>
+    <div class="card"><h3>${t2||"🧱 Points allowed per game"}</h3>${rankList(a.def,null,{dec:1,invert:true})}</div></div>`;
+}
 
 /* ---------- shared pieces ---------- */
 function yearSelect(title){
@@ -1093,12 +1186,13 @@ function leaderCard(key,label,icon,d,y){
     <div><div class="lb">${label.toLowerCase()} </div><div class="nm">${d.name}</div><div class="tmn">${tc(d.team,y)}</div></div>
     <div class="val" data-count="${d.value}">0</div></div>`;
 }
-function rankList(list,y){
-  const max = Math.max(...list.map(p=>p.value),1);
+function rankList(list,y,o={}){
+  const max = Math.max(...list.map(p=>p.value),1), min = Math.min(...list.map(p=>p.value));
   return list.map((p,i)=>{
     const sub = [p.team ? tc(p.team, p.year||y) : "", p.year].filter(Boolean).join(" · ");
+    const w = o.invert ? min/p.value*100 : p.value/max*100;
     return `<div class="rank"><span class="pos">${i+1}</span><span class="pn">${p.name}${sub?` <small style="color:var(--muted);font-weight:500">${sub}</small>`:""}</span>
-    <span class="pv" data-count="${p.value}">0</span><div class="bar-bg"><div class="bar-fg" data-w="${p.value/max*100}"></div></div></div>`;
+    <span class="pv" data-count="${p.value}" data-dec="${o.dec||0}">0</span><div class="bar-bg"><div class="bar-fg" data-w="${w}"></div></div></div>`;
   }).join("");
 }
 
@@ -1167,8 +1261,7 @@ const views = {
     const players = new Set(Object.values(LG.rosters||{}).flatMap(yr=>Object.values(yr).flat())
       .map(n => (typeof n==="string" ? n : (n && !/coach/i.test(n.role||"") && n.name)||"").trim().toLowerCase()).filter(Boolean)).size;
     const champ = seasons.find(x=>x.champion);
-    const fmt = p => p>=1?"1.000":p.toFixed(3).slice(1);
-    const rows = (s.standings||[]).map(r=>({...r,pct:(r.w+r.l)?r.w/(r.w+r.l):0})).sort((a,b)=>b.pct-a.pct||b.w-a.w).slice(0,4);
+    const rows = buildStandings(s).rows.slice(0,4);
     const recent = (s.games||[]).slice(-4).reverse();
     return gameStrip(s) + `<div class="hero">
       <img src="${SITES.jr.logo}" alt="">
@@ -1184,8 +1277,7 @@ const views = {
         ${champ.runnerUp?`<div class="card honor"><span class="lb">Runner-up</span><span class="nm">${tc(champ.runnerUp,champ.year)}</span></div>`:""}
         ${(f=>f?`<div class="card honor"><span class="lb">Championship score</span><span class="nm">${f[0]} – ${f[1]}</span></div>`:"")(finalsScore(champ))}</div>` : "")
       + `<h2 class="sec">${s.year} standings</h2>`
-      + (rows.length ? `<div class="tablewrap"><table class="st"><thead><tr><th>#</th><th>Team</th><th>W</th><th>L</th><th>PCT</th></tr></thead><tbody>
-        ${rows.map((r,i)=>`<tr><td class="n">${i+1}</td><td><b>${tc(r.team,s.year)}</b></td><td class="n">${r.w}</td><td class="n">${r.l}</td><td class="n">${fmt(r.pct)}</td></tr>`).join("")}</tbody></table></div>
+      + (rows.length ? `${standingsTable(s,rows)}
         <p style="margin-top:14px"><a class="btn" data-tab="standings" href="javascript:void(0)">Full standings</a></p>`
         : `<div class="empty">No standings entered for ${s.year} yet.</div>`)
       + (recent.length ? `<h2 class="sec">Latest scores</h2><div class="grid">${recent.map((g,i)=>gameCard(g,i,s.year)).join("")}</div>` : "");
@@ -1199,18 +1291,24 @@ const views = {
     return yearSelect("Scores") + body;
   },
   standings(){
-    const s = cur();
-    const rows = (s.standings||[]).map(r=>({...r, pct:(r.w+r.l)?r.w/(r.w+r.l):0}))
-      .sort((a,b)=>b.pct-a.pct || b.w-a.w);
-    const fmt = p => p>=1?"1.000":p.toFixed(3).slice(1);
+    const s = cur(), {rows, notes} = buildStandings(s);
     if(!rows.length) return yearSelect("Standings")+`<div class="empty">No standings entered for ${s.year}. Add them to the <code>standings</code> list in the data section.</div>`;
-    return yearSelect("Standings") + `<p style="color:var(--muted);margin:4px 0 16px">${s.year} season &middot; ${rows.length} teams</p>
-      <div class="tablewrap"><table class="st"><thead><tr><th>#</th><th>Team</th><th>W</th><th>L</th><th>PCT</th></tr></thead><tbody>
-      ${rows.map((r,i)=>`<tr style="animation:enter .4s ${i*.05}s both"><td class="n">${i+1}</td><td><b>${tc(r.team,s.year)}</b>${r.team===s.champion?" 🏆":""}</td><td class="n">${r.w}</td><td class="n">${r.l}</td><td class="n">${fmt(r.pct)}</td></tr>`).join("")}
-      </tbody></table></div>`;
+    return yearSelect("Standings") + `<p style="color:var(--muted);margin:4px 0 16px">${s.year} season &middot; ${rows.length} teams</p>`
+      + standingsTable(s, rows)
+      + `<p class="tbnote">Tiebreakers: 1) point differential, 2) head-to-head. <b>PD</b> = decided by point differential, <b>H2H</b> = decided by head-to-head. Regular season only.</p>`
+      + (notes.length ? `<ul class="tbnotes">${notes.map(n=>`<li>${n}</li>`).join("")}</ul>` : "");
   },
   season(){
     const s = cur();
+    if(state.site==="jr"){
+      const f = finalsScore(s);
+      return yearSelect(s.year+" Season") + `<h2 class="sec">Honors</h2><div class="grid">`
+        + (s.champion
+          ? `<div class="card champ honor"><span class="lb">Champions</span><span class="nm">🏆 ${tc(s.champion,s.year)}</span></div>
+             <div class="card honor"><span class="lb">Runner-up</span><span class="nm">${tc(s.runnerUp,s.year)}</span>${f?`<span class="lb">Championship: ${f[0]} – ${f[1]}</span>`:""}</div>`
+          : `<div class="card honor"><span class="lb">Champions</span><span class="nm">Season in progress</span></div>`)
+        + `</div><h2 class="sec">Team scoring</h2>` + scoringCards(teamScoring(s));
+    }
     return yearSelect(s.year+" Season") + `
       <h2 class="sec">Honors</h2>
       <div class="grid">
@@ -1220,7 +1318,8 @@ const views = {
         <div class="card honor"><span class="lb">3-Point Contest Winner</span><span class="nm">${s.threePointWinner}</span></div>
       </div>
       <h2 class="sec">League leaders</h2>
-      <div class="grid">${CATS.map(([k,l,i])=>`<div class="card"><h3>${i} ${l}</h3>${rankList(s.leaders[k],s.year)}</div>`).join("")}</div>`;
+      <div class="grid">${CATS.map(([k,l,i])=>`<div class="card"><h3>${i} ${l}</h3>${rankList(s.leaders[k],s.year)}</div>`).join("")}</div>
+      <h2 class="sec">Team scoring</h2>${scoringCards(teamScoring(s))}`;
   },
   champs(){
     const jr = state.site==="jr";
@@ -1274,11 +1373,19 @@ const views = {
     return yearSelect("All Stars") + `<p style="color:var(--muted);margin:4px 0 16px">${s.year} All-Star team &middot; ${list.length} of 10 players</p>` + body;
   },
   alltime(){
+    if(state.site==="jr") return `<div class="toolbar"><h1>All-Time Records</h1></div>
+      <h2 class="sec">Team scoring (season averages)</h2>` + (a=>scoringCards(a,"📈 Most points per game","🧱 Fewest points allowed per game"))(seasonAverages(LG))
+      + `<p class="tbnote">Regular season only. The current season counts the games played so far.</p>`;
     return `<div class="toolbar"><h1>All-Time Records</h1></div>
       <h2 class="sec">Single game</h2>
       <div class="grid">${CATS.map(([k,l,i])=>`<div class="card"><h3>${i} ${l}</h3>${rankList(LEAGUE.allTime[k]||[])}</div>`).join("")}</div>
       <h2 class="sec">Single season</h2>
-      <div class="grid"><div class="card"><h3>🔥  3-pointers made in a season</h3>${rankList(LEAGUE.allTime.threesSeason||[])}</div></div>`;
+      <div class="grid"><div class="card"><h3>🔥  3-pointers made in a season</h3>${rankList(LEAGUE.allTime.threesSeason||[])}</div></div>
+      ${(a=>`<h2 class="sec">Team scoring (season averages)</h2>
+      <div class="grid">
+        <div class="card"><h3>📈 Most points per game</h3>${rankList(a.off,null,{dec:1})}</div>
+        <div class="card"><h3>🧱 Fewest points allowed per game</h3>${rankList(a.def,null,{dec:1,invert:true})}</div>
+      </div>`)(seasonAverages())}`;
   },
   sponsors(){
     const S = LEAGUE.sponsors, ini = n => n.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
@@ -1297,10 +1404,10 @@ const views = {
 /* ---------- render + animations ---------- */
 function countUp(){
   document.querySelectorAll("[data-count]").forEach(el=>{
-    const end = +el.dataset.count, t0 = performance.now(), dur = 900;
+    const end = +el.dataset.count, t0 = performance.now(), dur = 900, dec = +el.dataset.dec||0;
     (function step(t){
       const p = Math.min((t-t0)/dur,1), e = 1-Math.pow(1-p,3);
-      el.textContent = Math.round(end*e);
+      el.textContent = (end*e).toFixed(dec);
       if(p<1) requestAnimationFrame(step);
     })(t0);
   });
