@@ -245,6 +245,28 @@ footer a{color:var(--orange2);text-decoration:none}footer a:hover{text-decoratio
 .tbnote{color:var(--muted);font-size:14px;margin-top:14px}
 .tbnotes{color:var(--muted);font-size:14px;margin:8px 0 0 20px}
 
+/* Share, calendar and passcode */
+button.btn{border:0;cursor:pointer}
+.sharewrap{margin-top:10px}
+.sharebtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-family:var(--display);font-size:18px;cursor:pointer;min-height:44px;transition:border-color .2s,background .2s}
+.sharebtn:hover{border-color:var(--orange);background:var(--line)}
+.sharebtn svg{width:18px;height:18px;flex:none}
+.sharemenu{display:none;margin-top:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sharemenu.open{display:block}
+.sharemenu button{display:block;width:100%;background:none;border:0;border-top:1px solid var(--line);color:var(--text);text-align:left;padding:11px 14px;font-family:var(--display);font-size:18px;cursor:pointer;min-height:44px}
+.sharemenu button:first-child{border-top:0}
+.sharemenu button:hover{background:var(--line)}
+.toast{font-size:13px;color:var(--orange2);min-height:16px;margin-top:6px}
+.calbtn{margin-top:10px;width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-family:var(--display);font-size:18px;cursor:pointer;min-height:44px}
+.calbtn:hover{border-color:var(--orange);background:var(--line)}
+.pcin{width:100%;background:var(--panel2);color:var(--text);border:2px solid var(--line);border-radius:10px;padding:12px 14px;font:700 20px var(--body);margin-bottom:8px}
+.pcin:focus{border-color:var(--orange);outline:none}
+.pcerr{color:#ff8a8a;font-size:14px;min-height:20px;margin-bottom:10px}
+
+.quiet{background:none;border:0;color:var(--muted);opacity:.3;font-size:16px;cursor:pointer;padding:10px;min-height:44px;min-width:44px;transition:opacity .2s}
+.quiet:hover,.quiet:focus-visible{opacity:.9}
+a.back{color:var(--orange2);text-decoration:none;font-size:15px}a.back:hover{text-decoration:underline}
+
 /* Readability update: remove text glow and use bold typography throughout. */
 body, body *{font-weight:700 !important;text-shadow:none !important}
 </style>
@@ -1069,7 +1091,8 @@ const CATS = [
 ];
 const TABS = [["home","Home"],["scores","Scores"],["standings","Standings"],["rosters","Rosters"],["season","Season Leaders"],["allstars","All Stars"],["champs","Champions"],["alltime","All-Time"]];
 let LG = LEAGUE, seasons = [];
-const state = { site:"main", tab:"home", year:null };
+const state = { site:"main", tab:"home", year:null, unlocked:false };
+try{ state.unlocked = sessionStorage.getItem("nwiicU")==="1"; }catch(e){}
 const SITES = {
   main:{ logo:"NWIICmain.png", name:"NWIIC", sub:"SPORTS", menu:"NWIIC Main", menuSub:"All NWIIC sports", tabs:[], start:"home" },
   men:{ logo:"NWIICmen.png", name:"NWIIC", sub:"BASKETBALL LEAGUE", menu:"Men's League", menuSub:"Basketball", data:LEAGUE, tabs:TABS, start:"home" },
@@ -1152,7 +1175,7 @@ function seasonAverages(data){
     const gp=r.w+r.l; if(r.pf!=null && gp) rows.push({team:r.team,year:s.year,ppg:r.pf/gp,papg:r.pa/gp});
   }));
   const mk=(k,dir)=>[...rows].sort((a,b)=>dir*(a[k]-b[k])).slice(0,5).map(r=>({name:tc(r.team,r.year),year:r.year,value:+r[k].toFixed(1)}));
-  return {off:mk("ppg",-1), def:mk("papg",1)};
+  return {off:mk("ppg",-1), def:mk("papg",1), offLow:mk("ppg",1), defHigh:mk("papg",-1)};
 }
 /* One season: every team ranked by points per game / points allowed per game */
 function teamScoring(s){
@@ -1176,10 +1199,14 @@ function yearSelect(title){
 function gameCard(g,i,y){
   const hasS = g.homeScore!=null && g.awayScore!=null, hw = hasS && g.homeScore>g.awayScore, aw = hasS && g.awayScore>g.homeScore;
   const sc = v => v==null ? `<em>–</em>` : `<em data-count="${v}">0</em>`;
+  const si = hasS ? SHARE.push({g,y})-1 : -1;
   return `<div class="card game" style="animation:enter .4s ${i*.05}s both">
     <div class="meta"><span>${g.date||""}</span><b>FINAL</b></div>
     <div class="tm ${aw?"w":""}"><span>${tc(g.away,y)}</span>${sc(g.awayScore)}</div>
-    <div class="tm ${hw?"w":""}"><span>${tc(g.home,y)}</span>${sc(g.homeScore)}</div></div>`;
+    <div class="tm ${hw?"w":""}"><span>${tc(g.home,y)}</span>${sc(g.homeScore)}</div>
+    ${si<0?"":`<div class="sharewrap"><button class="sharebtn" data-share type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share score</button>
+      <div class="sharemenu"><button data-shareact="img" data-i="${si}" type="button">Copy as image</button><button data-shareact="text" data-i="${si}" type="button">Copy as text</button><button data-shareact="app" data-i="${si}" type="button">Share to apps</button></div>
+      <div class="toast" role="status"></div></div>`}</div>`;
 }
 function leaderCard(key,label,icon,d,y){
   return `<div class="card leader"><div class="ic">${icon}</div>
@@ -1222,6 +1249,119 @@ function gameStrip(s){
     <div class="strip-track">${all.map(tile).join("")}</div>
     <button class="strip-btn r" data-strip="1" aria-label="Next games">›</button></div>`;
 }
+
+/* ---------- share score ---------- */
+const SHARE = [], CAL = [];
+const ST = () => state.site==="jr"
+  ? {name:JR_LEAGUE.name, bg:"#0b1b2b", panel:"#12283d", acc:"#5cc8ff", dark:"#071420"}
+  : {name:LEAGUE.name,    bg:"#0e1d13", panel:"#16291b", acc:"#f07a1a", dark:"#1a0d02"};
+function shareInfo(i){
+  const {g,y} = SHARE[i], hw = g.homeScore>g.awayScore;
+  return {g, y, w:hw?g.home:g.away, l:hw?g.away:g.home, ws:Math.max(g.homeScore,g.awayScore), ls:Math.min(g.homeScore,g.awayScore),
+          fin:/^(finals|championship)$/i.test((g.round||"").trim())};
+}
+function shareText(i){
+  const d = shareInfo(i), S = ST();
+  return `FINAL: ${d.w} ${d.ws}, ${d.l} ${d.ls}` + (d.g.round?` (${d.g.round})`:"") + ` · ${d.g.date||""} ${d.y} · ${S.name}`
+    + (d.fin ? `\n${d.w} are the ${d.y} champions!` : "")
+    + (/^https?:/.test(location.href) ? `\n${location.href.split("#")[0]}` : "");
+}
+async function shareImage(i){
+  const d = shareInfo(i), S = ST(), c = document.createElement("canvas"); c.width = c.height = 1080;
+  const x = c.getContext("2d");
+  try{ await document.fonts.load('800 40px "Barlow Condensed"'); }catch(e){}
+  const F = (w,s,it) => `${it?"italic ":""}${w} ${s}px "Barlow Condensed","Arial Narrow",sans-serif`;
+  const box = (px,py,w,h,r) => { x.beginPath(); if(x.roundRect) x.roundRect(px,py,w,h,r); else x.rect(px,py,w,h); x.fill(); };
+  x.fillStyle = S.bg; x.fillRect(0,0,1080,1080);
+  x.fillStyle = S.acc; x.fillRect(0,0,1080,16);
+  x.font = F(800,46,true); x.fillText(S.name.toUpperCase(),70,130);
+  x.fillStyle = "#9bb3a2"; x.font = F(700,40); x.fillText(`${d.g.round||""}${d.g.round?" · ":""}${d.g.date||""} ${d.y}`,70,190);
+  [[d.w,d.ws,true,380],[d.l,d.ls,false,600]].forEach(([team,score,win,y])=>{
+    x.fillStyle = S.panel; box(70,y,940,170,24);
+    if(win){ x.fillStyle = S.acc; box(70,y,14,170,6); }
+    x.beginPath(); x.arc(150,y+85,28,0,Math.PI*2); x.fillStyle = teamColor(team,d.y)||"#ffffff"; x.fill();
+    x.lineWidth = 4; x.strokeStyle = "#ffffff"; x.stroke();
+    x.fillStyle = win ? "#ffffff" : "#9bb3a2"; x.font = F(800,88,true); x.textAlign = "left"; x.fillText(team,205,y+112);
+    x.font = F(800,128); x.textAlign = "right"; x.fillText(score,980,y+122); x.textAlign = "left";
+  });
+  const msg = d.fin ? `${d.w} are ${d.y} champions` : `${d.w} win`;
+  x.font = F(800,52); const mw = x.measureText(msg).width + 70;
+  x.fillStyle = S.acc; box(70,850,mw,92,18);
+  x.fillStyle = S.dark; x.fillText(msg,105,915);
+  x.fillStyle = "#9bb3a2"; x.font = F(700,34); x.fillText("nwiicsports",70,1030);
+  x.textAlign = "right"; x.fillText("FINAL",1010,1030); x.textAlign = "left";
+  return await new Promise(r => c.toBlob(r,"image/png"));
+}
+function downloadBlob(b,name){
+  const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+async function copyText(s){
+  if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(s); return; }
+  const ta = document.createElement("textarea"); ta.value = s; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+}
+async function doShare(act,i,box){
+  const note = m => { const t = box.querySelector(".toast"); if(t) t.textContent = m; };
+  try{
+    if(act==="text"){ await copyText(shareText(i)); note("Text copied"); }
+    else if(act==="img"){
+      if(navigator.clipboard && window.ClipboardItem){ await navigator.clipboard.write([new ClipboardItem({"image/png":shareImage(i)})]); note("Image copied"); }
+      else { downloadBlob(await shareImage(i),"nwiic-score.png"); note("Image saved"); }
+    } else {
+      const b = await shareImage(i), f = new File([b],"nwiic-score.png",{type:"image/png"}), tx = shareText(i);
+      if(navigator.canShare && navigator.canShare({files:[f]})) await navigator.share({files:[f],text:tx});
+      else if(navigator.share) await navigator.share({text:tx});
+      else { await copyText(tx); note("Sharing isn't available here. Text copied."); }
+    }
+  }catch(e){
+    if(e && e.name==="AbortError") return;
+    try{ if(act==="img"){ downloadBlob(await shareImage(i),"nwiic-score.png"); note("Image saved"); } else note("Couldn't share. Try copying the text."); }
+    catch(_){ note("Couldn't share. Try again."); }
+  }
+}
+
+/* ---------- add to calendar (.ics) ---------- */
+const MON = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+const p2 = n => String(n).padStart(2,"0");
+/* Seasons start in the fall, so Jan to Jun dates fall in the next calendar year */
+function calParts(g,year){
+  const m = /([A-Za-z]{3})\w*\.?\s+(\d+)/.exec(g.date||""); if(!m || !MON[m[1].toLowerCase()]) return null;
+  const mo = MON[m[1].toLowerCase()], yr = mo<7 ? year+1 : year, d = +m[2];
+  const date = `${yr}${p2(mo)}${p2(d)}`, t = /(\d+):(\d+)\s*(AM|PM)/i.exec(g.time||"");
+  if(!t){ const n = new Date(yr,mo-1,d+1); return {allDay:true, start:date, end:`${n.getFullYear()}${p2(n.getMonth()+1)}${p2(n.getDate())}`}; }
+  const h = (+t[1]%12) + (/pm/i.test(t[3])?12:0);
+  return {allDay:false, start:`${date}T${p2(h)}${t[2]}00`, end:`${date}T${p2(h+1)}${t[2]}00`};
+}
+function icsEvent(g,year,i){
+  const c = calParts(g,year); if(!c) return "";
+  const esc = s => String(s).replace(/([,;\\])/g,"\\$1").replace(/\n/g,"\\n");
+  const tbd = !g.home || g.home==="TBD";
+  const title = tbd ? `${g.round||"Game"} · ${JR_LEAGUE.name}` : `${g.away} vs ${g.home} · ${JR_LEAGUE.name}`;
+  return ["BEGIN:VEVENT", `UID:nwiic-${year}-${c.start}-${i}@nwiicsports`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,"")}`,
+    c.allDay ? `DTSTART;VALUE=DATE:${c.start}` : `DTSTART:${c.start}`, c.allDay ? `DTEND;VALUE=DATE:${c.end}` : `DTEND:${c.end}`,
+    `SUMMARY:${esc(title)}`, `DESCRIPTION:${esc((g.round||"Game")+(g.time&&c.allDay?" (time to be announced)":""))}`, `LOCATION:${esc(g.location||"NWIIC")}`, "END:VEVENT"].join("\r\n");
+}
+function buildIcs(list){
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//NWIIC Sports//EN","CALSCALE:GREGORIAN",
+    ...list.map((c,i)=>icsEvent(c.g,c.year,i)).filter(Boolean),"END:VCALENDAR"].join("\r\n");
+}
+
+/* ---------- secret page: passcode (light lock, stored as a hash) ---------- */
+const pcHash = s => { let h = 5381; for(const ch of s) h = ((h*33)^ch.charCodeAt(0))>>>0; return h; };
+const PC_HASH = 1701869062;
+function blowRows(s){
+  return (s.games||[]).filter(g=>g.homeScore!=null&&g.awayScore!=null).map(g=>{
+    const hw = g.homeScore>g.awayScore, ws = Math.max(g.homeScore,g.awayScore), ls = Math.min(g.homeScore,g.awayScore);
+    return {g, year:s.year, w:hw?g.home:g.away, l:hw?g.away:g.home, ws, ls, m:ws-ls};
+  });
+}
+const blowItem = (r,showYear) => ({
+  name:`${tc(r.w,r.year)} ${r.ws}–${r.ls} ${tc(r.l,r.year)} <small style="color:var(--muted);font-weight:500">${showYear?r.year+" · ":""}${r.g.date||""}${r.g.round?" · "+r.g.round:""}</small>`,
+  value:r.m });
+/* Top 5 margins in one season */
+function blowouts(s){ return blowRows(s).sort((a,b)=>b.m-a.m).slice(0,5).map(r=>blowItem(r,false)); }
+/* Top 5 margins across every season of a league */
+function blowoutsAll(data){ return (data||LEAGUE).seasons.flatMap(blowRows).sort((a,b)=>b.m-a.m).slice(0,5).map(r=>blowItem(r,true)); }
 
 /* ---------- views ---------- */
 const views = {
@@ -1336,9 +1476,10 @@ const views = {
     const body = list.length
       ? Object.entries(days).map(([d,gs])=>`<div class="round">${d}${gs[0].round?" · "+gs[0].round:""}</div><div class="grid">${gs.map((g,i)=>`<div class="card game" style="animation:enter .4s ${i*.05}s both">
           <div class="meta"><span>${g.time||"TBD"}</span><b>${g.location||""}</b></div>
-          <div class="tm"><span>${tc(g.away,s.year)}</span></div><div class="tm"><span>${tc(g.home,s.year)}</span></div></div>`).join("")}</div>`).join("")
+          <div class="tm"><span>${tc(g.away,s.year)}</span></div><div class="tm"><span>${tc(g.home,s.year)}</span></div>
+          <button class="calbtn" data-cal="${CAL.push({g,year:s.year})-1}" type="button">Add to calendar</button></div>`).join("")}</div>`).join("")
       : `<div class="empty">No games scheduled for ${s.year} yet. Add them to the <code>schedule</code> list.</div>`;
-    return `<div class="toolbar"><h1>Schedule</h1></div><p style="color:var(--muted);margin:4px 0 6px">${s.year} season</p>` + body + (s.scheduleNote ? `<p style="color:var(--muted);margin-top:18px;font-weight:600">* ${s.scheduleNote}</p>` : "");
+    return `<div class="toolbar"><h1>Schedule</h1></div><p style="color:var(--muted);margin:4px 0 6px">${s.year} season</p>` + (list.length?`<p style="margin:10px 0 0"><button class="btn" data-calall type="button">Add all games to calendar</button></p>`:"") + body + (s.scheduleNote ? `<p style="color:var(--muted);margin-top:18px;font-weight:600">* ${s.scheduleNote}</p>` : "");
   },
   mainHome(){
     return `<div class="hero islamic"><img src="NWIICmain.png" alt=""><div><h1>NWIIC Sports</h1><p>Northwest Indiana Islamic Center athletics. Choose a league to get started.</p>
@@ -1375,7 +1516,8 @@ const views = {
   alltime(){
     if(state.site==="jr") return `<div class="toolbar"><h1>All-Time Records</h1></div>
       <h2 class="sec">Team scoring (season averages)</h2>` + (a=>scoringCards(a,"📈 Most points per game","🧱 Fewest points allowed per game"))(seasonAverages(LG))
-      + `<p class="tbnote">Regular season only. The current season counts the games played so far.</p>`;
+      + `<p class="tbnote">Regular season only. The current season counts the games played so far.</p>`
+      + `<p style="margin:48px 0 0;text-align:right"><button class="quiet" data-tab="secret" type="button" aria-label="Locked page">🔒</button></p>`;
     return `<div class="toolbar"><h1>All-Time Records</h1></div>
       <h2 class="sec">Single game</h2>
       <div class="grid">${CATS.map(([k,l,i])=>`<div class="card"><h3>${i} ${l}</h3>${rankList(LEAGUE.allTime[k]||[])}</div>`).join("")}</div>
@@ -1385,7 +1527,25 @@ const views = {
       <div class="grid">
         <div class="card"><h3>📈 Most points per game</h3>${rankList(a.off,null,{dec:1})}</div>
         <div class="card"><h3>🧱 Fewest points allowed per game</h3>${rankList(a.def,null,{dec:1,invert:true})}</div>
-      </div>`)(seasonAverages())}`;
+      </div>`)(seasonAverages())}
+      <p style="margin:48px 0 0;text-align:right"><button class="quiet" data-tab="secret" type="button" aria-label="Locked page">🔒</button></p>`;
+  },
+  secret(){
+    if(!state.unlocked) return `<p><a class="back" data-tab="alltime" href="javascript:void(0)">‹ Back to All-Time</a></p><div class="toolbar"><h1>Locked</h1></div>
+      <div class="card" style="max-width:420px"><h3>Enter passcode</h3>
+        <p class="tbnote" style="margin:0 0 12px">This page is for league officials.</p>
+        <input id="pc" class="pcin" type="password" autocomplete="off" placeholder="Passcode" aria-label="Passcode">
+        <p id="pcerr" class="pcerr" role="alert"></p>
+        <button class="btn" id="pcgo" type="button">Unlock</button></div>`;
+    const s = cur(), a = seasonAverages(LG), b = blowouts(s);
+    return `<p><a class="back" data-tab="alltime" href="javascript:void(0)">‹ Back to All-Time</a></p>` + yearSelect("Secret stats")
+      + `<h2 class="sec">Biggest blowouts · ${s.year}</h2>`
+      + (b.length ? `<div class="grid"><div class="card"><h3>Largest margins of victory</h3>${rankList(b,null)}</div></div>` : `<div class="empty">No games entered for ${s.year}.</div>`)
+      + `<h2 class="sec">All-time bad stats</h2>`
+      + `<div class="grid" style="margin-bottom:16px"><div class="card"><h3>Biggest blowouts, all seasons</h3>${rankList(blowoutsAll(LG),null)}</div></div>`
+      + scoringCards({off:a.defHigh, def:a.offLow}, "Most points allowed per game", "Fewest points scored per game")
+      + `<p class="tbnote">Team seasons, regular season only. Lower scoring and higher points allowed rank worse.</p>`
+      + `<p style="margin-top:20px"><button class="btn" id="pclock" type="button">Lock page</button></p>`;
   },
   sponsors(){
     const S = LEAGUE.sponsors, ini = n => n.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
@@ -1414,6 +1574,7 @@ function countUp(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".bar-fg").forEach(b=>b.style.width=b.dataset.w+"%")));
 }
 function render(){
+  SHARE.length = 0; CAL.length = 0;
   $("#app").innerHTML = `<div class="view">${(state.site==="main"?views.mainHome:(state.site==="jr"&&state.tab==="home")?views.jrHome:views[state.tab])()}</div>`;
   document.querySelectorAll("nav button").forEach(b=>{
     const on = b.dataset.tab===state.tab; b.classList.toggle("on",on);
@@ -1423,6 +1584,16 @@ function render(){
   if(sel) sel.onchange = e => { state.year = e.target.value; render(); };
   countUp();
   const trk = document.querySelector(".strip-track"), up1 = trk && trk.querySelector(".sg.up");
+  const goBtn = $("#pcgo");
+  if(goBtn){
+    const tryUnlock = () => {
+      if(pcHash($("#pc").value)===PC_HASH){ state.unlocked = true; try{ sessionStorage.setItem("nwiicU","1"); }catch(e){} render(); }
+      else { $("#pcerr").textContent = "That passcode isn't right. Try again."; $("#pc").value = ""; $("#pc").focus(); }
+    };
+    goBtn.onclick = tryUnlock; $("#pc").onkeydown = e => { if(e.key==="Enter") tryUnlock(); };
+  }
+  const lockBtn = $("#pclock");
+  if(lockBtn) lockBtn.onclick = () => { state.unlocked = false; try{ sessionStorage.removeItem("nwiicU"); }catch(e){} render(); };
 }
 function go(tab){ state.tab = tab; location.hash = state.site+"/"+tab; window.scrollTo({top:0,behavior:"smooth"}); render(); }
 
@@ -1458,6 +1629,12 @@ $("#siteBtn").addEventListener("click", e => {
   const o = $("#switch").classList.toggle("open"); $("#siteBtn").setAttribute("aria-expanded", o);
 });
 document.addEventListener("click", e => {
+  const sw = e.target.closest(".sharewrap");
+  document.querySelectorAll(".sharemenu.open").forEach(m => { if(!sw || m.parentNode!==sw) m.classList.remove("open"); });
+  const shb = e.target.closest("[data-share]"); if(shb && sw) sw.querySelector(".sharemenu").classList.toggle("open");
+  const sha = e.target.closest("[data-shareact]"); if(sha && sw){ sw.querySelector(".sharemenu").classList.remove("open"); doShare(sha.dataset.shareact,+sha.dataset.i,sw); }
+  const cb = e.target.closest("[data-cal]"); if(cb) downloadBlob(new Blob([buildIcs([CAL[+cb.dataset.cal]])],{type:"text/calendar"}),"nwiic-game.ics");
+  const ca = e.target.closest("[data-calall]"); if(ca) downloadBlob(new Blob([buildIcs(CAL)],{type:"text/calendar"}),"nwiic-schedule.ics");
   const t = e.target.closest("[data-tab]"); if(t) go(t.dataset.tab);
   const g = e.target.closest("[data-go-site]"); if(g) switchSite(g.dataset.goSite);
   const sb = e.target.closest("[data-strip]"); if(sb){ const tr = document.querySelector(".strip-track"); if(tr) tr.scrollBy({left:+sb.dataset.strip*480,behavior:"smooth"}); }
