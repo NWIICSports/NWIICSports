@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1b2b">
+<title>NWIIC Junior League</title><link rel="icon" href="NWIICjr.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1b2b;--panel:#12283d;--panel2:#193552;--line:#2a4d70;--green:#2f8fd1;--orange:#5cc8ff;--orange2:#9fe0ff;--text:#f1f8fd;--muted:#9fbad0;
+--hbg:rgba(11,27,43,.88);--h1:#2f8fd1;--h2:#1c5f94;--h3:#103a5e;--ball3:#2a8cc4;--glowA:rgba(92,200,255,.14);--glowB:rgba(47,143,209,.25);--deep:#071420;
+--display:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Barlow',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);min-height:100vh;-webkit-text-size-adjust:100%;overflow-x:hidden;
+background-image:radial-gradient(900px 500px at 85% -10%,var(--glowA),transparent 60%),radial-gradient(700px 500px at -10% 30%,var(--glowB),transparent 60%)}
+a{color:inherit}:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+header{position:sticky;top:0;z-index:50;background:var(--hbg);backdrop-filter:blur(12px);border-bottom:3px solid var(--orange)}
+.bar{max-width:1200px;margin:auto;display:flex;align-items:center;gap:24px;padding:10px 20px}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer;background:none;border:0;color:inherit;text-align:left;font:inherit}
+.brand img{width:48px;height:48px;object-fit:contain;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}.brand:hover img{transform:rotate(360deg) scale(1.1)}
+.brand span{font-family:var(--display);font-weight:800;font-size:24px;line-height:1;font-style:italic}
+.brand small{display:block;font-family:var(--body);font-style:normal;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.5px}
+.switch{position:relative}.caret{width:14px;height:8px;margin-left:2px;transition:transform .2s;flex:none}.switch.open .caret{transform:rotate(180deg)}
+.menu{position:absolute;top:calc(100% + 10px);left:0;min-width:280px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transform:translateY(-6px);transition:.18s;z-index:60}
+.switch.open .menu{opacity:1;pointer-events:auto;transform:none}
+.menu a{display:flex;align-items:center;gap:12px;color:var(--text);padding:10px 12px;border-radius:10px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:20px;min-height:48px}
+.menu a img{width:40px;height:40px;object-fit:contain;flex:none}.menu a small{display:block;font:500 11px var(--body);color:var(--muted)}
+.menu a:hover,.menu a.on{background:var(--panel2)}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none;scroll-snap-type:x proximity}nav::-webkit-scrollbar{display:none}
+nav button{background:none;border:0;color:var(--muted);font-family:var(--display);font-weight:700;font-size:18px;padding:10px 16px;cursor:pointer;position:relative;white-space:nowrap;transition:color .2s;min-height:44px;scroll-snap-align:center}
+nav button::after{content:"";position:absolute;left:16px;right:16px;bottom:2px;height:3px;background:var(--orange);transform:scaleX(0);transition:transform .25s}
+nav button:hover,nav button.on{color:var(--text)}nav button.on::after{transform:scaleX(1)}
+main{max-width:1200px;margin:auto;padding:28px 20px 60px}
+.view{animation:enter .45s ease both}@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(120deg,var(--h1) 0%,var(--h2) 55%,var(--h3) 100%);padding:44px 40px;display:flex;align-items:center;gap:40px;border:1px solid var(--line)}
+.hero::before,.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:460px;height:460px;border-radius:50%;animation:float 5s ease-in-out infinite}
+.hero::before{background:radial-gradient(circle at 35% 30%,var(--orange2),var(--orange) 55%,var(--ball3));opacity:.95}
+.hero::after{background:linear-gradient(90deg,transparent 49.4%,rgba(0,0,0,.55) 49.4% 50.6%,transparent 50.6%),linear-gradient(0deg,transparent 49.4%,rgba(0,0,0,.55) 49.4% 50.6%,transparent 50.6%)}
+@keyframes float{50%{transform:translateY(16px) rotate(8deg)}}
+.hero>*{position:relative;z-index:2}
+.hero img{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(0,0,0,.45));animation:pop .9s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes pop{from{transform:scale(.3) rotate(-120deg);opacity:0}}
+.hero h1{font-family:var(--display);font-weight:800;font-style:italic;font-size:clamp(40px,7vw,78px);line-height:.95}
+.hero p{margin-top:10px;font-size:18px;max-width:440px;color:#d6ecfa}
+.stats-row{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+.pill{background:color-mix(in srgb,var(--deep) 60%,transparent);backdrop-filter:blur(6px);padding:10px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.12)}
+.pill b{display:block;font-family:var(--display);font-size:34px;line-height:1;color:var(--orange2)}.pill span{font-size:12px;color:var(--muted)}
+h2.sec{font-family:var(--display);font-size:30px;font-weight:800;margin:34px 0 14px;display:flex;align-items:center;gap:12px}
+h2.sec::before{content:"";width:6px;height:28px;background:var(--orange);border-radius:3px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;transition:transform .25s,border-color .25s,box-shadow .25s}
+@media(hover:hover){.card:hover{transform:translateY(-4px);border-color:var(--orange);box-shadow:0 12px 30px rgba(0,0,0,.35)}}
+.card h3{font-family:var(--display);font-size:24px;font-weight:800;margin-bottom:8px}
+.toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.toolbar h1{font-family:var(--display);font-size:44px;font-weight:800;font-style:italic}
+.select-wrap{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--muted)}
+select{appearance:none;background:var(--panel2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%235cc8ff' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;
+color:var(--text);border:2px solid var(--line);border-radius:10px;padding:10px 40px 10px 16px;font:700 20px var(--display);cursor:pointer}
+select:hover,select:focus{border-color:var(--orange)}
+.empty{color:var(--muted);padding:30px;text-align:center;border:2px dashed var(--line);border-radius:14px}
+.round{font-family:var(--display);font-weight:700;font-size:15px;color:var(--orange);margin:22px 0 10px;letter-spacing:.5px}
+.game{display:flex;flex-direction:column;gap:2px}.game .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}.game .meta b{color:var(--orange)}
+.tm{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;font-family:var(--display);font-size:22px;font-weight:700;color:var(--muted);border-left:4px solid transparent}
+.tm.w{color:var(--text);background:var(--panel2);border-left-color:var(--orange)}.tm em{font-style:normal;font-size:26px}
+.honor{display:flex;flex-direction:column;gap:4px}.honor .lb{font-size:12px;color:var(--muted)}.honor .nm{font-family:var(--display);font-size:30px;font-weight:800}
+.champ{background:linear-gradient(135deg,var(--h1),var(--h2));border-color:var(--green)}
+table{width:100%;min-width:560px;border-collapse:collapse}th{text-align:left;font-size:12px;color:var(--muted);padding:10px 14px;border-bottom:2px solid var(--line)}
+td{padding:12px 14px;border-bottom:1px solid var(--line);font-size:16px}td.n{font-family:var(--display);font-size:24px}
+table.st{min-width:0}table.st th{font-size:13px}table.st td{font-size:18px}
+tbody tr:hover{background:var(--panel2)}.tablewrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rank{display:grid;grid-template-columns:30px 1fr auto;gap:4px 12px;align-items:center;padding:7px 0}
+.rank .pos{font-family:var(--display);font-weight:800;color:var(--muted);font-size:20px}.rank:first-of-type .pos{color:var(--orange)}
+.rank .pv{font-family:var(--display);font-weight:800;font-size:22px;color:var(--orange2)}
+.rank .bar-bg{grid-column:2/4;height:6px;background:var(--panel2);border-radius:4px;overflow:hidden}
+.rank .bar-fg{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--orange));border-radius:4px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.rost h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.rost h3 small{font-family:var(--body);font-size:12px;color:var(--muted)}
+.rost ul{list-style:none}.rost li{display:flex;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:16px}.rost li:last-child{border-bottom:0}
+.tag{font-family:var(--display);font-size:13px;letter-spacing:.8px;background:var(--orange);color:#071420;padding:3px 9px;border-radius:6px}
+.btn{background:var(--orange);color:#071420;font-family:var(--display);font-weight:800;font-size:20px;padding:12px 26px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s;min-height:44px;display:inline-flex;align-items:center}
+.btn:hover{background:var(--orange2);transform:scale(1.05)}.btn:disabled{opacity:.6;transform:none}
+.tbnote{color:var(--muted);font-size:14px;margin-top:14px}
+.strip{position:relative;margin:0 0 22px}.strip-label{font-family:var(--display);font-weight:800;font-size:15px;color:var(--orange);letter-spacing:.6px;margin-bottom:6px}
+.strip-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:4px 2px 8px}.strip-track::-webkit-scrollbar{display:none}
+.sg{flex:0 0 224px;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.sg.up{border-color:var(--orange)}.sg .st{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}.sg .st b{color:var(--orange)}
+.sg .tr{display:flex;justify-content:space-between;align-items:center;font-family:var(--display);font-size:21px;color:var(--muted)}.sg .tr.w{color:var(--text)}.sg .tr em{font-style:normal;font-size:23px}
+.sg .loc{font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px;margin-top:auto}
+.pcin{width:100%;background:var(--panel2);color:var(--text);border:2px solid var(--line);border-radius:10px;padding:12px 14px;font:700 20px var(--body)}.pcin:focus{border-color:var(--orange);outline:none}
+.pcerr{color:#ff8a8a;font-size:14px;min-height:20px;margin-bottom:10px}
+.pk-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.pk-opt{position:relative;display:block;cursor:pointer}
+.pk-opt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.pk-opt span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:6px;background:var(--panel2);border:2px solid var(--line);border-radius:10px;font:700 22px var(--display);transition:.15s}
+.pk-opt:hover span{border-color:var(--orange)}.pk-opt input:checked+span{border-color:var(--orange);background:var(--line);box-shadow:inset 0 0 0 1px var(--orange)}
+.pk-opt input:focus-visible+span{outline:2px solid var(--orange);outline-offset:2px}
+.pk-hp{position:absolute;left:-9999px;width:0;height:0;opacity:0}
+.pk-list{list-style:none;margin-top:10px}.pk-list li{padding:8px 0;border-bottom:1px solid var(--line);font-size:17px}.pk-list li:last-child{border-bottom:0}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px;border-top:1px solid var(--line)}footer a{color:var(--orange2);text-decoration:none}
+@media(max-width:720px){.bar{flex-wrap:wrap;gap:0;padding:8px 14px 0}.brand img{width:40px;height:40px}.brand span{font-size:21px}
+nav{margin-left:0;width:calc(100% + 28px);margin-right:-14px;padding:0 6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent)}
+nav button{font-size:17px;padding:10px 13px}nav button::after{left:13px;right:13px}main{padding-top:20px}
+.hero{padding:26px 20px;flex-direction:column;align-items:flex-start;gap:16px;border-radius:16px}.hero img{width:84px;height:84px}.hero p{font-size:16px}
+.hero::before,.hero::after{width:260px;height:260px;right:-110px;top:-90px;opacity:.55}.stats-row{gap:10px;width:100%}.pill{flex:1 1 0;padding:9px 12px}.pill b{font-size:28px}
+h2.sec{font-size:25px}.toolbar{flex-direction:column;align-items:stretch;gap:10px}.toolbar h1{font-size:34px}.select-wrap{margin-left:0;justify-content:space-between;width:100%}
+select{flex:1;max-width:60%;font-size:22px;min-height:48px}.tm{font-size:20px}.honor .nm{font-size:26px}td,th{padding:10px}td.n{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body,body *{font-weight:700!important;text-shadow:none!important}
+</style></head><body>
+<header><div class="bar">
+  <div class="switch" id="switch">
+    <button class="brand" id="siteBtn" aria-haspopup="listbox" aria-expanded="false">
+      <img src="NWIICjr.png" alt="NWIIC Junior logo"><span>NWIIC JR<small>JUNIOR LEAGUE</small></span>
+      <svg class="caret" viewBox="0 0 14 8"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+    <div class="menu" role="listbox">
+      <a href="index.html"><img src="NWIICmain.png" alt=""><span>NWIIC Main<small>All NWIIC sports</small></span></a>
+      <a href="men.html"><img src="NWIICmen.png" alt=""><span>Men's League<small>Basketball</small></span></a>
+      <a href="junior.html" class="on"><img src="NWIICjr.png" alt=""><span>Junior League<small>Junior basketball</small></span></a>
+    </div></div>
+  <nav id="nav"></nav></div></header>
+<main id="app"></main>
+<footer>&copy; <span id="yr"></span> NWIIC Junior League &middot; Northwest Indiana Islamic Center &middot; <a href="https://www.instagram.com/nwiicsports/" target="_blank" rel="noopener">Instagram</a></footer>
+<script>
+/* =====================================================================
+   JUNIOR LEAGUE DATA
+   Finished games:  [date, round, home, homeScore, away, awayScore]
+   Upcoming games:  [date, time, round, home, away]   (move a gameday into "games" once it is played)
+   Coaches: put a * after the name.
+   ===================================================================== */
+const LEAGUE = { name:"NWIIC Junior League", founded:2024, tagline:"Official page of the NWIIC Junior League" };
+const SEASONS = [
+ { year:2026, champion:"", runnerUp:"", teams:["Red Raiders","Beavers","Cougars","Yellowjackets"],
+   note:"No games Nov 28, Dec 26 or Jan 2. Schedule is subject to change.",
+   sched:[["Dec 12","10:30 AM","Gameday 5","Beavers","Yellowjackets"],["Dec 12","11:30 AM","Gameday 5","Cougars","Red Raiders"],
+    ["Dec 19","10:30 AM","Gameday 6","Red Raiders","Yellowjackets"],["Dec 19","11:30 AM","Gameday 6","Beavers","Cougars"],
+    ["Jan 9","10:30 AM","Gameday 7","Red Raiders","Beavers"],["Jan 9","11:30 AM","Gameday 7","Yellowjackets","Cougars"],
+    ["Jan 16","10:30 AM","Gameday 8","Yellowjackets","Beavers"],["Jan 16","11:30 AM","Gameday 8","Cougars","Red Raiders"],
+    ["Jan 23","TBD","Semifinals","TBD","TBD"],["Jan 30","TBD","Championship","TBD","TBD"]],
+   games:[["Nov 7","Gameday 1","Red Raiders",30,"Beavers",24],["Nov 7","Gameday 1","Cougars",24,"Yellowjackets",33],
+    ["Nov 14","Gameday 2","Red Raiders",27,"Cougars",12],["Nov 14","Gameday 2","Beavers",28,"Yellowjackets",37],
+    ["Nov 21","Gameday 3","Yellowjackets",28,"Red Raiders",20],["Nov 21","Gameday 3","Cougars",44,"Beavers",34],
+    ["Dec 5","Gameday 4","Yellowjackets",21,"Cougars",19],["Dec 5","Gameday 4","Beavers",21,"Red Raiders",30]] },
+ { year:2025, champion:"Red Raiders", runnerUp:"Bears", teams:["Red Raiders","Bears","Hawkeyes","Ducks"], sched:[],
+   games:[["Nov 15","Gameday 1","Bears",15,"Red Raiders",25],["Nov 15","Gameday 1","Hawkeyes",47,"Ducks",28],
+    ["Nov 22","Gameday 2","Hawkeyes",29,"Bears",34],["Nov 22","Gameday 2","Red Raiders",34,"Ducks",29],
+    ["Dec 6","Gameday 3","Red Raiders",27,"Hawkeyes",26],["Dec 6","Gameday 3","Ducks",11,"Bears",38],
+    ["Dec 13","Gameday 4","Ducks",24,"Hawkeyes",39],["Dec 13","Gameday 4","Red Raiders",29,"Bears",22],
+    ["Dec 20","Gameday 5","Bears",28,"Hawkeyes",24],["Dec 20","Gameday 5","Ducks",31,"Red Raiders",32],
+    ["Jan 10","Gameday 6","Bears",36,"Ducks",30],["Jan 10","Gameday 6","Hawkeyes",28,"Red Raiders",43],
+    ["Jan 17","Gameday 7","Bears",33,"Red Raiders",37],["Jan 17","Gameday 7","Ducks",24,"Hawkeyes",26],
+    ["Feb 14","Semifinals","Bears",27,"Hawkeyes",22],["Feb 14","Semifinals","Red Raiders",36,"Ducks",8],
+    ["Feb 14","Championship","Red Raiders",26,"Bears",22]] },
+ { year:2024, champion:"Bears", runnerUp:"Cardinals", teams:["Bears","Cardinals","Scarlet Knights","Longhorns"], sched:[],
+   games:[["Nov 9","Gameday 1","Cardinals",40,"Scarlet Knights",20],["Nov 9","Gameday 1","Bears",37,"Longhorns",14],
+    ["Nov 16","Gameday 2","Longhorns",29,"Cardinals",33],["Nov 16","Gameday 2","Scarlet Knights",29,"Bears",36],
+    ["Nov 23","Gameday 3","Scarlet Knights",10,"Longhorns",34],["Nov 23","Gameday 3","Cardinals",38,"Bears",40],
+    ["Dec 7","Gameday 4","Longhorns",29,"Bears",30],["Dec 7","Gameday 4","Scarlet Knights",43,"Cardinals",42],
+    ["Jan 18","Gameday 5","Cardinals",44,"Longhorns",20],["Jan 18","Gameday 5","Bears",39,"Scarlet Knights",20],
+    ["Jan 25","Gameday 6","Longhorns",27,"Scarlet Knights",35],["Jan 25","Gameday 6","Bears",45,"Cardinals",40],
+    ["Feb 1","Gameday 7","Bears",49,"Longhorns",27],["Feb 1","Gameday 7","Cardinals",33,"Scarlet Knights",34],
+    ["Feb 8","Gameday 8","Longhorns",24,"Cardinals",28],["Feb 8","Gameday 8","Scarlet Knights",32,"Bears",30],
+    ["Feb 22","Championship","Bears",49,"Cardinals",47]] }
+];
+const ROSTERS = {
+ 2026:{"Red Raiders":["Adam Musleh*","Jude Alnahass","Abdullah Hjayyer","Saif Khan","Abdul-Wahab Safadi","Muhammad Safadi","Yusuf Safadi"],
+  "Beavers":["Adnan Al-Kharrat*","Omar Al-Kharrat","Ghaith Alsaeb","Mohamed Asi","Zain Quadri","Ali Safadi","Mohammed Zaid"],
+  "Cougars":["Nabil Abdulla*","Abdelhadi Abdelhadi","Yazeed Alzeer","Zeyd Bouabid","Ibrahim Khalil","Murad Odetallah","Tamim Safadi"],
+  "Yellowjackets":["Misbah Syed*","Zayd Alahmad","Maher Awadallah","Aous Jarrar","Adam Kamleh","Adam Musa","Tammer Musleh"]},
+ 2025:{"Ducks":["Adam Musleh*","Abed Rahman Ibrahim","Omar Mahmoud","Saif Khan","Ali Safadi","Tamim Safadi","Ahmed Shabbir"],
+  "Hawkeyes":["Rami Alnahass*","Jude Alnahass","Salah Benwanes","Zeyd Bouabid","Zain Quadri","Murad Odetallah"],
+  "Bears":["Nabil Abdulla*","Mohamed Asi","Maher Awadallah","Aous Jarrar","Adam Kamleh","Tammer Musleh","Mohammed Zaid"],
+  "Red Raiders":["Sayeed Mohammed*","Abdullah Hjayyer","Harun Ibrahimi","Ibrahim Khalil","Dawud Rashad","Abdul-Wahab Safadi","Mohammad Safadi"]},
+ 2024:{"Cardinals":["Adam Musleh*","Abed Rahman Ibrahim","Hameed Abdulla","Maher Awadallah","Salah Benwanes","Tamim Safadi","Ahmed Shabbir"],
+  "Scarlet Knights":["Tahseen Syed*","Khatab Alzeer","Othman Alzeer","Zeyd Bouabid","Ibrahim Kawamleh","Omar Mahmoud","Murad Odetallah"],
+  "Bears":["Nabil Abdulla*","Nael Alzeer","Fareed Awad","Yazeed Awad","Abraheem Imbrahim","Dawud Rashad","Abdul-Wahab Safadi"],
+  "Longhorns":["Zaid Safadi*","Mohammed Asi","Abdullah Estwani","Adam Estwani","Harun Ibrahimi","Adam Kamleh","Mohammad Safadi"]}
+};
+const COLORS = {"Red Raiders":"#FF3B3B","Beavers":"#FF7A1F","Cougars":"#D9566A","Yellowjackets":"#FFBC57","Ducks":"#8FD14F","Hawkeyes":"#B4BABF",
+ "Bears":{2024:"#B4BABF",2025:"#FFB81C"},"Cardinals":"#000000","Scarlet Knights":"#FF2A2A","Longhorns":"#FF8A2B"};
+
+/* =====================================================================
+   PICK 'EM SETTINGS
+   ===================================================================== */
+const PICKEM = { key:"6c3788c7-7a45-4892-a025-a6d3ce8d6a82" };   /* Web3Forms key: emails go to the address it was created with */
+
+/* =====================================================================
+   >>> PICK 'EM LEADERBOARD: TYPE YOUR LEADERBOARD HERE <<<
+   Step 1: Add one label per gameday to LB_WEEKS (in order).
+   Step 2: Add one line per player to LB:  ["Player Name", [pts week 1, pts week 2, ...]]
+           Points per week = number of games they picked correctly.
+   Totals and ranking are calculated automatically (highest first).
+   Each week: add a label to LB_WEEKS and one more number to every player's list (use 0 if they missed it).
+   Example line:   ["Ahmed Ali",[3,2]],
+   ===================================================================== */
+const LB_WEEKS = ["Gameday 5","Gameday 6","Gameday 7","Gameday 8"];
+const LB = [
+ /* EX: 
+ ["Adam Musleh",[3,3,3,3]],
+  ["Abdullah Hjayyer",[2,2,2,2]],
+  ["Jude Alnahass",[1,1,1,1]],
+  ["Tamim Safadi",[0,0,0,0]]
+  */
+];
+/* ===================== END OF LEADERBOARD ===================== */
+
+/* ---------- engine ---------- */
+const SEA = SEASONS.map(s=>({...s,
+  games:s.games.map(g=>({date:g[0],round:g[1],home:g[2],homeScore:g[3],away:g[4],awayScore:g[5]})),
+  schedule:s.sched.map(g=>({date:g[0],time:g[1],round:g[2],home:g[3],away:g[4]}))})).sort((a,b)=>b.year-a.year);
+const TABS=[["home","Home"],["standings","Standings"],["schedule","Schedule"],["pickem","Pick 'Em"],["scores","Scores"],["season","Season Leaders"],["champs","Champions"],["alltime","All-Time"],["rosters","Rosters"]];
+const state={tab:"home",year:SEA[0].year}, $=s=>document.querySelector(s), cur=()=>SEA.find(s=>s.year==state.year);
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let PICK={round:"",games:[],year:null};
+function tc(n,y){ if(!n) return ""; let c=COLORS[n]; if(c&&typeof c==="object") c=c[y]||Object.values(c)[0]; return c?`<span style="color:${c}">${n}</span>`:n; }
+const isReg=g=>/^gameday/i.test(g.round), fmtPct=p=>p>=1?"1.000":p.toFixed(3).slice(1), fmtD=d=>d==null?"–":d>0?"+"+d:""+d;
+function buildStandings(s){
+  const T={}, get=n=>T[n]||={team:n,w:0,l:0,pf:0,pa:0,hw:{}};
+  s.teams.forEach(get);
+  s.games.filter(isReg).forEach(g=>{ const h=get(g.home),a=get(g.away); h.pf+=g.homeScore;h.pa+=g.awayScore;a.pf+=g.awayScore;a.pa+=g.homeScore;
+    if(g.homeScore>g.awayScore){h.w++;a.l++;h.hw[a.team]=(h.hw[a.team]||0)+1}else{a.w++;h.l++;a.hw[h.team]=(a.hw[h.team]||0)+1} });
+  const rows=Object.values(T); rows.forEach(r=>{r.pct=(r.w+r.l)?r.w/(r.w+r.l):0;r.diff=r.pf-r.pa});
+  rows.sort((a,b)=>b.pct-a.pct||b.diff-a.diff||(b.hw[a.team]||0)-(a.hw[b.team]||0));
+  return rows;
+}
+function standingsTable(s,rows){
+  return `<div class="tablewrap"><table class="st"><thead><tr><th>#</th><th>Team</th><th>W</th><th>L</th><th>PCT</th><th>PF</th><th>PA</th><th>DIFF</th></tr></thead><tbody>
+  ${rows.map((r,i)=>`<tr style="animation:enter .4s ${i*.05}s both"><td class="n">${i+1}</td><td><b>${tc(r.team,s.year)}</b>${r.team===s.champion?" 🏆":""}</td><td class="n">${r.w}</td><td class="n">${r.l}</td><td class="n">${fmtPct(r.pct)}</td><td class="n">${r.pf}</td><td class="n">${r.pa}</td><td class="n">${fmtD(r.diff)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function rankList(list,o={}){
+  const max=Math.max(...list.map(p=>p.value),1), min=Math.min(...list.map(p=>p.value));
+  return list.map((p,i)=>`<div class="rank"><span class="pos">${i+1}</span><span>${p.name}${p.year?` <small style="color:var(--muted)">${p.year}</small>`:""}</span>
+    <span class="pv" data-count="${p.value}" data-dec="1">0</span><div class="bar-bg"><div class="bar-fg" data-w="${o.invert?min/p.value*100:p.value/max*100}"></div></div></div>`).join("");
+}
+function scoring(rows,t1,t2){
+  rows=rows.filter(r=>r.w+r.l); if(!rows.length) return `<div class="empty">No games entered yet.</div>`;
+  const mk=(k,d)=>rows.slice().sort((a,b)=>d*(a[k]-b[k])).slice(0,5).map(r=>({name:tc(r.team,r.year),year:r.year,value:+r[k].toFixed(1)}));
+  return `<div class="grid"><div class="card"><h3>${t1||"📈 Points per game"}</h3>${rankList(mk("ppg",-1))}</div><div class="card"><h3>${t2||"🧱 Points allowed per game"}</h3>${rankList(mk("papg",1),{invert:true})}</div></div>`;
+}
+const avgRows=(s)=>buildStandings(s).filter(r=>r.w+r.l).map(r=>({team:r.team,year:s.year,w:r.w,l:r.l,ppg:r.pf/(r.w+r.l),papg:r.pa/(r.w+r.l)}));
+function yearSelect(t){ return `<div class="toolbar"><h1>${t}</h1><label class="select-wrap">Season<select id="yearSel" aria-label="Select season">${SEA.map(s=>`<option value="${s.year}" ${s.year==state.year?"selected":""}>${s.year}</option>`).join("")}</select></label></div>`; }
+function gameCard(g,i,y){
+  const hw=g.homeScore>g.awayScore, aw=g.awayScore>g.homeScore;
+  return `<div class="card game" style="animation:enter .4s ${i*.05}s both"><div class="meta"><span>${g.date}</span><b>FINAL</b></div>
+    <div class="tm ${aw?"w":""}"><span>${tc(g.away,y)}</span><em data-count="${g.awayScore}">0</em></div><div class="tm ${hw?"w":""}"><span>${tc(g.home,y)}</span><em data-count="${g.homeScore}">0</em></div></div>`;
+}
+function finalsScore(s){ const g=s.games.find(g=>/^(finals|championship)$/i.test(g.round)); return g?[Math.max(g.homeScore,g.awayScore),Math.min(g.homeScore,g.awayScore)]:null; }
+function gameStrip(s){
+  const all=[...s.games.slice(-2).map(g=>({...g,_f:1})),...s.schedule.slice(0,2)]; if(!all.length) return "";
+  const tile=g=>g._f?`<div class="sg"><div class="st"><span>${g.date}</span><b>FINAL</b></div><div class="tr ${g.awayScore>g.homeScore?"w":""}"><span>${tc(g.away,s.year)}</span><em>${g.awayScore}</em></div>
+    <div class="tr ${g.homeScore>g.awayScore?"w":""}"><span>${tc(g.home,s.year)}</span><em>${g.homeScore}</em></div><div class="loc">${g.round}</div></div>`
+   :`<div class="sg up"><div class="st"><span>${g.date}</span><b>${g.time}</b></div><div class="tr w"><span>${tc(g.away,s.year)}</span></div><div class="tr w"><span>${tc(g.home,s.year)}</span></div><div class="loc">${g.round}</div></div>`;
+  return `<div class="strip"><div class="strip-label">RECENT &amp; UPCOMING GAMES</div><div class="strip-track">${all.map(tile).join("")}</div></div>`;
+}
+const MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+function startOf(g,year){
+  const d=/([A-Za-z]{3})\w*\s+(\d+)/.exec(g.date), t=/(\d+):(\d+)\s*(AM|PM)/i.exec(g.time||""); if(!d||!t||!(d[1] in MON)) return null;
+  const mo=MON[d[1]], h=(+t[1]%12)+(/pm/i.test(t[3])?12:0); return new Date(mo<6?year+1:year,mo,+d[2],h,+t[2]);
+}
+
+/* ---------- views ---------- */
+const views={
+ home(){
+  const s=SEA[0], games=SEA.reduce((n,x)=>n+x.games.length,0);
+  const players=new Set(Object.values(ROSTERS).flatMap(y=>Object.values(y).flat()).filter(n=>!n.endsWith("*")).map(n=>n.toLowerCase())).size;
+  const champ=SEA.find(x=>x.champion), rows=buildStandings(s), recent=s.games.slice(-4).reverse(), f=champ&&finalsScore(champ);
+  return gameStrip(s)+`<div class="hero"><img src="NWIICjr.png" alt=""><div><h1>${LEAGUE.name}</h1><p>${LEAGUE.tagline}</p><div class="stats-row">
+    <div class="pill"><b data-count="${SEA.length}">0</b><span>Seasons</span></div><div class="pill"><b data-count="${games}">0</b><span>Games played</span></div>
+    <div class="pill"><b data-count="${players}">0</b><span>Total players</span></div><div class="pill"><b>${LEAGUE.founded}</b><span>Founded</span></div></div></div></div>`
+  +(champ?`<h2 class="sec">Reigning champions</h2><div class="grid"><div class="card champ honor"><span class="lb">${champ.year} Champions</span><span class="nm">🏆 ${tc(champ.champion,champ.year)}</span></div>
+    <div class="card honor"><span class="lb">Runner-up</span><span class="nm">${tc(champ.runnerUp,champ.year)}</span></div>
+    ${f?`<div class="card honor"><span class="lb">Championship score</span><span class="nm">${f[0]} – ${f[1]}</span></div>`:""}</div>`:"")
+  +`<p style="margin:26px 0 0"><a class="btn" data-tab="pickem" href="javascript:void(0)">Play this week's Pick 'Em</a></p>`
+  +`<h2 class="sec">${s.year} standings</h2>${standingsTable(s,rows)}<p style="margin-top:14px"><a class="btn" data-tab="standings" href="javascript:void(0)">Full standings</a></p>`
+  +(recent.length?`<h2 class="sec">Latest scores</h2><div class="grid">${recent.map((g,i)=>gameCard(g,i,s.year)).join("")}</div>`:"");
+ },
+ standings(){
+  const s=cur(), rows=buildStandings(s);
+  return yearSelect("Standings")+`<p style="color:var(--muted);margin:4px 0 16px">${s.year} season &middot; ${rows.length} teams</p>${standingsTable(s,rows)}
+   <p class="tbnote">Tiebreakers: 1) point differential, 2) head-to-head. Regular season only.</p>`;
+ },
+ schedule(){
+  const s=SEA[0], days={}; s.schedule.forEach(g=>(days[g.date]||=[]).push(g));
+  return `<div class="toolbar"><h1>Schedule</h1></div><p style="color:var(--muted);margin:4px 0 6px">${s.year} season</p>`
+   +(s.schedule.length?Object.entries(days).map(([d,gs])=>`<div class="round">${d} · ${gs[0].round}</div><div class="grid">${gs.map((g,i)=>`<div class="card game" style="animation:enter .4s ${i*.05}s both">
+     <div class="meta"><span>${g.time}</span></div><div class="tm"><span>${tc(g.away,s.year)}</span></div><div class="tm"><span>${tc(g.home,s.year)}</span></div></div>`).join("")}</div>`).join(""):`<div class="empty">No games scheduled yet.</div>`)
+   +(s.note?`<p style="color:var(--muted);margin-top:18px">* ${s.note}</p>`:"");
+ },
+ pickem(){
+  const s=SEA[0], head=`<div class="toolbar"><h1>Pick 'Em</h1></div>`;
+  const up=s.schedule.filter(g=>g.home!=="TBD"&&g.away!=="TBD");
+  if(!up.length) return head+`<div class="empty">No games to pick right now. Check back when the next gameday is set.</div>`+views.lb();
+  const round=up[0].round, gs=up.filter(g=>g.round===round); PICK={round,games:gs,year:s.year};
+  const st=startOf(gs[0],s.year), intro=`<p style="color:var(--muted);margin:4px 0 18px">${round} &middot; ${gs[0].date} &middot; Pick the winner of each game. 1 point for every correct pick.</p>`;
+  if(st&&st<=new Date()) return head+intro+`<div class="empty">Picks for ${round} are closed. The games have started.</div>`+views.lb();
+  return head+intro+`<form id="pickform" novalidate><div class="card" style="margin-bottom:16px;max-width:420px"><h3>Your name</h3>
+    <input id="pkname" name="pname" class="pcin" type="text" autocomplete="name" placeholder="Name" aria-label="Your name"></div>
+   <div class="grid">${gs.map((g,i)=>`<div class="card game" style="animation:enter .4s ${i*.05}s both"><div class="meta"><span>Game ${i+1} &middot; ${g.time}</span></div>
+     <div class="pk-opts">${[g.away,g.home].map(t=>`<label class="pk-opt"><input type="radio" name="g${i}" value="${escH(t)}"><span>${tc(t,s.year)}</span></label>`).join("")}</div></div>`).join("")}</div>
+   <input type="checkbox" class="pk-hp" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <p id="pkerr" class="pcerr" role="alert" style="margin-top:14px"></p><button class="btn" id="pksend" type="submit">Submit picks</button></form>`+views.lb();
+ },
+ lb(){
+  const rows=LB.map(([n,p])=>({n,p,t:p.reduce((a,b)=>a+(+b||0),0)})).sort((a,b)=>b.t-a.t||a.n.localeCompare(b.n)), head=`<h2 class="sec">Leaderboard</h2>`;
+  if(!rows.length) return head+`<div class="empty">No scores posted yet. Check back after the first gameday.</div>`;
+  const wk=LB_WEEKS.slice(0,Math.max(...rows.map(r=>r.p.length))); let rank=0,prev=null;
+  return head+`<div class="tablewrap"><table class="st"><thead><tr><th>#</th><th>Player</th>${wk.map(w=>`<th>${escH(w.replace("Gameday ","GD "))}</th>`).join("")}<th>TOTAL</th></tr></thead><tbody>
+   ${rows.map((r,i)=>{if(r.t!==prev){rank=i+1;prev=r.t}return `<tr><td class="n">${rank}</td><td>${rank===1?"🏆 ":""}${escH(r.n)}</td>${wk.map((_,k)=>`<td class="n">${r.p[k]??"–"}</td>`).join("")}<td class="n" style="color:var(--orange2)">${r.t}</td></tr>`}).join("")}
+   </tbody></table></div><p class="tbnote">1 point per correct pick. Updated after each gameday.</p>`;
+ },
+ scores(){
+  const s=cur(), R={}; s.games.forEach(g=>(R[g.round]||=[]).push(g));
+  return yearSelect("Scores")+(Object.keys(R).length?Object.entries(R).map(([r,gs])=>`<div class="round">${r}</div><div class="grid">${gs.map((g,i)=>gameCard(g,i,s.year)).join("")}</div>`).join(""):`<div class="empty">No games entered for ${s.year}.</div>`);
+ },
+ season(){
+  const s=cur(), f=finalsScore(s);
+  return yearSelect(s.year+" Season")+`<h2 class="sec">Honors</h2><div class="grid">`+(s.champion
+   ?`<div class="card champ honor"><span class="lb">Champions</span><span class="nm">🏆 ${tc(s.champion,s.year)}</span></div><div class="card honor"><span class="lb">Runner-up</span><span class="nm">${tc(s.runnerUp,s.year)}</span>${f?`<span class="lb">Championship: ${f[0]} – ${f[1]}</span>`:""}</div>`
+   :`<div class="card honor"><span class="lb">Champions</span><span class="nm">Season in progress</span></div>`)+`</div><h2 class="sec">Team scoring</h2>`+scoring(avgRows(s));
+ },
+ champs(){
+  const done=SEA.filter(s=>s.champion);
+  return `<div class="toolbar"><h1>Champions</h1></div>`+(done.length?`<div class="tablewrap"><table><thead><tr><th>Year</th><th>Champion</th><th>Finals Score</th><th>Runner-up</th></tr></thead><tbody>
+   ${done.map(s=>{const f=finalsScore(s);return `<tr><td class="n">${s.year}</td><td><b>🏆 ${tc(s.champion,s.year)}</b></td><td class="n">${f?f[0]+" – "+f[1]:"—"}</td><td>${tc(s.runnerUp,s.year)}</td></tr>`}).join("")}</tbody></table></div>`:`<div class="empty">No champions crowned yet.</div>`);
+ },
+ alltime(){
+  return `<div class="toolbar"><h1>All-Time Records</h1></div><h2 class="sec">Team scoring (season averages)</h2>`+scoring(SEA.flatMap(avgRows),"📈 Most points per game","🧱 Fewest points allowed per game")
+   +`<p class="tbnote">Regular season only. The current season counts the games played so far.</p>`;
+ },
+ rosters(){
+  const s=cur(), R=ROSTERS[s.year]||{};
+  return yearSelect("Rosters")+`<p style="color:var(--muted);margin:4px 0 16px">${s.year} season &middot; ${s.teams.length} teams</p><div class="grid">${s.teams.map((t,i)=>{
+   const all=(R[t]||[]).map(n=>n.endsWith("*")?{n:n.slice(0,-1),c:1}:{n}), pl=all.filter(p=>!p.c);
+   return `<div class="card rost" style="animation:enter .4s ${i*.05}s both"><h3>${tc(t,s.year)}<small>${pl.length?pl.length+" players":""}</small></h3>${all.length?`<ul>${all.filter(p=>p.c).map(c=>`<li><span class="tag">COACH</span><span>${c.n}</span></li>`).join("")}${pl.map(p=>`<li><span>${p.n}</span></li>`).join("")}</ul>`:`<div style="color:var(--muted)">Roster not entered yet.</div>`}</div>`}).join("")}</div>`;
+ }
+};
+
+/* ---------- render ---------- */
+function countUp(){
+  document.querySelectorAll("[data-count]").forEach(el=>{
+    const end=+el.dataset.count,t0=performance.now(),dec=+el.dataset.dec||0;
+    (function step(t){const p=Math.min((t-t0)/900,1);el.textContent=(end*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(step)})(t0);
+  });
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".bar-fg").forEach(b=>b.style.width=b.dataset.w+"%")));
+}
+function render(){
+  $("#app").innerHTML=`<div class="view">${views[state.tab]()}</div>`;
+  document.querySelectorAll("nav button").forEach(b=>{const on=b.dataset.tab===state.tab;b.classList.toggle("on",on);
+    if(on){const n=$("#nav");n.scrollTo({left:b.offsetLeft-(n.clientWidth-b.offsetWidth)/2,behavior:"smooth"})}});
+  const sel=$("#yearSel"); if(sel) sel.onchange=e=>{state.year=e.target.value;render()};
+  countUp();
+  const pf=$("#pickform");
+  if(pf) pf.onsubmit=async e=>{
+    e.preventDefault();
+    const fd=new FormData(pf), name=(fd.get("pname")||"").trim(), err=$("#pkerr"), btn=$("#pksend"), picks=PICK.games.map((g,i)=>fd.get("g"+i));
+    if(!name){err.textContent="Please enter your name.";$("#pkname").focus();return}
+    if(picks.some(p=>!p)){err.textContent="Pick a winner for every game before submitting.";return}
+    if(fd.get("botcheck")) return;
+    err.textContent="";btn.disabled=true;btn.textContent="Sending...";
+    const body={access_key:PICKEM.key,subject:`Pick 'Em: ${PICK.round} - ${name}`,from_name:"NWIIC Pick 'Em",name,gameday:PICK.round,
+      picks:PICK.games.map((g,i)=>`${g.away} @ ${g.home}: ${picks[i]}`).join("\n")};
+    PICK.games.forEach((g,i)=>{body[`Game ${i+1} (${g.away} @ ${g.home})`]=picks[i]});
+    try{
+      const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});
+      const j=await r.json(); if(!j.success) throw new Error(j.message||"failed");
+      $("#app .view").innerHTML=`<div class="toolbar"><h1>Pick 'Em</h1></div><div class="card champ" style="max-width:520px"><h3>Picks sent, ${escH(name)}!</h3>
+       <p style="color:#d6ecfa">Your ${escH(PICK.round)} picks were submitted:</p><ul class="pk-list">${PICK.games.map((g,i)=>`<li>${tc(g.away,PICK.year)} @ ${tc(g.home,PICK.year)} → <b>${tc(picks[i],PICK.year)}</b></li>`).join("")}</ul></div>`+views.lb();
+      countUp(); scrollTo({top:0,behavior:"smooth"});
+    }catch(x){err.textContent="Couldn't send your picks. Check your connection and try again.";btn.disabled=false;btn.textContent="Submit picks"}
+  };
+}
+function go(tab){state.tab=tab;location.hash=tab;scrollTo({top:0,behavior:"smooth"});render()}
+
+/* ---------- init ---------- */
+$("#yr").textContent=new Date().getFullYear();
+$("#nav").innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}">${l}</button>`).join("");
+const sw=$("#switch"), sb=$("#siteBtn");
+sb.addEventListener("click",e=>{e.stopPropagation();sb.setAttribute("aria-expanded",sw.classList.toggle("open"))});
+document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(t)go(t.dataset.tab);sw.classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")sw.classList.remove("open")});
+const h=location.hash.slice(1); if(TABS.some(t=>t[0]===h)) state.tab=h;
+render();
+</script></body></html>
