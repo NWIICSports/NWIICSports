@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1d13">
+<title>NWIIC Men's Basketball League</title>
+<link rel="icon" href="NWIICmen.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Barlow:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0e1d13; --panel:#16291b; --panel2:#1d3524; --line:#2b4a33;
+  --green:#14793e; --acc:#f07a1a; --acc2:#ff9a3d; --text:#f3f6f1; --muted:#9bb3a2;
+  --d:'Barlow Condensed','Arial Narrow',sans-serif; --b:'Barlow',system-ui,sans-serif;
+  --deep:#08130c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:700 16px var(--b);min-height:100vh;overflow-x:hidden;
+  background-image:radial-gradient(900px 500px at 85% -10%,rgba(240,122,26,.12),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(20,121,62,.25),transparent 60%)}
+header{position:sticky;top:0;z-index:5;background:rgba(14,29,19,.92);backdrop-filter:blur(10px);border-bottom:3px solid var(--acc)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:16px;padding:8px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:italic 800 24px var(--d);text-decoration:none;color:inherit}
+.brand img{width:44px;height:44px;object-fit:contain}
+nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{background:none;border:0;color:var(--muted);font:800 18px var(--d);padding:10px 14px;cursor:pointer;min-height:44px;white-space:nowrap;border-bottom:3px solid transparent}
+nav button.on{color:var(--text);border-color:var(--acc)}
+main{max-width:1100px;margin:auto;padding:24px 16px 60px}
+h1{font:italic 800 40px var(--d);margin-bottom:6px}
+h2{font:800 28px var(--d);margin:28px 0 12px;border-left:6px solid var(--acc);padding-left:10px}
+.sub{color:var(--muted);margin-bottom:16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;transition:border-color .2s,transform .2s}
+@media(hover:hover){.card:hover{border-color:var(--acc);transform:translateY(-2px)}}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}
+.meta b{color:var(--acc)}
+.tm{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-left:4px solid transparent;border-radius:8px;font:700 22px var(--d);color:var(--muted)}
+.tm.w{color:var(--text);background:var(--panel2);border-color:var(--acc)}
+.tm em{font-style:normal;font-size:24px}
+.round{font:700 15px var(--d);color:var(--acc);margin:20px 0 8px;letter-spacing:.4px}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{text-align:left;font-size:12px;color:var(--muted);padding:10px;border-bottom:2px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);font-size:17px}
+td.n{font:800 20px var(--d)}
+.tw{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+.empty{color:var(--muted);padding:26px;text-align:center;border:2px dashed var(--line);border-radius:14px}
+.hero{position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(120deg,#14793e 0%,#0f4a2a 55%,#0b2a18 100%);padding:32px 28px;margin-bottom:8px;border:1px solid var(--line);display:flex;align-items:center;gap:24px}
+.hero img{width:100px;height:100px;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))}
+.hero h1{font:italic 800 clamp(32px,6vw,52px) var(--d);line-height:.95;margin:0}
+.hero p{margin-top:8px;color:#d9eadf;max-width:420px}
+.stats-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.pill{background:rgba(8,19,12,.55);backdrop-filter:blur(6px);padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.1)}
+.pill b{display:block;font:800 28px var(--d);color:var(--acc2);line-height:1}
+.pill span{font-size:11px;color:var(--muted)}
+.honor{display:flex;flex-direction:column;gap:4px}
+.honor .lb{font-size:12px;color:var(--muted)}
+.honor .nm{font:800 26px var(--d)}
+.champ{background:linear-gradient(135deg,#14793e,#0f4a2a);border-color:var(--green)}
+.leader{display:flex;gap:12px;align-items:center}
+.leader .ic{width:48px;height:48px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:22px;flex:none}
+.leader .lb{font-size:12px;color:var(--muted)}
+.leader .nm{font:800 22px var(--d);line-height:1.1}
+.leader .tmn{font-size:14px;color:var(--muted)}
+.leader .val{margin-left:auto;font:800 36px var(--d);color:var(--acc2)}
+.rost li{list-style:none;padding:6px 0;border-bottom:1px solid var(--line);font-size:16px}
+.rost li:last-child{border-bottom:0}
+.tag{background:var(--acc);color:#1a0d02;font:800 12px var(--d);padding:2px 8px;border-radius:6px;margin-right:8px}
+.star{display:flex;align-items:center;gap:14px}
+.star .sp{font:800 24px var(--d);line-height:1.1}
+.star .st2{font-size:15px;font-weight:700;color:var(--muted)}
+.star .ico{margin-left:auto;font-size:28px}
+.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.toolbar h1{margin:0}
+.select-wrap{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:700}
+select{appearance:none;background:var(--panel2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23f07a1a' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;
+  color:var(--text);border:2px solid var(--line);border-radius:10px;padding:8px 36px 8px 12px;font:700 18px var(--d);cursor:pointer}
+select:hover,select:focus{border-color:var(--acc)}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--acc2);text-decoration:none;font:700 15px var(--d);margin-bottom:12px}
+.back:hover{text-decoration:underline}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 16px;border-top:1px solid var(--line);margin-top:40px}
+footer a{color:var(--acc2);text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(max-width:600px){
+  h1{font-size:32px}.brand{font-size:20px}
+  .hero{flex-direction:column;align-items:flex-start;padding:24px 18px}
+  .hero img{width:72px;height:72px}
+  .select-wrap{margin-left:0;width:100%}
+  select{flex:1}
+}
+/* Site switcher dropdown */
+button.brand{background:none;border:0;cursor:pointer;text-align:left}
+.brand small{display:block;font:500 11px var(--b);font-style:normal;color:var(--muted);letter-spacing:.5px}
+.brand span{line-height:1}
+.switch{position:relative}
+.caret{width:14px;height:8px;margin-left:2px;transition:transform .2s;flex:none}
+.switch.open .caret{transform:rotate(180deg)}
+.menu{position:absolute;top:calc(100% + 10px);left:0;min-width:280px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transform:translateY(-6px);transition:.18s;z-index:60}
+.switch.open .menu{opacity:1;pointer-events:auto;transform:none}
+.menu a{display:flex;align-items:center;gap:12px;color:var(--text);padding:10px 12px;border-radius:10px;text-decoration:none;font:800 20px var(--d);min-height:48px}
+.menu a img{width:40px;height:40px;object-fit:contain;flex:none}
+.menu a small{display:block;font:500 11px var(--b);color:var(--muted)}
+.menu a:hover,.menu a.on{background:var(--panel2)}
+/* Recent games strip */
+.strip{position:relative;margin:0 0 22px}
+.strip-label{font:800 15px var(--d);color:var(--acc);letter-spacing:.6px;margin-bottom:6px}
+.strip-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:4px 2px 8px;-webkit-overflow-scrolling:touch}
+.strip-track::-webkit-scrollbar{display:none}
+.sg{flex:0 0 224px;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.sg .st{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+.sg .st b{color:var(--acc)}
+.sg .tr{display:flex;justify-content:space-between;align-items:center;font:700 21px var(--d);color:var(--muted)}
+.sg .tr.w{color:var(--text)}
+.sg .tr em{font-style:normal;font-size:23px}
+.sg .loc{font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px;margin-top:auto}
+.strip-btn{position:absolute;top:50%;transform:translateY(-35%);width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;z-index:3;font-size:20px;line-height:1;display:grid;place-items:center}
+.strip-btn.l{left:-14px}.strip-btn.r{right:-14px}
+.strip-btn:hover{border-color:var(--acc)}
+@media(hover:none){.strip-btn{display:none}}
+
+/* Animations */
+.view{animation:enter .45s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.grid>.card,tbody tr{animation:enter .4s ease backwards}
+tbody tr{transition:background .2s}tbody tr:hover{background:var(--panel2)}
+.brand img{transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.brand:hover img{transform:rotate(360deg) scale(1.1)}
+.hero::before,.hero::after{content:"";position:absolute;right:-110px;top:-110px;width:380px;height:380px;border-radius:50%;animation:float 5s ease-in-out infinite}
+.hero::before{background:radial-gradient(circle at 35% 30%,var(--acc2),var(--acc) 55%,#b94f08);opacity:.95}
+.hero::after{background:linear-gradient(90deg,transparent 49.4%,rgba(0,0,0,.55) 49.4% 50.6%,transparent 50.6%),linear-gradient(0deg,transparent 49.4%,rgba(0,0,0,.55) 49.4% 50.6%,transparent 50.6%)}
+@keyframes float{50%{transform:translateY(16px) rotate(8deg)}}
+.hero>*{position:relative;z-index:2}
+.hero img{animation:pop .9s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes pop{from{transform:scale(.3) rotate(-120deg);opacity:0}}
+.leader .ic{transition:transform .4s}
+@media(hover:hover){.card:hover .ic{transform:rotate(180deg)}}
+@media(max-width:600px){.hero::before,.hero::after{width:240px;height:240px;right:-100px;top:-80px;opacity:.55}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="switch" id="switch">
+  <button class="brand" id="siteBtn" aria-haspopup="listbox" aria-expanded="false">
+    <img src="NWIICmen.png" alt="NWIIC logo"><span>NWIIC<small>BASKETBALL LEAGUE</small></span>
+    <svg class="caret" viewBox="0 0 14 8"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+  </button>
+  <div class="menu" role="listbox">
+    <a href="index.html"><img src="NWIICmain.png" alt=""><span>NWIIC Main<small>All NWIIC sports</small></span></a>
+    <a href="men.html" class="on"><img src="NWIICmen.png" alt=""><span>Men's League<small>Basketball</small></span></a>
+    <a href="junior.html"><img src="NWIICjr.png" alt=""><span>Junior League<small>Junior basketball</small></span></a>
+  </div>
+</div>
+    <nav id="nav"></nav>
+  </div>
+</header>
+<main id="app"></main>
+<footer>&copy; <span id="yr"></span> NWIIC Basketball League · <a href="index.html">NWIIC Sports</a> · <a href="junior.html">Junior League</a></footer>
+
+<script>
+/* ========== DATA (edit here) ========== */
+const LEAGUE = {
+  name: "NWIIC Basketball League",
+  founded: 2022,
+  tagline: "Official website for NWIIC Sports",
+  seasons: [
+    {
+      year: 2026,
+      champion: "Spurs",
+      runnerUp: "Mavericks",
+      finalsMVP: "Saad Mohammed",
+      threePointWinner: "Sanad Ayyad",
+      standings: [
+        { team: "Spurs", w: 10, l: 0 },
+        { team: "Mavericks", w: 7, l: 3 },
+        { team: "Hawks", w: 6, l: 4 },
+        { team: "Kings", w: 5, l: 5 },
+        { team: "Wizards", w: 5, l: 5 },
+        { team: "76ers", w: 4, l: 6 },
+        { team: "Pacers", w: 3, l: 7 },
+        { team: "Thunder", w: 0, l: 10 }
+      ],
+      leaders: {
+        points: [
+          { name: "Mohammad Issa", team: "Wizards", value: 49 },
+          { name: "Mohammad Issa", team: "Wizards", value: 42 },
+          { name: "Monsoor Adisa", team: "76ers", value: 41 },
+          { name: "Monsoor Adisa", team: "76ers", value: 40 },
+          { name: "Sayeed Mohammed", team: "Pacers", value: 40 }
+        ],
+        rebounds: [
+          { name: "Adam Hamed", team: "Wizards", value: 25 },
+          { name: "Tehamie Ahmad", team: "Hawks", value: 19 },
+          { name: "Adam Hamed", team: "Wizards", value: 19 },
+          { name: "Anwar Issa", team: "Kings", value: 18 },
+          { name: "Ameen Abdulla", team: "Mavericks", value: 18 }
+        ],
+        assists: [
+          { name: "Saad Mohammed", team: "Spurs", value: 11 },
+          { name: "Laith Issa", team: "Mavericks", value: 10 },
+          { name: "Laith Issa", team: "Mavericks", value: 9 },
+          { name: "Mohammed Issa", team: "Wizards", value: 9 },
+          { name: "Kinan Kudaimi", team: "76ers", value: 9 }
+        ],
+        steals: [
+          { name: "Daoud Issa", team: "Kings", value: 7 },
+          { name: "Daoud Issa", team: "Kings", value: 7 },
+          { name: "Tyler Becich", team: "Hawks", value: 6 },
+          { name: "Monsoor Adisa", team: "76ers", value: 6 },
+          { name: "Monsoor Adisa", team: "76ers", value: 5 }
+        ],
+        blocks: [
+          { name: "Saad Mohammed", team: "Spurs", value: 4 },
+          { name: "Adam Hamed", team: "Wizards", value: 3 },
+          { name: "Daoud Issa", team: "Kings", value: 3 },
+          { name: "Tahseen Syed", team: "76ers", value: 3 },
+          { name: "Tahseen Syed", team: "76ers", value: 3 }
+        ],
+        threes: [
+          { name: "Omar Estwani", team: "Thunder", value: 7 },
+          { name: "Yusuf Kudaimi", team: "Spurs", value: 6 },
+          { name: "Nabil Abdulla", team: "Spurs", value: 6 },
+          { name: "Sanad Ayyad", team: "Thunder", value: 6 },
+          { name: "Yusuf Kudaimi", team: "Spurs", value: 6 }
+        ]
+      },
+      games: [
+        { date: "June 1", round: "Gameday 1", home: "Hawks", homeScore: 52, away: "Thunder", awayScore: 35 },
+        { date: "June 1", round: "Gameday 1", home: "Spurs", homeScore: 75, away: "Wizards", awayScore: 55 },
+        { date: "June 2", round: "Gameday 2", home: "Pacers", homeScore: 42, away: "Mavericks", awayScore: 52 },
+        { date: "June 2", round: "Gameday 2", home: "Kings", homeScore: 77, away: "76ers", awayScore: 65 },
+        { date: "June 6", round: "Gameday 3", home: "Hawks", homeScore: 71, away: "Wizards", awayScore: 81 },
+        { date: "June 6", round: "Gameday 3", home: "Mavericks", homeScore: 69, away: "Thunder", awayScore: 51 },
+        { date: "June 6", round: "Gameday 3", home: "Pacers", homeScore: 58, away: "Kings", awayScore: 55 },
+        { date: "June 6", round: "Gameday 3", home: "76ers", homeScore: 45, away: "Spurs", awayScore: 48 },
+        { date: "June 9", round: "Gameday 4", home: "Thunder", homeScore: 43, away: "Kings", awayScore: 49 },
+        { date: "June 9", round: "Gameday 4", home: "Mavericks", homeScore: 93, away: "Hawks", awayScore: 66 },
+        { date: "June 14", round: "Gameday 5", home: "Kings", homeScore: 49, away: "Mavericks", awayScore: 51 },
+        { date: "June 14", round: "Gameday 5", home: "Pacers", homeScore: 37, away: "Wizards", awayScore: 50 },
+        { date: "June 14", round: "Gameday 5", home: "Thunder", homeScore: 44, away: "Spurs", awayScore: 49 },
+        { date: "June 14", round: "Gameday 5", home: "Hawks", homeScore: 71, away: "76ers", awayScore: 65 },
+        { date: "June 17", round: "Gameday 6", home: "Spurs", homeScore: 61, away: "Pacers", awayScore: 31 },
+        { date: "June 17", round: "Gameday 6", home: "76ers", homeScore: 66, away: "Wizards", awayScore: 75 },
+        { date: "June 21", round: "Gameday 7", home: "Kings", homeScore: 77, away: "Hawks", awayScore: 81 },
+        { date: "June 21", round: "Gameday 7", home: "Spurs", homeScore: 58, away: "Mavericks", awayScore: 48 },
+        { date: "June 21", round: "Gameday 7", home: "Pacers", homeScore: 60, away: "76ers", awayScore: 41 },
+        { date: "June 21", round: "Gameday 7", home: "Wizards", homeScore: 86, away: "Thunder", awayScore: 63 },
+        { date: "June 23", round: "Gameday 8", home: "Hawks", homeScore: 67, away: "Pacers", awayScore: 61 },
+        { date: "June 23", round: "Gameday 8", home: "Spurs", homeScore: 57, away: "Kings", awayScore: 44 },
+        { date: "June 26", round: "Gameday 9", home: "76ers", homeScore: 67, away: "Thunder", awayScore: 45 },
+        { date: "June 26", round: "Gameday 9", home: "Mavericks", homeScore: 62, away: "Wizards", awayScore: 64 },
+        { date: "June 28", round: "Gameday 10", home: "Thunder", homeScore: 48, away: "Pacers", awayScore: 58 },
+        { date: "June 28", round: "Gameday 10", home: "76ers", homeScore: 40, away: "Mavericks", awayScore: 37 },
+        { date: "June 28", round: "Gameday 10", home: "Hawks", homeScore: 65, away: "Spurs", awayScore: 88 },
+        { date: "June 28", round: "Gameday 10", home: "Wizards", homeScore: 63, away: "Kings", awayScore: 69 },
+        { date: "June 30", round: "Gameday 11", home: "Thunder", homeScore: 46, away: "Hawks", awayScore: 54 },
+        { date: "June 30", round: "Gameday 11", home: "Wizards", homeScore: 51, away: "Spurs", awayScore: 64 },
+        { date: "July 1", round: "Gameday 12", home: "76ers", homeScore: 72, away: "Kings", awayScore: 67 },
+        { date: "July 1", round: "Gameday 12", home: "Mavericks", homeScore: 73, away: "Pacers", awayScore: 60 },
+        { date: "July 5", round: "Gameday 13", home: "Spurs", homeScore: 62, away: "76ers", awayScore: 54 },
+        { date: "July 5", round: "Gameday 13", home: "Kings", homeScore: 65, away: "Pacers", awayScore: 49 },
+        { date: "July 5", round: "Gameday 13", home: "Thunder", homeScore: 55, away: "Mavericks", awayScore: 70 },
+        { date: "July 5", round: "Gameday 13", home: "Wizards", homeScore: 68, away: "Hawks", awayScore: 67 },
+        { date: "July 7", round: "Gameday 14", home: "Mavericks", homeScore: 77, away: "Hawks", awayScore: 74 },
+        { date: "July 7", round: "Gameday 14", home: "Kings", homeScore: 71, away: "Thunder", awayScore: 52 },
+        { date: "July 8", round: "Gameday 15", home: "Pacers", homeScore: 50, away: "Spurs", awayScore: 60 },
+        { date: "July 8", round: "Gameday 15", home: "Wizards", homeScore: 65, away: "76ers", awayScore: 74 },
+        { date: "July 14", round: "Quarter-Finals", home: "Spurs", homeScore: 66, away: "Thunder", awayScore: 39 },
+        { date: "July 14", round: "Quarter-Finals", home: "Kings", homeScore: 66, away: "Wizards", awayScore: 59 },
+        { date: "July 15", round: "Quarter-Finals", home: "Mavericks", homeScore: 55, away: "Pacers", awayScore: 49 },
+        { date: "July 15", round: "Quarter-Finals", home: "Hawks", homeScore: 65, away: "76ers", awayScore: 67 },
+        { date: "Jul 19", round: "Semifinals", home: "Spurs", homeScore: 72, away: "Kings", awayScore: 52 },
+        { date: "Jul 19", round: "Semifinals", home: "Mavericks", homeScore: 68, away: "76ers", awayScore: 49 },
+        { date: "July 26", round: "Finals", home: "Spurs", homeScore: 61, away: "Mavericks", awayScore: 44 }
+      ]
+    },
+   { year: 2025, champion: "Hawks", runnerUp: "Celtics", finalsMVP: "Yasser Kudaimi", threePointWinner: "Yasser Kudaimi",
+      finalScore: [70, 60],
+      standings: [
+        { team: "Grizzlies", w: 7, l: 3 },
+        { team: "Hawks", w: 6, l: 4 },
+        { team: "Hornets", w: 6, l: 4 },
+        { team: "Heat", w: 5, l: 5 },
+        { team: "Celtics", w: 5, l: 5 },
+        { team: "Trailblazers", w: 5, l: 5 },
+        { team: "Knicks", w: 4, l: 6 },
+        { team: "Warriors", w: 2, l: 8 }
+      ],
+      leaders: {
+        points: [
+          { name: "Mohammad Issa", team: "Knicks", value: 57 },
+          { name: "Tahseen Syed", team: "Knicks", value: 57 },
+          { name: "Mahmood Alkhalidi", team: "Grizzlies", value: 50 },
+          { name: "Saad Moahmmed", team: "Celtics", value: 47 },
+          { name: "Yasser Kudaimi", team: "Hawks", value: 46 }
+        ],
+        rebounds: [
+          { name: "Adam Hamed", team: "Trailblazers", value: 19 },
+          { name: "Mazen Ali", team: "Celtics", value: 19 },
+          { name: "Tahseen Syed", team: "Knicks", value: 18 },
+          { name: "Sami Ulayyet", team: "Grizzlies", value: 18 },
+          { name: "Adam Hamed", team: "Trailblazers", value: 17 }
+        ],
+        assists: [
+          { name: "Laith Issa", team: "Spurs", value: 11 },
+          { name: "Ali Shahzad", team: "Mavericks", value: 10 },
+          { name: "Saad Mohammed", team: "Mavericks", value: 8 },
+          { name: "Yusuf Kudaimi", team: "Wizards", value: 8 },
+          { name: "Anass Belqas", team: "76ers", value: 8 }
+        ],
+        steals: [
+          { name: "Daoud Issa", team: "Hawks", value: 9 },
+          { name: "Mahmood Alkhalidi", team: "Grizzlies", value: 6 },
+          { name: "Anass Belqas", team: "Hawks", value: 6 },
+          { name: "Ameen Abdulla", team: "Warriors", value: 6 },
+          { name: "Yasser Kudaimi", team: "Hawks", value: 5 }
+        ],
+        blocks: [
+          { name: "Abood Ali", team: "Knicks", value: 4 },
+          { name: "Anass Belqas", team: "Hawks", value: 3 },
+          { name: "Monsoor Adisa", team: "Heat", value: 3 },
+          { name: "Nabil Abdulla", team: "Trailblazers", value: 3 },
+          { name: "Anass Belqas", team: "Hawks", value: 3 }
+        ],
+        threes: [
+          { name: "Saad Mohammed", team: "Celtics", value: 9 },
+          { name: "Tahseen Syed", team: "Knicks", value: 8 },
+          { name: "Yasser Kudaimi", team: "Hawks", value: 8 },
+          { name: "Sayeed Mohammed", team: "Hornets", value: 7 },
+          { name: "Yasser Kudaimi", team: "Hawks", value: 7 }
+        ]
+      },
+      games: [
+       { date: "June 3", round: "Gameday 1", home: "Grizzlies", homeScore: 62, away: "Hornets", awayScore: 54 },
+        { date: "June 3", round: "Gameday 1", home: "Heat", homeScore: 67, away: "Hawks", awayScore: 73 },
+        { date: "June 4", round: "Gameday 2", home: "Celtics", homeScore: 95, away: "Knicks", awayScore: 72 },
+        { date: "June 4", round: "Gameday 2", home: "Warriors", homeScore: 54, away: "Trailblazers", awayScore: 50 },
+        { date: "June 8", round: "Gameday 3", home: "Hornets", homeScore: 55, away: "Heat", awayScore: 50 },
+        { date: "June 8", round: "Gameday 3", home: "Trailblazers", homeScore: 71, away: "Knicks", awayScore: 85 },
+        { date: "June 8", round: "Gameday 3", home: "Celtics", homeScore: 58, away: "Hawks", awayScore: 67 },
+        { date: "June 8", round: "Gameday 3", home: "Grizzlies", homeScore: 67, away: "Warriors", awayScore: 56 },
+        { date: "June 10", round: "Gameday 4", home: "Hawks", homeScore: 61, away: "Trailblazers", awayScore: 66 },
+        { date: "June 10", round: "Gameday 4", home: "Knicks", homeScore: 70, away: "Grizzlies", awayScore: 79 },
+        { date: "June 12", round: "Gameday 5", home: "Celtics", homeScore: 67, away: "Heat", awayScore: 71 },
+        { date: "June 12", round: "Gameday 5", home: "Hornets", homeScore: 62, away: "Warriors", awayScore: 49 },
+        { date: "June 15", round: "Gameday 6", home: "Hornets", homeScore: 60, away: "Celtics", awayScore: 57 },
+        { date: "June 15", round: "Gameday 6", home: "Grizzlies", homeScore: 58, away: "Hawks", awayScore: 48 },
+        { date: "June 15", round: "Gameday 6", home: "Heat", homeScore: 58, away: "Trailblazers", awayScore: 54 },
+        { date: "June 15", round: "Gameday 6", home: "Warriors", homeScore: 56, away: "Knicks", awayScore: 68 },
+        { date: "June 17", round: "Gameday 7", home: "Hawks", homeScore: 72, away: "Warriors", awayScore: 43 },
+        { date: "June 17", round: "Gameday 7", home: "Knicks", homeScore: 59, away: "Hornets", awayScore: 85 },
+        { date: "June 18", round: "Gameday 8", home: "Celtics", homeScore: 60, away: "Trailblazers", awayScore: 71 },
+        { date: "June 18", round: "Gameday 8", home: "Grizzlies", homeScore: 67, away: "Heat", awayScore: 65 },
+        { date: "June 22", round: "Gameday 9", home: "Celtics", homeScore: 68, away: "Grizzlies", awayScore: 67 },
+        { date: "June 22", round: "Gameday 9", home: "Hawks", homeScore: 79, away: "Knicks", awayScore: 64 },
+        { date: "June 22", round: "Gameday 9", home: "Warriors", homeScore: 68, away: "Heat", awayScore: 75 },
+        { date: "June 22", round: "Gameday 9", home: "Trailblazers", homeScore: 69, away: "Hornets", awayScore: 62 },
+        { date: "June 24", round: "Gameday 10", home: "Grizzlies", homeScore: 58, away: "Trailblazers", awayScore: 51 },
+        { date: "June 24", round: "Gameday 10", home: "Hornets", homeScore: 52, away: "Hawks", awayScore: 61 },
+        { date: "June 26", round: "Gameday 11", home: "Heat", homeScore: 57, away: "Knicks", awayScore: 51 },
+        { date: "June 26", round: "Gameday 11", home: "Warriors", homeScore: 68, away: "Celtics", awayScore: 66 },
+        { date: "July 6", round: "Gameday 12", home: "Knicks", homeScore: 78, away: "Celtics", awayScore: 82 },
+        { date: "July 6", round: "Gameday 12", home: "Hornets", homeScore: 64, away: "Grizzlies", awayScore: 59 },
+        { date: "July 6", round: "Gameday 12", home: "Hawks", homeScore: 68, away: "Heat", awayScore: 72 },
+        { date: "July 6", round: "Gameday 12", home: "Trailblazers", homeScore: 78, away: "Warriors", awayScore: 72 },
+        { date: "July 8", round: "Gameday 13", home: "Heat", homeScore: 66, away: "Hornets", awayScore: 65 },
+        { date: "July 8", round: "Gameday 13", home: "Hawks", homeScore: 54, away: "Celtics", awayScore: 59 },
+        { date: "July 10", round: "Gameday 14", home: "Warriors", homeScore: 60, away: "Grizzlies", awayScore: 64 },
+        { date: "July 10", round: "Gameday 14", home: "Trailblazers", homeScore: 63, away: "Knicks", awayScore: 66 },
+        { date: "July 13", round: "Gameday 15", home: "Heat", homeScore: 56, away: "Celtics", awayScore: 60 },
+        { date: "July 13", round: "Gameday 15", home: "Grizzlies", homeScore: 91, away: "Knicks", awayScore: 92 },
+        { date: "July 13", round: "Gameday 15", home: "Warriors", homeScore: 54, away: "Hornets", awayScore: 64 },
+        { date: "July 13", round: "Gameday 15", home: "Trailblazers", homeScore: 57, away: "Hawks", awayScore: 76 },
+        { date: "July 20", round: "Quarter-Finals", home: "Hawks", homeScore: 83, away: "Knicks", awayScore: 65 },
+        { date: "July 20", round: "Quarter-Finals", home: "Heat", homeScore: 87, away: "Celtics", awayScore: 88 },
+        { date: "July 20", round: "Quarter-Finals", home: "Hornets", homeScore: 57, away: "Trailblazers", awayScore: 60 },
+        { date: "July 20", round: "Quarter-Finals", home: "Grizzlies", homeScore: 78, away: "Warriors", awayScore: 58 },
+        { date: "July 22", round: "Semi-Finals", home: "Hawks", homeScore: 71, away: "Trailblazers", awayScore: 56 },
+        { date: "July 22", round: "Semi-Finals", home: "Grizzlies", homeScore: 47, away: "Celtics", awayScore: 53 },
+        { date: "July 24", round: "Finals", home: "Hawks", homeScore: 70, away: "Celtics", awayScore: 60 }] },
+    { year: 2024, champion: "Hornets", runnerUp: "Cavaliers", finalsMVP: "Laith Issa", threePointWinner: "Yasser Kudaimi",
+      finalScore: [64, 58],
+      standings: [
+        { team: "Hornets", w: 7, l: 3 },
+        { team: "Cavaliers", w: 7, l: 3 },
+        { team: "Timberwolves", w: 6, l: 4 },
+        { team: "Jazz", w: 5, l: 5 },
+        { team: "Nuggets", w: 4, l: 6 },
+        { team: "Pistons", w: 1, l: 9 }
+      ],
+      leaders: {
+        points: [
+          { name: "Tahseen Syed", team: "Jazz", value: 49 },
+          { name: "Yusif Odeh", team: "Cavaliers", value: 47 },
+          { name: "Yusif Odeh", team: "Cavaliers", value: 43 },
+          { name: "Yusif Odeh", team: "Cavaliers", value: 42 },
+          { name: "Yusif Odeh", team: "Cavaliers", value: 40 }
+        ],
+        rebounds: [
+          { name: "Yusif Odeh", team: "Cavaliers", value: 28 },
+          { name: "Yusif Odeh", team: "Cavaliers", value: 28 },
+          { name: "Yusif Odeh", team: "Cavaliers", value: 28 },
+          { name: "Yusif Odeh", team: "Cavaliers", value: 27 },
+          { name: "Yusif Odeh", team: "Cavaliers", value: 27 }
+        ],
+        assists: [
+          { name: "Tahseen Syed", team: "Jazz", value: 8 },
+          { name: "Yasser Kudaimi", team: "Timberwolves", value: 8 },
+          { name: "Laith Issa", team: "Hornets", value: 7 },
+          { name: "Laith Issa", team: "Hornets", value: 7 },
+          { name: "Yasser Kudaimi", team: "Timberwolves", value: 6 }
+        ],
+        steals: [
+          { name: "Yasser Kudaimi", team: "Timberwolves", value: 6 },
+          { name: "Badea Ali", team: "Timberwolves", value: 6 },
+          { name: "Laith Issa", team: "Hornets", value: 5 },
+          { name: "Laith Issa", team: "Hornets", value: 5 },
+          { name: "Anass Belqas", team: "Magic", value: 5 }
+        ],
+        blocks: [
+          { name: "Yusif Odeh", team: "Cavaliers", value: 4 },
+          { name: "Kinan Kudaimi", team: "Hornets", value: 4 },
+          { name: "Yusif Odeh", team: "Cavaliers", value: 3 },
+          { name: "Yusif Odeh", team: "Cavaliers", value: 3 },
+          { name: "Laith Issa", team: "Hornets", value: 3 }
+        ],
+        threes: [
+          { name: "Yusif Odeh", team: "Cavaliers", value: 10 },
+          { name: "Yusif Odeh", team: "Cavaliers", value: 8 },
+          { name: "Laith Issa", team: "Hornets", value: 7 },
+          { name: "Tahseen Syed", team: "Jazz", value: 7 },
+          { name: "Ayman Tebry", team: "Pistons", value: 6 }
+        ]
+      },
+      games: [
+        { date: "June 11", round: "Gameday 1", home: "Cavaliers", homeScore: 53, away: "Jazz", awayScore: 64 },
+        { date: "June 11", round: "Gameday 1", home: "Nuggets", homeScore: 43, away: "Wolves", awayScore: 51 },
+        { date: "June 11", round: "Gameday 1", home: "Hornets", homeScore: 53, away: "Pistons", awayScore: 45 },
+        { date: "June 18", round: "Gameday 2", home: "Pistons", homeScore: 53, away: "Jazz", awayScore: 76 },
+        { date: "June 18", round: "Gameday 2", home: "Nuggets", homeScore: 60, away: "Hornets", awayScore: 61 },
+        { date: "June 18", round: "Gameday 2", home: "Wolves", homeScore: 45, away: "Cavaliers", awayScore: 54 },
+        { date: "June 20", round: "Gameday 3", home: "Wolves", homeScore: 63, away: "Hornets", awayScore: 69 },
+        { date: "June 20", round: "Gameday 3", home: "Pistons", homeScore: 48, away: "Cavaliers", awayScore: 52 },
+        { date: "June 20", round: "Gameday 3", home: "Jazz", homeScore: 68, away: "Nuggets", awayScore: 70 },
+        { date: "June 25", round: "Gameday 4", home: "Pistons", homeScore: 72, away: "Nuggets", awayScore: 77 },
+        { date: "June 25", round: "Gameday 4", home: "Hornets", homeScore: 66, away: "Cavaliers", awayScore: 54 },
+        { date: "June 25", round: "Gameday 4", home: "Jazz", homeScore: 64, away: "Wolves", awayScore: 75 },
+        { date: "June 27", round: "Gameday 5", home: "Wolves", homeScore: 58, away: "Pistons", awayScore: 50 },
+        { date: "June 27", round: "Gameday 5", home: "Nuggets", homeScore: 61, away: "Cavaliers", awayScore: 47 },
+        { date: "June 27", round: "Gameday 5", home: "Jazz", homeScore: 72, away: "Hornets", awayScore: 69 },
+        { date: "July 2", round: "Gameday 6", home: "Jazz", homeScore: 54, away: "Cavaliers", awayScore: 71 },
+        { date: "July 2", round: "Gameday 6", home: "Wolves", homeScore: 60, away: "Nuggets", awayScore: 46 },
+        { date: "July 2", round: "Gameday 6", home: "Pistons", homeScore: 44, away: "Hornets", awayScore: 64 },
+        { date: "July 9", round: "Gameday 7", home: "Hornets", homeScore: 50, away: "Nuggets", awayScore: 48 },
+        { date: "July 9", round: "Gameday 7", home: "Jazz", homeScore: 76, away: "Pistons", awayScore: 64 },
+        { date: "July 9", round: "Gameday 7", home: "Cavaliers", homeScore: 62, away: "Wolves", awayScore: 53 },
+        { date: "July 11", round: "Gameday 8", home: "Nuggets", homeScore: 64, away: "Jazz", awayScore: 63 },
+        { date: "July 11", round: "Gameday 8", home: "Hornets", homeScore: 61, away: "Wolves", awayScore: 63 },
+        { date: "July 11", round: "Gameday 8", home: "Cavaliers", homeScore: 76, away: "Pistons", awayScore: 55 },
+        { date: "July 16", round: "Gameday 9", home: "Cavaliers", homeScore: 74, away: "Hornets", awayScore: 57 },
+        { date: "July 16", round: "Gameday 9", home: "Wolves", homeScore: 70, away: "Jazz", awayScore: 86 },
+        { date: "July 16", round: "Gameday 9", home: "Nuggets", homeScore: 50, away: "Pistons", awayScore: 64 },
+        { date: "July 18", round: "Gameday 10", home: "Cavaliers", homeScore: 62, away: "Nuggets", awayScore: 47 },
+        { date: "July 18", round: "Gameday 10", home: "Pistons", homeScore: 65, away: "Wolves", awayScore: 66 },
+        { date: "July 18", round: "Gameday 10", home: "Hornets", homeScore: 95, away: "Jazz", awayScore: 57 },
+        { date: "July 23", round: "First Round", home: "Wolves", homeScore: 62, away: "Pistons", awayScore: 67 },
+        { date: "July 23", round: "First Round", home: "Jazz", homeScore: 66, away: "Nuggets", awayScore: 58 },
+        { date: "July 25", round: "Semi-Finals", home: "Hornets", homeScore: 73, away: "Pistons", awayScore: 50 },
+        { date: "July 25", round: "Semi-Finals", home: "Cavaliers", homeScore: 74, away: "Jazz", awayScore: 63 },
+        { date: "July 28", round: "Finals", home: "Hornets", homeScore: 64, away: "Cavaliers", awayScore: 58 }] },
+    { year: 2023, champion: "Nuggets", runnerUp: "Suns", finalsMVP: "Saad Mohammed", threePointWinner: "Zaid Safadi",
+      finalScore: [64, 61],
+      standings: [
+        { team: "Pelicans", w: 7, l: 3 },
+        { team: "Suns", w: 6, l: 4 },
+        { team: "Lakers", w: 5, l: 5 },
+        { team: "Nuggets", w: 5, l: 5 },
+        { team: "Raptors", w: 4, l: 6 },
+        { team: "Bulls", w: 3, l: 7 }
+      ],
+      leaders: {
+        points: [
+          { name: "Laith Issa", team: "Suns", value: 55 },
+          { name: "Sayeed Mohammed", team: "Raptors", value: 46 },
+          { name: "Ali Shahzad", team: "Lakers", value: 45 },
+          { name: "Laith Issa", team: "Suns", value: 44 },
+          { name: "Saad Mohammed", team: "Nuggets", value: 44 }
+        ],
+        rebounds: [
+          { name: "Yusuf Ahmed", team: "Pelicans", value: 27 },
+          { name: "Yusuf Ahmed", team: "Pelicans", value: 25 },
+          { name: "Yusuf Ahmed", team: "Pelicans", value: 24 },
+          { name: "Nabil Abdulla", team: "Raptors", value: 23 },
+          { name: "Abdulha Abdul", team: "Nuggets", value: 22 }
+        ],
+        assists: [
+          { name: "Danyal Raees", team: "Pelicans", value: 10 },
+          { name: "Saad Mohammed", team: "Nuggets", value: 10 },
+          { name: "Laith Issa", team: "Suns", value: 6 },
+          { name: "Saad Moahmmed", team: "Nuggets", value: 6 },
+          { name: "Laith Issa", team: "Suns", value: 6 }
+        ],
+        steals: [
+          { name: "Sanad Ayyad", team: "Spurs", value: 7 },
+          { name: "Ameen Abdulla", team: "Suns", value: 7 },
+          { name: "Monsoor Adisa", team: "Bulls", value: 6 },
+          { name: "Beelal Tebry", team: "Raptors", value: 6 },
+          { name: "Laith Issa", team: "Suns", value: 5 }
+        ],
+        blocks: [
+          { name: "Yusuf Ahmed", team: "Pelicans", value: 4 },
+          { name: "Danyal Raees", team: "Pelicans", value: 3 },
+          { name: "Nabil Abdulla", team: "Raptors", value: 3 },
+          { name: "Abdulha Abdul", team: "Nuggets", value: 3 },
+          { name: "Anass Belqas", team: "Pelicans", value: 3 }
+        ],
+        threes: [
+          { name: "Ali Shahzad", team: "Lakers", value: 8 },
+          { name: "Monsoor Adisa", team: "Bulls", value: 7 },
+          { name: "Sanad Ayyad", team: "Lakers", value: 6 },
+          { name: "Tahseen Syed", team: "Suns", value: 6 },
+          { name: "Laith Issa", team: "Suns", value: 6 }
+        ]
+      },
+      games: [
+         { date: "June 6",  round: "Gameday 1", home: "Lakers",   homeScore: 72, away: "Suns", awayScore: 69 },
+        { date: "June 6",  round: "Gameday 1", home: "Nuggets", homeScore: 59, away: "Raptors", awayScore: 62 },
+        { date: "June 6",  round: "Gameday 1", home: "Bulls",   homeScore: 48, away: "Pelicans", awayScore: 51 },
+       { date: "June 8", round: "Gameday 2", home: "Lakers", homeScore: 74, away: "Raptors", awayScore: 61 },
+        { date: "June 8", round: "Gameday 2", home: "Nuggets", homeScore: 70, away: "Bulls", awayScore: 66 },
+        { date: "June 8", round: "Gameday 2", home: "Pelicans", homeScore: 40, away: "Suns", awayScore: 77 },
+        { date: "June 13", round: "Gameday 3", home: "Raptors", homeScore: 51, away: "Bulls", awayScore: 44 },
+        { date: "June 13", round: "Gameday 3", home: "Pelicans", homeScore: 72, away: "Lakers", awayScore: 62 },
+        { date: "June 13", round: "Gameday 3", home: "Suns", homeScore: 61, away: "Nuggets", awayScore: 63 },
+        { date: "June 15", round: "Gameday 4", home: "Pelicans", homeScore: 54, away: "Nuggets", awayScore: 51 },
+        { date: "June 15", round: "Gameday 4", home: "Suns", homeScore: 66, away: "Raptors", awayScore: 49 },
+        { date: "June 15", round: "Gameday 4", home: "Lakers", homeScore: 73, away: "Bulls", awayScore: 61 },
+        { date: "June 20", round: "Gameday 5", home: "Nuggets", homeScore: 63, away: "Lakers", awayScore: 56 },
+        { date: "June 20", round: "Gameday 5", home: "Bulls", homeScore: 57, away: "Suns", awayScore: 59 },
+        { date: "June 20", round: "Gameday 5", home: "Raptors", homeScore: 52, away: "Pelicans", awayScore: 73 },
+        { date: "June 22", round: "Gameday 6", home: "Suns", homeScore: 67, away: "Lakers", awayScore: 50 },
+        { date: "June 22", round: "Gameday 6", home: "Pelicans", homeScore: 82, away: "Bulls", awayScore: 41 },
+        { date: "June 22", round: "Gameday 6", home: "Raptors", homeScore: 61, away: "Nuggets", awayScore: 67 },
+        { date: "July 6", round: "Gameday 7", home: "Suns", homeScore: 84, away: "Pelicans", awayScore: 87 },
+        { date: "July 6", round: "Gameday 7", home: "Bulls", homeScore: 83, away: "Nuggets", awayScore: 82 },
+        { date: "July 6", round: "Gameday 7", home: "Raptors", homeScore: 84, away: "Lakers", awayScore: 80 },
+        { date: "July 9", round: "Gameday 8", home: "Bulls", homeScore: 59, away: "Raptors", awayScore: 58 },
+        { date: "July 9", round: "Gameday 8", home: "Lakers", homeScore: 69, away: "Pelicans", awayScore: 37 },
+        { date: "July 9", round: "Gameday 8", home: "Nuggets", homeScore: 76, away: "Suns", awayScore: 81 },
+        { date: "July 13", round: "Gameday 9", home: "Bulls", homeScore: 54, away: "Lakers", awayScore: 62 },
+        { date: "July 13", round: "Gameday 9", home: "Raptors", homeScore: 61, away: "Suns", awayScore: 79 },
+        { date: "July 13", round: "Gameday 9", home: "Nuggets", homeScore: 85, away: "Pelicans", awayScore: 89 },
+        { date: "July 16", round: "Gameday 10", home: "Pelicans", homeScore: 79, away: "Raptors", awayScore: 87 },
+        { date: "July 16", round: "Gameday 10", home: "Lakers", homeScore: 66, away: "Nuggets", awayScore: 71 },
+        { date: "July 16", round: "Gameday 10", home: "Suns", homeScore: 79, away: "Bulls", awayScore: 80 },
+        { date: "July 18", round: "First Round", home: "Lakers", homeScore: 70, away: "Bulls", awayScore: 58 },
+        { date: "July 18", round: "First Round", home: "Nuggets", homeScore: 65, away: "Raptors", awayScore: 63 },
+        { date: "July 20", round: "Semi-Finals", home: "Suns", homeScore: 75, away: "Lakers", awayScore: 67 },
+        { date: "July 20", round: "Semi-Finals", home: "Pelicans", homeScore: 66, away: "Nuggets", awayScore: 67 },
+        { date: "July 23", round: "Finals", home: "Suns",   homeScore: 61, away: "Nuggets", awayScore: 64 }] },
+    { year: 2022, champion: "Bulls", runnerUp: "Magic", finalsMVP: "Sami Ulayyet", threePointWinner: "Anass Belqas",
+      finalScore: [86, 71],
+      standings: [
+        { team: "Bulls", w: 6, l: 2 },
+        { team: "Rockets", w: 5, l: 3 },
+        { team: "Magic", w: 3, l: 5 },
+        { team: "Nets", w: 2, l: 6 }
+      ],
+      leaders: {
+        points: [
+          { name: "Monsoor Adisa", team: "Rockets", value: 47 },
+          { name: "Kinan Kudaimi", team: "Nets", value: 45 },
+          { name: "Ali Shahzad", team: "Nets", value: 42 },
+          { name: "Yasser Kudaimi", team: "Magic", value: 41 },
+          { name: "Monsoor Adisa", team: "Rockets", value: 38 }
+        ],
+        rebounds: [
+          { name: "Abdulha Abdul", team: "Nets", value: 20 },
+          { name: "Anass Belqas", team: "Magic", value: 19 },
+          { name: "Ameen Abdulla", team: "Bulls", value: 19 },
+          { name: "Ameen Abdulla", team: "Bulls", value: 18 },
+          { name: "Ameen Abdulla", team: "Bulls", value: 18 }
+        ],
+        assists: [
+          { name: "Ameen Abdulla", team: "Bulls", value: 10 },
+          { name: "Tahseen Syed", team: "Bulls", value: 10 },
+          { name: "Tahseen Syed", team: "Bulls", value: 8 },
+          { name: "Anass Belqas", team: "Magic", value: 8 },
+          { name: "Kinan Kudaimi", team: "Nets", value: 8 }
+        ],
+        steals: [
+          { name: "Yasser Kudaimi", team: "Magic", value: 6 },
+          { name: "Monsoor Adisa", team: "Nets", value: 6 },
+          { name: "Ameen Abdulla", team: "Bulls", value: 5 },
+          { name: "Nabil Abdulla", team: "Magic", value: 5 },
+          { name: "Adnan Al-Kharrat", team: "Magic", value: 5 }
+        ],
+        blocks: [
+          { name: "Nabil Abdulla", team: "Magic", value: 4 },
+          { name: "Nabil Abdulla", team: "Magic", value: 4 },
+          { name: "Tahseen Syed", team: "Bulls", value: 2 },
+          { name: "Ameen Abdulla", team: "Bulls", value: 2 },
+          { name: "Yasser Kudaimi", team: "Magic", value: 2 }
+        ],
+        threes: [
+          { name: "Adam Musleh", team: "Bulls", value: 8 },
+          { name: "Yasser Kudaimi", team: "Magic", value: 7 },
+          { name: "Sami Ulayyet", team: "Bulls", value: 6 },
+          { name: "Sami Ulayyet", team: "Bulls", value: 6 },
+          { name: "Ali Shahzad", team: "Nets", value: 5 }
+        ]
+      },
+      games: [
+        { date: "June 14",  round: "Gameday 1", home: "Magic",   homeScore: 54, away: "Bulls", awayScore: 57 },
+        { date: "June 14",  round: "Gameday 1", home: "Nets", homeScore: 45, away: "Rockets", awayScore: 72 },
+        { date: "June 21",  round: "Gameday 2", home: "Bulls",   homeScore: 41, away: "Rockets", awayScore: 40 },
+        { date: "June 21",  round: "Gameday 2", home: "Nets", homeScore: 62, away: "Magic", awayScore: 69 },
+        { date: "June 23",  round: "Gameday 3", home: "Bulls",   homeScore: 91, away: "Nets", awayScore: 71 },
+        { date: "June 23",  round: "Gameday 3", home: "Magic", homeScore: 55, away: "Rockets", awayScore: 58 },
+        { date: "June 28",  round: "Gameday 4", home: "Magic",   homeScore: 62, away: "Nets", awayScore: 65 },
+        { date: "June 28",  round: "Gameday 4", home: "Rockets", homeScore: 47, away: "Bulls", awayScore: 32 },
+        { date: "June 30",  round: "Gameday 5", home: "Magic",   homeScore: 54, away: "Bulls", awayScore: 57 },
+        { date: "June 30",  round: "Gameday 5", home: "Nets", homeScore: 45, away: "Rockets", awayScore: 72 },
+        { date: "July 5th",  round: "Gameday 6", home: "Bulls",   homeScore: 84, away: "Nets", awayScore: 71 },
+        { date: "July 5th",  round: "Gameday 6", home: "Rockets", homeScore: 62, away: "Magic", awayScore: 60 },
+        { date: "July 7",  round: "Gameday 7", home: "Magic",   homeScore: 72, away: "Bulls", awayScore: 70 },
+        { date: "July 7",  round: "Gameday 7", home: "Nets", homeScore: 58, away: "Rockets", awayScore: 51 },
+        { date: "July 14",  round: "Gameday 8", home: "Rockets",   homeScore: 78, away: "Bulls", awayScore: 82 },
+        { date: "July 14",  round: "Gameday 8", home: "Nets", homeScore: 45, away: "Magic", awayScore: 79 },
+        { date: "July 21",  round: "Semi-Finals", home: "Bulls",   homeScore: 70, away: "Nets", awayScore: 67 },
+        { date: "July 21",  round: "Semi-Finals", home: "Rockets", homeScore: 66, away: "Magic", awayScore: 73 },
+        { date: "July 24", round: "Finals", home: "Bulls",   homeScore: 86, away: "Magic", awayScore: 71 }] },
+  ],
+  allTime: {
+    points: [
+      { name: "Mohammad Issa", value: 57, year: 2025 },
+      { name: "Tahseen Syed", value: 57, year: 2025 },
+      { name: "Laith Issa", value: 55, year: 2023 },
+      { name: "Mahmood Alkhalidi", value: 50, year: 2025 },
+      { name: "Mohammed Issa", value: 49, year: 2026 }
+    ],
+    rebounds: [
+      { name: "Yusif Odeh", value: 28, year: 2024 },
+      { name: "Yusif Odeh", value: 28, year: 2024 },
+      { name: "Yusif Odeh", value: 28, year: 2024 },
+      { name: "Yusif Odeh", value: 27, year: 2024 },
+      { name: "Yusuf Ahmed", value: 27, year: 2023 }
+    ],
+    assists: [
+      { name: "Laith Issa", value: 11, year: 2025 },
+      { name: "Saad Mohammed", value: 11, year: 2026 },
+      { name: "Ali Shahzad", value: 10, year: 2025 },
+      { name: "Laith Issa", value: 10, year: 2026 },
+      { name: "Ameen Abdulla", value: 10, year: 2022 }
+    ],
+    steals: [
+      { name: "Daoud Issa", value: 9, year: 2025 },
+      { name: "Daoud Issa", value: 7, year: 2026 },
+      { name: "Sanad Ayyad", value: 7, year: 2023 },
+      { name: "Daoud Issa", value: 7, year: 2026 },
+      { name: "Ameen Abdulla", value: 7, year: 2023 }
+    ],
+    blocks: [
+      { name: "Yusuf Ahmed", value: 4, year: 2023 },
+      { name: "Yusif Odeh", value: 4, year: 2024 },
+      { name: "Nabil Abdulla", value: 4, year: 2022 },
+      { name: "Saad Mohammed", value: 4, year: 2026 },
+      { name: "Nabil Abdulla", value: 4, year: 2022 }
+    ],
+    threes: [
+      { name: "Yusuf Odeh", value: 10, year: 2024 },
+      { name: "Saad Mohammed", value: 9, year: 2025 },
+      { name: "Adam Musleh", value: 8, year: 2022 },
+      { name: "Tahseen Syed", value: 8, year: 2025 },
+      { name: "Yasser Kudaimi", value: 8, year: 2025 }
+    ],
+    threesSeason: [
+      { name: "Tahseen Syed", value: 39, year: 2024 },
+      { name: "Laith Issa", value: 36, year: 2024 },
+      { name: "Laith Issa", value: 34, year: 2023 },
+      { name: "Yasser Kudaimi", value: 34, year: 2025 },
+      { name: "Tahseen Syed", value: 34, year: 2025 }
+    ]
+  },
+  rosters: {
+    2026: {
+      "Spurs":         ["Nabil Abdulla", "Ridhwan Adisa", "Rakan Issa", "Idrees Kudaimi", "Yusuf Kudaimi", "Saad Mohammed", "Jad Yehyawi"],
+      "Mavericks":     ["Ameen Abdulla", "Oday Abdulla", "Ayoub Hamed", "Hamza Issa", "Laith Issa", "Omar Mahmoud", "Junaid Siddiqui"],
+      "Hawks":         ["Tehamie Ahmad", "Shaher Awadallah", "Tyler Becich", "Yasser Kudaimi", "Adam Nawab", "Ali Shahzad"],
+      "Kings":         ["Rami Alnahass", "Anass Belqas", "Anwar Issa", "Daoud Issa", "Yazan Kudaimi", "Abdul-Wahab Safadi", "Zaid Safadi"],
+      "Wizards":       ["Badea Ali", "Adnan Al-Kharrat", "Adam Hamed", "Mohammad Issa", "Yazen Issa", "Mohamad Odeh", "Hamza Sulieman"],
+      "76ers":         ["Monsoor Adisa", "Odeh Issa", "Khalid Kamalmaz", "Kinan Kudaimi", "Adam Musleh", "Tahseen Syed"],
+      "Pacers":        ["Abdulha Abdul", "Mahmood Alkhalidi", "Sami Alnahass", "Sayeed Mohammed", "Noah Musleh", "Alex Stiles", "Misbah Sayed"],
+      "Thunder":       ["Mazen Ali", "Maher Awadallah", "Sanad Ayyad", "Omar Estwani", "Sammy Issa", "Yusif Odeh", "Mohammed Ulayyet"]
+    },
+    2025: {
+      "Grizzlies":     ["Mahmood Alkhalidi", "Rami Alnahass", "Osama Estwani", "Yazan Kudaimi", "Junaid Siddiqui", "Sami Ulayyet", ""],
+      "Hawks":         ["Anass Belqas", "Daoud Issa", "Sammy Issa", "Yasser Kudaimi", "Alex Stiles", "Ayham Zahabi", ""],
+      "Hornets":       ["Adnan Al-Kharrat", "Shaher Awadallah", "Omar Estwani", "Laith Issa", "Yusuf Kudaimi", "Sayeed Mohammed", ""],
+      "Heat":          ["Monsoor Adisa", "Sanad Ayyad", "Yazen Issa", "Idrees Kudaimi", "Noah Musleh", "Zaid Safadi", ""],
+      "Celtics":       ["Mazen Ali", "Odeh Issa", "Saad Mohammed", "Ali Shahzad", "Hamza Sulieman", "Misbah Syed", ""],
+      "Trailblazers":  ["Abdulha Abdul", "Nabil Abdulla", "Tehamie Ahmad", "Hosam Estwani", "Adam Hamed", "Anwar Issa", ""],
+      "Knicks":        ["Ridhwan Adisa", "Abood Ali", "Badea Ali", "Mohammad Issa", "Adam Musleh", "Tahseen Syed", ""],
+      "Warriors":      ["Ameen Abdulla", "Hameed Abdulla", "Hamza Issa", "Kinan Kudaimi", "Yusif Odeh", "Jad Yehyawi", ""]
+    },
+    2024: {
+      "Hornets":       ["Nabil Abdulla", "Rami Alnahass", "Laith Issa", "Odeh Issa", "Kinan Kudaimi", "Adam Nawab", "Jad Yehyawi"],
+      "Cavaliers":     ["Ameen Abdulla", "Hameed Abdulla", "Omar Estwani", "Osama Estwani", "Idrees Kudaimi", "Sayeed Mohammed", "Yusif Odeh"],
+      "Timberwolves":  ["Yusuf Ahmed", "Badea Ali", "Mazen Ali", "Yasser Kudaimi", "Noah Musleh", "Malik Safadi", "Beelal Tebry"],
+      "Jazz":          ["Ridhwan Adisa", "Adnan Al-Kharrat", "Azzam Atif", "Hosam Estwani", "Umear Musleh", "Tahseen Syed", "Sami Ulayyet"],
+      "Nuggets":       ["Abdulha Abdul", "Shaher Awadallah", "Anass Belqas", "Saad Mohammed", "Danyal Raees", "Misbah Syed", "Mohammed Ulayyet"],
+      "Pistons":       ["Monsoor Adisa", "Adam Musleh", "Kareem Safadi", "Zaid Safadi", "Ali Shahzad", "Junaid Siddiqui", "Ayman Tebry"]
+    },
+    2023: {
+      "Pelicans":      ["Yusuf Ahmed", "Rami Alnahass", "Shaher Awadallah", "Anass Belqas", "Danyal Raees", "Ayman Tebry"],
+      "Suns":          ["Ameen Abdulla", "Kareem Alfrahan", "Laith Issa", "Odeh Issa", "Tahseen Syed", "Mohammed Ulayyet"],
+      "Lakers":        ["Sanad Ayyad", "Osama Estwani", "Idrees Kudaimi", "Zaid Safadi", "Ali Shahzad", "Junaid Siddiqui", "Alex Stiles"],
+      "Nuggets":       ["Abdulha Abdul", "George Hmad", "Yusuf Kudaimi", "Saad Mohammed", "Adam Musleh", "Noah Musleh", "Sami Ulayyet"],
+      "Raptors":       ["Nabil Abdulla", "Adnan Al-Kharrat", "Kinan Kudaimi", "Sayeed Mohammed", "Beelal Tebry", "Ayham Zahabi"],
+      "Bulls":         ["Monsoor Adisa", "Ridhwan Adisa", "Badea Ali", "Yasser Kudaimi", "Yazan Kudaimi", "Jibril Musleh", "Jad Yehyawi"]
+    },
+    2022: {
+      "Bulls":         ["Ameen Abdulla", "Osama Estwani", "Yusuf Kudaimi", "Adam Musleh", "Tahseen Syed", "Sami Ulayyet", ""],
+      "Rockets":       ["Monsoor Adisa", "Ridhwan Adisa", "Mazen Ali", "Idrees Kudaimi", "Danyal Raees", ""],
+      "Magic":         ["Nabil Abdulla", "Adnan Al-Kharrat", "Anass Belqas", "Yasser Kudaimi", "Jibril Musleh", "Zaid Safadi", ""],
+      "Nets":          ["Abdulha Abdul", "Shaher Awadallah", "Kinan Kudaimi", "Yazan Kudaimi", "Noah Musleh", "Ali Shahzad", ""]
+    }
+  },
+  allStars: {
+    2026: [
+      { name: "Nabil Abdulla", team: "Spurs" },
+      { name: "Sanad Ayyad", team: "Thunder" },
+      { name: "Anwar Issa", team: "Kings" },
+      { name: "Hamza Issa", team: "Mavericks" },
+      { name: "Laith Issa", team: "Mavericks" },
+      { name: "Mohammad Issa", team: "Wizards" },
+      { name: "Yasser Kudaimi", team: "Hawks" },
+      { name: "Saad Mohammed", team: "Spurs" },
+      { name: "Sayeed Mohammed", team: "Pacers" },
+      { name: "Tahseen Syed", team: "76ers" }
+    ],
+    2025: [
+      { name: "Nabil Abdulla", team: "Trail Blazers" },
+      { name: "Monsoor Adisa", team: "Heat" },
+      { name: "Mahmood Alkhalidi", team: "Grizzlies" },
+      { name: "Sanad Ayyad", team: "Heat" },
+      { name: "Anwar Issa", team: "Trailblazers" },
+      { name: "Laith Issa", team: "Hornets" },
+      { name: "Kinan Kudaimi", team: "Warriors" },
+      { name: "Yasser Kudaimi", team: "Hawks" },
+      { name: "Saad Mohammed", team: "Celtics" },
+      { name: "Tahseen Syed", team: "Knicks" }
+    ],
+    2024: [
+      { name: "Nabil Abdulla", team: "Hornets" },
+      { name: "Monsoor Adisa", team: "Pistons" },
+      { name: "Yusuf Ahmed", team: "Timberwolves" },
+      { name: "Anass Belqas", team: "Nuggets" },
+      { name: "Laith Issa", team: "Hornets" },
+      { name: "Yasser Kudaimi", team: "Timberwolves" },
+      { name: "Saad Mohammed", team: "Nuggets" },
+      { name: "Yusif Odeh", team: "Cavaliers" },
+      { name: "Sami Ulayett", team: "Jazz" },
+      { name: "Tahseen Syed", team: "Jazz" }
+    ],
+    2023: [
+      { name: "Nabil Abdulla", team: "Raptors" },
+      { name: "Monsoor Adisa", team: "Bulls" },
+      { name: "Yusuf Ahmed", team: "Pelicans" },
+      { name: "Badea Ali", team: "Bulls" },
+      { name: "Sanad Ayyad", team: "Lakers" },
+      { name: "Anass Belqas", team: "Pelicans" },
+      { name: "Laith Issa", team: "Suns" },
+      { name: "Saad Moammed", team: "Nuggets" },
+      { name: "Ali Shahzad", team: "Lakers" },
+      { name: "Sami Ulayyet", team: "Nuggets" }
+    ],
+    2022: [
+      { name: "Ameen Abdulla", team: "Bulls" },
+      { name: "Monsoor Adisa", team: "Rockets" },
+      { name: "Mazen Ali", team: "Rockets" },
+      { name: "Anass Belqas", team: "Magic" },
+      { name: "Idrees Kudaimi", team: "Rockets" },
+      { name: "Kinan Kudaimi", team: "Nets" },
+      { name: "Yasser Kudaimi", team: "Magic" },
+      { name: "Adam Musleh", team: "Bulls" },
+      { name: "Ali Shahzad", team: "Nets" },
+      { name: "Tahseen Syed", team: "Bulls" }
+    ]
+  }
+};
+
+const TEAM_COLORS = {
+  "Spurs": "#C4CED4", "Mavericks": "#00538C", "Hawks": "#E03A3E", "Kings": "#5A2D81",
+  "Wizards": "#002B5C", "76ers": "#006BB6", "Pacers": "#002D62", "Thunder": "#007AC1",
+  "Grizzlies": "#5D76A9", "Hornets": "#1D1160", "Heat": "#98002E", "Celtics": "#007A33",
+  "Trailblazers": "#E03A3E", "Knicks": "#F58426", "Warriors": "#1D428A","Magic": "#0077C0", "Bulls": "#E4202F", "Nets": "#A5ACAF", "Rockets": "#FFFFFF",
+  "Lakers": "#89CFF0", "Suns": "#F26B1D", "Raptors": "#E4202F", "Nuggets": "#1E6FE0",
+  "Pelicans": "#FFFFFF", "Cavaliers": "#C8466B", "Jazz": "#FFFFFF",
+  "Timberwolves": "#A5ACAF", "Wolves": "#A5ACAF", "Pistons": "#E4202F"
+};
+
+const CATS = [
+  ["points", "Points", "🏀"],
+  ["rebounds", "Rebounds", "💪"],
+  ["assists", "Assists", "🎯"],
+  ["steals", "Steals", "⚡"],
+  ["blocks", "Blocks", "🛡️"],
+  ["threes", "3-Pointers", "🔥"]
+];
+
+const TABS = [
+  ["home", "Home"],
+  ["scores", "Scores"],
+  ["standings", "Standings"],
+  ["rosters", "Rosters"],
+  ["season", "Season Leaders"],
+  ["allstars", "All Stars"],
+  ["champs", "Champions"],
+  ["alltime", "All-Time"]
+];
+
+/* ========== HELPERS ========== */
+const seasons = [...LEAGUE.seasons].sort((a, b) => b.year - a.year);
+let tab = "home", year = seasons[0] ? seasons[0].year : 2026;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const tc = (name, y) => {
+  if (!name) return "";
+  const c = TEAM_COLORS[name];
+  return c ? `<span style="color:${c}">${esc(name)}</span>` : esc(name);
+};
+const cur = () => seasons.find(s => s.year == year) || seasons[0];
+const isReg = g => /^gameday/i.test((g.round || "").trim());
+const fmtPct = p => (p >= 1 ? "1.000" : p.toFixed(3).slice(1));
+const fmtD = d => (d == null ? "–" : d > 0 ? "+" + d : "" + d);
+
+const canon = n => (n === "Wolves" ? "Timberwolves" : n);
+function buildStandings(s) {
+  const reg = (s.games || []).filter(g => isReg(g) && g.homeScore != null && g.awayScore != null);
+  if (!reg.length) {
+    return (s.standings || []).map(r => ({
+      team: r.team, w: r.w, l: r.l, pf: null, pa: null, diff: null,
+      pct: (r.w + r.l) ? r.w / (r.w + r.l) : 0
+    })).sort((a, b) => b.pct - a.pct || b.w - a.w);
+  }
+  const T = {};
+  const get = n => (T[n] ||= { team: n, w: 0, l: 0, pf: 0, pa: 0 });
+  (s.standings || []).forEach(r => get(r.team));
+  reg.forEach(g => {
+    const h = get(canon(g.home)), a = get(canon(g.away));
+    h.pf += g.homeScore; h.pa += g.awayScore;
+    a.pf += g.awayScore; a.pa += g.homeScore;
+    if (g.homeScore > g.awayScore) { h.w++; a.l++; }
+    else { a.w++; h.l++; }
+  });
+  return Object.values(T).map(r => {
+    r.pct = (r.w + r.l) ? r.w / (r.w + r.l) : 0;
+    r.diff = r.pf - r.pa;
+    return r;
+  }).sort((a, b) => b.pct - a.pct || b.w - a.w || b.diff - a.diff);
+}
+
+function finalsScore(s) {
+  if (s.finalScore) return s.finalScore;
+  const g = (s.games || []).find(g => /^(finals|championship)$/i.test((g.round || "").trim()));
+  if (!g) return null;
+  return g.homeScore > g.awayScore ? [g.homeScore, g.awayScore] : [g.awayScore, g.homeScore];
+}
+
+function yearSelect(title) {
+  return `<div class="toolbar"><h1>${title}</h1>
+    <label class="select-wrap">Season
+      <select id="yearSel" aria-label="Select season">${seasons.map(s =>
+        `<option value="${s.year}" ${s.year == year ? "selected" : ""}>${s.year}</option>`
+      ).join("")}</select>
+    </label></div>`;
+}
+
+function gameCard(g, i, y) {
+  const hasS = g.homeScore != null && g.awayScore != null;
+  const hw = hasS && g.homeScore > g.awayScore;
+  const aw = hasS && g.awayScore > g.homeScore;
+  return `<div class="card">
+    <div class="meta"><span>${esc(g.date || "")}</span><b>FINAL</b></div>
+    <div class="tm ${aw ? "w" : ""}"><span>${tc(g.away, y)}</span><em>${g.awayScore == null ? "–" : g.awayScore}</em></div>
+    <div class="tm ${hw ? "w" : ""}"><span>${tc(g.home, y)}</span><em>${g.homeScore == null ? "–" : g.homeScore}</em></div>
+  </div>`;
+}
+function gameStrip(s) {
+  const all = (s.games || []).slice(-6).reverse();
+  if (!all.length) return "";
+  return `<div class="strip"><div class="strip-label">RECENT GAMES</div>
+    <button class="strip-btn l" data-strip="-1" aria-label="Previous games">‹</button>
+    <div class="strip-track">${all.map(g => `<div class="sg">
+      <div class="st"><span>${esc(g.date || "")}</span><b>FINAL</b></div>
+      <div class="tr ${g.awayScore > g.homeScore ? "w" : ""}"><span>${tc(g.away, s.year)}</span><em>${g.awayScore}</em></div>
+      <div class="tr ${g.homeScore > g.awayScore ? "w" : ""}"><span>${tc(g.home, s.year)}</span><em>${g.homeScore}</em></div>
+      <div class="loc">${esc(g.round || "")}</div></div>`).join("")}</div>
+    <button class="strip-btn r" data-strip="1" aria-label="Next games">›</button></div>`;
+}
+
+function animate() {
+  document.querySelectorAll(".grid").forEach(g =>
+    [...g.children].forEach((c, i) => { c.style.animationDelay = Math.min(i, 12) * 0.05 + "s"; }));
+  document.querySelectorAll('.pill:not(:last-child) b,.tm em,.sg .tr em,.leader .val,b[style*="--acc2"]').forEach(el => {
+    const txt = el.textContent.trim();
+    if (!/^\d+$/.test(txt)) return;
+    const end = +txt, t0 = performance.now();
+    (function step(t) {
+      const p = Math.min((t - t0) / 900, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  });
+}
+/* ========== VIEWS ========== */
+const V = {
+  home() {
+    const s = seasons[0];
+    const games = seasons.reduce((n, x) => n + (x.games || []).length, 0);
+    const players = new Set();
+    Object.values(LEAGUE.rosters || {}).forEach(yearRosters => {
+      Object.values(yearRosters || {}).forEach(roster => {
+        (roster || []).forEach(n => { if (n) players.add(String(n).trim()); });
+      });
+    });
+    const rows = buildStandings(s).slice(0, 4);
+    const recent = (s.games || []).slice(-4).reverse();
+        return gameStrip(s) + `<a class="back" href="index.html">← NWIIC Sports</a>
+      <div class="hero">
+        <img src="NWIICmen.png" alt="">
+        <div>
+          <h1>${esc(LEAGUE.name)}</h1>
+          <p>${esc(LEAGUE.tagline)}</p>
+          <div class="stats-row">
+            <div class="pill"><b>${seasons.length}</b><span>Seasons</span></div>
+            <div class="pill"><b>${games}</b><span>Games</span></div>
+            <div class="pill"><b>${players.size}</b><span>Players</span></div>
+            <div class="pill"><b>${LEAGUE.founded}</b><span>Founded</span></div>
+          </div>
+        </div>
+      </div>
+      <h2>Reigning champions</h2>
+      <div class="grid">
+        <div class="card champ honor"><span class="lb">${s.year} Champions</span><span class="nm">🏆 ${tc(s.champion, s.year)}</span></div>
+        <div class="card honor"><span class="lb">Finals MVP</span><span class="nm">${esc(s.finalsMVP || "—")}</span></div>
+        <div class="card honor"><span class="lb">3-Point Contest Winner</span><span class="nm">${esc(s.threePointWinner || "—")}</span></div>
+      </div>
+      <h2>${s.year} standings (top 4)</h2>
+      ${rows.length ? `<div class="tw"><table><thead><tr><th>#</th><th>Team</th><th>W</th><th>L</th><th>PCT</th><th>DIFF</th></tr></thead><tbody>
+        ${rows.map((r, i) => `<tr><td class="n">${i + 1}</td><td><b>${tc(r.team, s.year)}</b>${r.team === s.champion ? " 🏆" : ""}</td>
+          <td class="n">${r.w}</td><td class="n">${r.l}</td><td class="n">${fmtPct(r.pct)}</td><td class="n">${fmtD(r.diff)}</td></tr>`).join("")}
+      </tbody></table></div>
+      <p style="margin-top:12px"><button class="btn-like" data-t="standings" style="background:var(--acc);color:#1a0d02;border:0;font:800 18px var(--d);padding:10px 20px;border-radius:8px;cursor:pointer">Full standings</button></p>`
+        : `<div class="empty">No standings yet.</div>`}
+      ${recent.length ? `<h2>Latest scores</h2><div class="grid">${recent.map((g, i) => gameCard(g, i, s.year)).join("")}</div>` : ""}
+      <h2>${s.year} single-game leaders</h2>
+      <div class="grid">${CATS.map(([k, l, i]) => {
+        const d = (s.leaders && s.leaders[k] && s.leaders[k][0]) || null;
+        if (!d) return "";
+        return `<div class="card leader"><div class="ic">${i}</div>
+          <div><div class="lb">${l.toLowerCase()}</div><div class="nm">${esc(d.name)}</div><div class="tmn">${tc(d.team, s.year)}</div></div>
+          <div class="val">${d.value}</div></div>`;
+      }).join("")}</div>`;
+  },
+
+  scores() {
+    const s = cur();
+    const rounds = {};
+    (s.games || []).forEach(g => ((rounds[g.round || "Games"] ||= []).push(g)));
+    const body = Object.keys(rounds).length
+      ? Object.entries(rounds).map(([r, gs]) =>
+          `<div class="round">${esc(r)}</div><div class="grid">${gs.map((g, i) => gameCard(g, i, s.year)).join("")}</div>`
+        ).join("")
+      : `<div class="empty">No games entered for ${s.year}.</div>`;
+    return yearSelect("Scores") + body;
+  },
+
+  standings() {
+    const s = cur();
+    const rows = buildStandings(s);
+    if (!rows.length) return yearSelect("Standings") + `<div class="empty">No standings for ${s.year}.</div>`;
+    return yearSelect("Standings") +
+      `<p class="sub">${s.year} season · ${rows.length} teams · Tiebreaker: point differential</p>
+      <div class="tw"><table><thead><tr><th>#</th><th>Team</th><th>W</th><th>L</th><th>PCT</th><th>PF</th><th>PA</th><th>DIFF</th></tr></thead><tbody>
+      ${rows.map((r, i) => `<tr><td class="n">${i + 1}</td><td><b>${tc(r.team, s.year)}</b>${r.team === s.champion ? " 🏆" : ""}</td>
+        <td class="n">${r.w}</td><td class="n">${r.l}</td><td class="n">${fmtPct(r.pct)}</td>
+        <td class="n">${r.pf == null ? "–" : r.pf}</td><td class="n">${r.pa == null ? "–" : r.pa}</td>
+        <td class="n">${fmtD(r.diff)}</td></tr>`).join("")}
+      </tbody></table></div>`;
+  },
+
+  rosters() {
+    const s = cur();
+    const R = (LEAGUE.rosters || {})[s.year] || {};
+    const teams = (s.standings || []).map(r => r.team);
+    Object.keys(R).forEach(t => { if (!teams.includes(t)) teams.push(t); });
+    const body = teams.length
+      ? `<div class="grid">${teams.map(t => {
+          const pl = (R[t] || []).filter(Boolean);
+          return `<div class="card rost"><h2 style="margin:0 0 8px;border:0;padding:0;font-size:22px">${tc(t, s.year)}</h2>
+            ${pl.length ? `<ul>${pl.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : `<div class="empty" style="padding:12px;border:0">Roster not entered.</div>`}</div>`;
+        }).join("")}</div>`
+      : `<div class="empty">No teams for ${s.year}.</div>`;
+    return yearSelect("Rosters") + `<p class="sub">${s.year} season · ${teams.length} teams</p>` + body;
+  },
+
+  season() {
+    const s = cur();
+    const f = finalsScore(s);
+    return yearSelect(s.year + " Season") +
+      `<h2>Honors</h2>
+      <div class="grid">
+        <div class="card champ honor"><span class="lb">Champions</span><span class="nm">🏆 ${tc(s.champion, s.year)}</span></div>
+        <div class="card honor"><span class="lb">Runner-up</span><span class="nm">${tc(s.runnerUp, s.year)}</span>
+          ${f ? `<span class="lb">Finals: ${f[0]} – ${f[1]}</span>` : ""}</div>
+        <div class="card honor"><span class="lb">Finals MVP</span><span class="nm">${esc(s.finalsMVP || "—")}</span></div>
+        <div class="card honor"><span class="lb">3-Point Contest</span><span class="nm">${esc(s.threePointWinner || "—")}</span></div>
+      </div>
+      <h2>League leaders (single-game highs)</h2>
+      <div class="grid">${CATS.map(([k, l, i]) => {
+        const list = (s.leaders && s.leaders[k]) || [];
+        if (!list.length) return "";
+        return `<div class="card"><h2 style="margin:0 0 10px;border:0;padding:0;font-size:20px">${i} ${l}</h2>
+          ${list.map((d, idx) => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)">
+            <span><b style="color:var(--muted);margin-right:8px">${idx + 1}</b>${esc(d.name)} <small style="color:var(--muted)">${tc(d.team, s.year)}</small></span>
+            <b style="color:var(--acc2);font:800 20px var(--d)">${d.value}</b></div>`).join("")}</div>`;
+      }).join("")}</div>`;
+  },
+
+  allstars() {
+    const s = cur();
+    const list = ((LEAGUE.allStars || {})[s.year] || []).slice(0, 10);
+    const body = list.length
+      ? `<div class="grid">${list.map((p, i) => `<div class="card star">
+          <div><div class="sp">${esc(p.name)}</div><div class="st2">${tc(p.team, s.year)}</div></div>
+          <div class="ico">⭐</div></div>`).join("")}</div>`
+      : `<div class="empty">No All-Stars entered for ${s.year} yet.</div>`;
+    return yearSelect("All Stars") + `<p class="sub">${s.year} All-Star team · ${list.length} of 10 players</p>` + body;
+  },
+
+  champs() {
+    const done = seasons.filter(s => s.champion);
+    return `<div class="toolbar"><h1>Champions</h1></div>` +
+      (done.length
+        ? `<div class="tw"><table><thead><tr><th>Year</th><th>Champion</th><th>Finals</th><th>Runner-up</th><th>Finals MVP</th><th>3-Pt Winner</th></tr></thead><tbody>
+          ${done.map(s => {
+            const f = finalsScore(s);
+            return `<tr><td class="n">${s.year}</td><td><b>🏆 ${tc(s.champion, s.year)}</b></td>
+              <td class="n">${f ? f[0] + " – " + f[1] : "—"}</td><td>${tc(s.runnerUp, s.year)}</td>
+              <td>${esc(s.finalsMVP || "—")}</td><td>${esc(s.threePointWinner || "—")}</td></tr>`;
+          }).join("")}
+        </tbody></table></div>`
+        : `<div class="empty">No champions crowned yet.</div>`);
+  },
+
+  alltime() {
+    return `<div class="toolbar"><h1>All-Time Records</h1></div>
+      <h2>Single game</h2>
+      <div class="grid">${CATS.map(([k, l, i]) => {
+        const list = (LEAGUE.allTime && LEAGUE.allTime[k]) || [];
+        if (!list.length) return "";
+        return `<div class="card"><h2 style="margin:0 0 10px;border:0;padding:0;font-size:20px">${i} ${l}</h2>
+          ${list.map((d, idx) => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)">
+            <span><b style="color:var(--muted);margin-right:8px">${idx + 1}</b>${esc(d.name)} <small style="color:var(--muted)">${d.year || ""}</small></span>
+            <b style="color:var(--acc2);font:800 20px var(--d)">${d.value}</b></div>`).join("")}</div>`;
+      }).join("")}</div>
+      <h2>Single season</h2>
+      <div class="grid"><div class="card"><h2 style="margin:0 0 10px;border:0;padding:0;font-size:20px">🔥 3-pointers made in a season</h2>
+        ${((LEAGUE.allTime && LEAGUE.allTime.threesSeason) || []).map((d, idx) =>
+          `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)">
+            <span><b style="color:var(--muted);margin-right:8px">${idx + 1}</b>${esc(d.name)} <small style="color:var(--muted)">${d.year || ""}</small></span>
+            <b style="color:var(--acc2);font:800 20px var(--d)">${d.value}</b></div>`
+        ).join("")}</div></div>`;
+  }
+};
+
+/* ========== RENDER ========== */
+function render() {
+  $("#nav").innerHTML = TABS.map(([k, l]) =>
+    `<button data-t="${k}" class="${k === tab ? "on" : ""}">${l}</button>`
+  ).join("");
+    $("#app").innerHTML = `<div class="view">${V[tab]()}</div>`;
+  animate();
+  const sel = $("#yearSel");
+  if (sel) sel.onchange = e => { year = +e.target.value; render(); };
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-t]");
+  if (b) {
+    tab = b.dataset.t;
+    scrollTo({ top: 0, behavior: "smooth" });
+    render();
+  }
+});
+const sw = $("#switch"), sb = $("#siteBtn");
+sb.addEventListener("click", e => { e.stopPropagation(); sb.setAttribute("aria-expanded", sw.classList.toggle("open")); });
+document.addEventListener("click", () => sw.classList.remove("open"));
+document.addEventListener("keydown", e => { if (e.key === "Escape") sw.classList.remove("open"); });
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-strip]");
+  if (b) { const t = document.querySelector(".strip-track"); if (t) t.scrollBy({ left: +b.dataset.strip * 480, behavior: "smooth" }); }
+});
+$("#yr").textContent = new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
